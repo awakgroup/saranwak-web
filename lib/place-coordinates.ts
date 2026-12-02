@@ -14,10 +14,6 @@ export const PADANG_PLACE_COORDINATES: Record<string, { lat: number; lng: number
         "lat": -0.9438,
         "lng": 100.3545
     },
-    "lalito-coffee": {
-        "lat": -0.9452,
-        "lng": 100.3568
-    },
     "kubik-koffie": {
         "lat": -0.9429,
         "lng": 100.3552

@@ -188,73 +188,12 @@ async function ensureKamtumi(db: D1Database) {
     hasEnsuredKamtumi = true;
 }
 
-let hasEnsuredLalitoAndKubik = false;
+let hasEnsuredKubik = false;
 
-async function ensureLalitoAndKubik(db: D1Database) {
-    if (hasEnsuredLalitoAndKubik) return;
+async function ensureKubik(db: D1Database) {
+    if (hasEnsuredKubik) return;
     try {
-        // 1. Lalito Coffee Bar
-        const existingLalito = await db.prepare("SELECT id FROM places WHERE slug = 'lalito-coffee'").first();
-        const lalitoPhotoUrl = 'https://drive.google.com/file/d/1YswnlvrIo3ueCnF6C-iVI7GuckmZaPpe/view?usp=drive_link';
-
-        if (!existingLalito) {
-            await db.prepare(`
-                INSERT OR IGNORE INTO places (
-                  id, name, slug, description, short_description, characteristics,
-                  category_id, address, area, city, price_min, price_max, price_range,
-                  image_url, instagram_url, google_maps_url, whatsapp_url, website_url,
-                  opening_hours, is_featured, is_active, created_at, updated_at
-                ) VALUES (
-                  'fa320b12-9c44-486a-8b1e-7f610a123001',
-                  'Lalito Coffee Bar',
-                  'lalito-coffee',
-                  'Menjadi salah satu destinasi utama bagi penikmat kopi sejati di Kota Padang, Lalito Coffee Bar & Roastery menghadirkan pengalaman menikmati kopi artisanal dengan kurasi biji kopi lokal unggulan Sumatera Barat seperti Solok Radjo, Situjuh, dan Kerinci. Menempati ruang bernuansa industrial warm yang intim, tempat ini sangat cocok untuk slow-bar coffee tasting, me-time, maupun obrolan mendalam bersama teman.',
-                  'Specialty coffee bar & in-house roastery bernuansa industrial warm dengan kurasi beans terbaik Sumatera Barat.',
-                  '[{"title":"In-House Roastery & Specialty Beans","description":"Menyangrai sendiri biji kopi pilihan dengan profil sangrai presisi, menyajikan deretan single origin terbaik lokal Sumbar hingga nusantara."},{"title":"Artisan Manual Brew Slow Bar","description":"Menyediakan metode seduh manual lengkap seperti V60, Aeropress, Kalita Wave, hingga Syphon yang disajikan langsung oleh barista berdedikasi."},{"title":"Atmosfer Industrial Warm & Intim","description":"Desain interior bertema industrial dengan bata gelap, lampu gantung pipa vintage, dan pencahayaan temaram yang nyaman dan tenang."},{"title":"Menu Signature Kopi & Mocktail Kreatif","description":"Menghadirkan kreasi signature drinks berbasis espresso, cold brew segar, hingga mocktail kopi buah yang menyegarkan."},{"title":"Spot Edukasi & Diskusi Kultur Kopi","description":"Tempat yang ramah bagi siapa saja yang ingin berdiskusi mengenai teknik seduh, karakteristik rasa biji kopi, maupun membeli freshly roasted beans untuk dibawa pulang."}]',
-                  '3fff9d59-eb4d-4d58-a3fd-0b94ee412ee5',
-                  'Jl. Wolter Monginsidi No. 2A, Belakang Tangsi, Kec. Padang Barat, Kota Padang, Sumatera Barat 25118',
-                  'Padang Barat',
-                  'Padang',
-                  22000,
-                  48000,
-                  'Rp22k - Rp48k',
-                  ?,
-                  'https://www.instagram.com/lalitocoffee/',
-                  'https://www.google.com/maps/search/?api=1&query=Lalito+Coffee+Padang',
-                  NULL,
-                  NULL,
-                  'Senin - Minggu 10.00 - 23.00 WIB',
-                  0,
-                  1,
-                  '2026-11-16 13:50:00+00',
-                  '2026-11-16 13:50:00+00'
-                )
-            `).bind(lalitoPhotoUrl).run();
-
-            const lalitoTagIds = [
-                'ed331b75-08e4-46d0-a9a1-7d583c300560',
-                '0fa44681-f5da-4dcb-9656-31b714bd20f4',
-                '1318851f-58c0-413a-bbef-c9fc99ab56b2',
-                '6ba823b6-24f3-4385-8d59-67e019ba002b',
-                'b50b3f65-221b-4414-a95b-3f861176d5f9',
-                '0ea4a96b-179f-4632-9afc-ef98cdd9cb1b',
-                '6a8e1d9e-88fb-48aa-a9c1-5a68935dc297',
-                'd30f0c87-4384-474d-ae52-976300282f7a',
-                'b92499b7-880d-4c02-8aac-a4073c213a4c',
-                'd4d6cb33-3692-4482-9450-bcebd328fd96',
-            ];
-            for (const tagId of lalitoTagIds) {
-                await db.prepare('INSERT OR IGNORE INTO place_tags (place_id, tag_id) VALUES (?, ?)')
-                    .bind('fa320b12-9c44-486a-8b1e-7f610a123001', tagId)
-                    .run();
-            }
-        }
-
-        await db.prepare("UPDATE places SET image_url = ? WHERE slug = 'lalito-coffee' AND (image_url IS NULL OR image_url = '')")
-            .bind(lalitoPhotoUrl)
-            .run();
-
-        // 2. Kubik Koffie
+        // Kubik Koffie
         const existingKubik = await db.prepare("SELECT id FROM places WHERE slug = 'kubik-koffie'").first();
         const kubikPhotoUrl = 'https://drive.google.com/file/d/1qHrNLxbLNDHRJYN3rneU3QSusgZ9m7L0/view?usp=drive_link';
 
@@ -320,7 +259,7 @@ async function ensureLalitoAndKubik(db: D1Database) {
     } catch {
         // Ignored
     }
-    hasEnsuredLalitoAndKubik = true;
+    hasEnsuredKubik = true;
 }
 
 let hasEnsuredHqSiteba = false;
@@ -402,7 +341,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     try {
         await ensureBatAndArrow(context.env.DB);
         await ensureKamtumi(context.env.DB);
-        await ensureLalitoAndKubik(context.env.DB);
+        await ensureKubik(context.env.DB);
         await ensureHqSiteba(context.env.DB);
         const url = new URL(context.request.url);
 
