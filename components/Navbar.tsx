@@ -111,11 +111,11 @@ export function Navbar() {
         <>
             {/* Top Header Navbar - Aligned with Stitch Landing Page & Mobile 3f54a1c6760d4badb78d709f20d14900 */}
             <header className={`sticky top-0 z-50 w-full border-b border-[#EBE5DC] bg-[#FAF7F2]/90 backdrop-blur-xl transition-all duration-300 ${isPlaceDetailPage ? "hidden md:block" : ""}`}>
-                <div className="mx-auto flex h-14 sm:h-20 max-w-7xl items-center justify-between gap-3 sm:gap-4 px-4 sm:px-8 lg:px-12">
+                <div className="mx-auto flex h-14 sm:h-20 max-w-7xl items-center justify-between gap-2 sm:gap-3 lg:gap-4 px-3.5 sm:px-6 lg:px-8 xl:px-10">
                     {/* Brand & Location Pill */}
-                    <div className="flex items-center gap-3 sm:gap-4 lg:gap-6">
-                        <Link href="/" className="group flex items-center gap-2.5 sm:gap-3">
-                            <div className="relative flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-xl sm:rounded-2xl shadow-xs sm:shadow-md transition-transform group-hover:scale-105">
+                    <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+                        <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-3">
+                            <div className="relative flex h-8 w-8 sm:h-10 sm:w-10 xl:h-11 xl:w-11 shrink-0 overflow-hidden rounded-xl sm:rounded-2xl shadow-xs sm:shadow-md transition-transform group-hover:scale-105">
                                 <Image
                                     src="/icon-192.png"
                                     alt="Saranwak Logo"
@@ -127,15 +127,15 @@ export function Navbar() {
                             </div>
 
                             <div className="flex flex-col">
-                                <div className="flex items-center gap-2">
-                                    <span className="font-sans text-[18px] sm:text-xl font-bold sm:font-black tracking-tight text-[#0d0401] sm:text-[#19120D]">
+                                <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                                    <span className="font-sans text-[17px] sm:text-lg xl:text-xl font-bold sm:font-black tracking-tight text-[#0d0401] sm:text-[#19120D]">
                                         Saranwak
                                     </span>
-                                    <span className="rounded-full bg-[#ffdbd1] sm:bg-[#FFECE5] px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-[#3c0800] sm:text-[#D8431F]">
+                                    <span className="rounded-full bg-[#ffdbd1] sm:bg-[#FFECE5] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[10px] xl:text-[11px] font-bold tracking-wider uppercase text-[#3c0800] sm:text-[#D8431F]">
                                         Padang
                                     </span>
                                 </div>
-                                <span className="hidden text-xs font-medium text-[#756A63] sm:inline">
+                                <span className="hidden text-[11px] xl:text-xs font-medium text-[#756A63] whitespace-nowrap sm:inline md:hidden lg:inline">
                                     Curated Coffee &amp; WFC Guide
                                 </span>
                             </div>
@@ -143,15 +143,15 @@ export function Navbar() {
                     </div>
 
                     {/* Navigation Tabs - Exact match to Stitch Pill Bar */}
-                    <nav className="hidden items-center gap-1 rounded-full bg-[#EAE4DC] px-3 py-2 md:flex">
+                    <nav className="hidden shrink-0 items-center gap-0.5 lg:gap-1 rounded-full bg-[#EAE4DC] p-1.5 lg:px-2 lg:py-1.5 xl:px-3 xl:py-2 md:flex">
                         {/* 1. Home */}
                         <Link
                             href="/"
                             className={[
-                                "rounded-full text-xs lg:text-sm transition-all",
+                                "whitespace-nowrap rounded-full text-xs xl:text-sm transition-all",
                                 isHome
-                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-6 py-2"
-                                    : "px-5 py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
+                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-3.5 py-1.5 lg:px-4 xl:px-6 lg:py-2"
+                                    : "px-3 py-1.5 lg:px-3.5 xl:px-5 lg:py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
                             ].join(" ")}
                         >
                             Home
@@ -161,10 +161,10 @@ export function Navbar() {
                         <Link
                             href="/places?category=coffee-shop"
                             className={[
-                                "rounded-full text-xs lg:text-sm transition-all",
+                                "whitespace-nowrap rounded-full text-xs xl:text-sm transition-all",
                                 isExploreView
-                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-6 py-2"
-                                    : "px-5 py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
+                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-3.5 py-1.5 lg:px-4 xl:px-6 lg:py-2"
+                                    : "px-3 py-1.5 lg:px-3.5 xl:px-5 lg:py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
                             ].join(" ")}
                         >
                             Explore
@@ -174,10 +174,10 @@ export function Navbar() {
                         <Link
                             href="/map"
                             className={[
-                                "rounded-full text-xs lg:text-sm transition-all",
+                                "whitespace-nowrap rounded-full text-xs xl:text-sm transition-all",
                                 isMapView
-                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-6 py-2"
-                                    : "px-5 py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
+                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-3.5 py-1.5 lg:px-4 xl:px-6 lg:py-2"
+                                    : "px-3 py-1.5 lg:px-3.5 xl:px-5 lg:py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
                             ].join(" ")}
                         >
                             Map
@@ -187,55 +187,39 @@ export function Navbar() {
                         <Link
                             href="/about"
                             className={[
-                                "rounded-full text-xs lg:text-sm transition-all",
+                                "whitespace-nowrap rounded-full text-xs xl:text-sm transition-all",
                                 isAbout
-                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-6 py-2"
-                                    : "px-5 py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
+                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-3.5 py-1.5 lg:px-4 xl:px-6 lg:py-2"
+                                    : "px-3 py-1.5 lg:px-3.5 xl:px-5 lg:py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
                             ].join(" ")}
                         >
                             Tentang
                         </Link>
-
-                        {/* 5. Tersimpan Pill */}
-                        <Link
-                            href="/saved"
-                            className={[
-                                "rounded-full text-xs lg:text-sm transition-all inline-flex items-center gap-1.5",
-                                isSavedView
-                                    ? "bg-white text-[#19120D] shadow-sm font-bold px-5 py-2"
-                                    : "px-4 py-2 font-semibold text-[#756A63] hover:text-[#19120D]",
-                            ].join(" ")}
-                        >
-                            <Bookmark className="h-4 w-4 text-[#FF5C35] transition-transform group-hover:scale-110" />
-                            <span>Tersimpan</span>
-                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF5C35] text-[10px] font-extrabold text-white shadow-sm">
-                                {savedCount}
-                            </span>
-                        </Link>
                     </nav>
 
                     {/* Right Action CTA */}
-                    <div className="flex items-center gap-2 sm:gap-3">
-                        {/* Quick Search Button (Desktop) */}
+                    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:gap-2.5 xl:gap-3">
+                        {/* Quick Search Button (Desktop lg+) */}
                         <button
                             type="button"
                             onClick={() => setIsSearchOpen(true)}
-                            className="hidden md:inline-flex items-center gap-2 rounded-full border border-[#EBE5DC] bg-white px-3.5 py-2 text-xs font-semibold text-[#756A63] shadow-2xs transition-all hover:border-[#FF5C35]/50 hover:bg-[#FAF4EE] hover:text-[#19120D] active:scale-95 cursor-pointer"
+                            className="hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full border border-[#EBE5DC] bg-white px-3 xl:px-3.5 py-2 text-xs font-semibold text-[#756A63] shadow-2xs transition-all hover:border-[#FF5C35]/50 hover:bg-[#FAF4EE] hover:text-[#19120D] active:scale-95 cursor-pointer"
                             title="Cari coffee shop (⌘K)"
                         >
-                            <Search className="h-3.5 w-3.5 text-[#FF5C35]" />
+                            <Search className="h-3.5 w-3.5 shrink-0 text-[#FF5C35]" />
                             <span>Cari kafe...</span>
                             <kbd className="rounded bg-[#EAE4DC] px-1.5 py-0.5 text-[10px] font-bold text-[#80756F]">
                                 ⌘K
                             </kbd>
                         </button>
 
-                        {/* Quick Search Button (Mobile) */}
+                        {/* Quick Search Button (Mobile & Tablet < lg) */}
                         <button
                             type="button"
                             onClick={() => setIsSearchOpen(true)}
                             aria-label="Cari coffee shop"
-                            className="flex md:hidden h-8 w-8 items-center justify-center rounded-full border border-[#EBE5DC] bg-white text-[#19120D] shadow-xs transition-all hover:border-[#FF5C35]/50 hover:bg-[#FAF4EE] hover:text-[#FF5C35] active:scale-95 cursor-pointer"
+                            title="Cari coffee shop (⌘K)"
+                            className="flex lg:hidden shrink-0 h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#EBE5DC] bg-white text-[#19120D] shadow-xs transition-all hover:border-[#FF5C35]/50 hover:bg-[#FAF4EE] hover:text-[#FF5C35] active:scale-95 cursor-pointer"
                         >
                             <Search className="h-4 w-4 text-[#756A63]" />
                         </button>
@@ -244,9 +228,9 @@ export function Navbar() {
                             href={whatsappUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="hidden cursor-pointer items-center gap-2 rounded-full bg-[#19120D] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-300 ease-out hover:scale-105 hover:bg-[#FF5C35] hover:shadow-lg active:scale-95 sm:inline-flex lg:text-sm"
+                            className="hidden shrink-0 whitespace-nowrap cursor-pointer items-center gap-1.5 lg:gap-2 rounded-full bg-[#19120D] px-3.5 py-2 lg:px-4 xl:px-5 xl:py-2.5 text-xs xl:text-sm font-bold text-white shadow-sm transition-all duration-300 ease-out hover:scale-105 hover:bg-[#FF5C35] hover:shadow-lg active:scale-95 sm:inline-flex"
                         >
-                            <Megaphone className="h-4 w-4 text-[#FDBA74]" />
+                            <Megaphone className="h-3.5 w-3.5 lg:h-4 lg:w-4 shrink-0 text-[#FDBA74]" />
                             <span>Pasang Promo</span>
                         </a>
 
@@ -254,10 +238,14 @@ export function Navbar() {
                             href="/saved"
                             aria-label={`Lihat ${savedCount} tempat tersimpan`}
                             title={`${savedCount} Tempat Tersimpan`}
-                            className="group relative flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#EBE5DC] bg-white text-[#19120D] shadow-xs transition-all hover:border-[#FF5C35]/50 hover:bg-[#FAF4EE] hover:text-[#FF5C35] active:scale-95"
+                            className={`group relative flex shrink-0 h-8 w-8 sm:h-10 sm:w-10 xl:h-11 xl:w-11 items-center justify-center rounded-full border shadow-xs transition-all hover:border-[#FF5C35]/50 hover:bg-[#FAF4EE] hover:text-[#FF5C35] active:scale-95 ${
+                                isSavedView
+                                    ? "border-[#FF5C35] bg-[#FFECE5] text-[#FF5C35]"
+                                    : "border-[#EBE5DC] bg-white text-[#19120D]"
+                            }`}
                         >
-                            <Bookmark className={`h-4 w-4 sm:h-5 sm:w-5 text-[#FF5C35] transition-transform group-hover:scale-110 ${savedCount > 0 ? "fill-current" : ""}`} />
-                            <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5 sm:h-5 sm:w-5 items-center justify-center rounded-full border border-white sm:border-2 bg-[#FF5C35] text-[8px] sm:text-[10px] font-black text-white shadow-xs">
+                            <Bookmark className={`h-4 w-4 sm:h-4.5 sm:w-4.5 xl:h-5 xl:w-5 text-[#FF5C35] transition-transform group-hover:scale-110 ${savedCount > 0 || isSavedView ? "fill-current" : ""}`} />
+                            <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5 sm:h-4.5 sm:w-4.5 xl:h-5 xl:w-5 items-center justify-center rounded-full border border-white sm:border-2 bg-[#FF5C35] text-[8px] sm:text-[9px] xl:text-[10px] font-black text-white shadow-xs">
                                 {savedCount}
                             </span>
                         </Link>
