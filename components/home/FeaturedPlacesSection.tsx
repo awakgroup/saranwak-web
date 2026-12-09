@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -19,6 +19,33 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
     const router = useRouter();
     const { isPlaceSaved } = useSavedPlaces();
     const [displayPlaces, setDisplayPlaces] = useState<Place[]>(() => places.slice(0, 4));
+    const [activeSlide, setActiveSlide] = useState(0);
+    const carouselRef = useRef<HTMLDivElement>(null);
+
+    const handleCarouselScroll = () => {
+        const container = carouselRef.current;
+        if (!container || displayPlaces.length <= 1) return;
+
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        if (maxScroll <= 0) {
+            setActiveSlide(0);
+            return;
+        }
+
+        const ratio = Math.min(1, Math.max(0, container.scrollLeft / maxScroll));
+        const nextIndex = Math.round(ratio * (displayPlaces.length - 1));
+        setActiveSlide((prev) => (prev === nextIndex ? prev : nextIndex));
+    };
+
+    const scrollToSlide = (index: number) => {
+        const container = carouselRef.current;
+        if (!container || displayPlaces.length <= 1) return;
+
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        const targetLeft = (index / (displayPlaces.length - 1)) * maxScroll;
+        container.scrollTo({ left: targetLeft, behavior: "smooth" });
+        setActiveSlide(index);
+    };
 
     // Sinkronkan 4 spot featured langsung dari API D1 agar perubahan di CMS langsung tampil di Home
     useEffect(() => {
@@ -81,6 +108,8 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
 
             {/* 4 Cards: Mobile Horizontal Snap Carousel (155x215 rounded-2xl), Desktop 4-Column Grid */}
             <div
+                ref={carouselRef}
+                onScroll={handleCarouselScroll}
                 className="no-scrollbar flex gap-3 overflow-x-auto px-4 pb-1.5 snap-x snap-mandatory overscroll-x-contain sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
                 style={{ scrollPaddingLeft: "1rem" }}
             >
@@ -167,12 +196,24 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
             </div>
 
             {/* Mobile Carousel Indicator Dots matching Stitch 3f54a1c6760d4badb78d709f20d14900 */}
-            <div className="flex items-center justify-center gap-1.5 mt-3 mb-2 sm:hidden">
-                <span className="w-5 h-1.5 rounded-full bg-[#ac3311] transition-all" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e4e2de] transition-all" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e4e2de] transition-all" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e4e2de] transition-all" />
-            </div>
+            {displayPlaces.length > 1 && (
+                <div className="flex items-center justify-center gap-1.5 mt-3 mb-2 sm:hidden">
+                    {displayPlaces.map((place, index) => {
+                        const isActive = index === activeSlide;
+                        return (
+                            <button
+                                key={place.id}
+                                type="button"
+                                onClick={() => scrollToSlide(index)}
+                                aria-label={`Geser ke rekomendasi ${index + 1}: ${place.name}`}
+                                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                                    isActive ? "w-5 bg-[#ac3311]" : "w-1.5 bg-[#e4e2de]"
+                                }`}
+                            />
+                        );
+                    })}
+                </div>
+            )}
         </section>
     );
 }
