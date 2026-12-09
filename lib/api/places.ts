@@ -163,7 +163,7 @@ export function mapApiPlaceToLegacyPlace(place: ApiPlace): Place {
          */
         maps_url: place.google_maps_url,
         is_published: Boolean(place.is_active),
-        is_featured: FEATURED_PLACE_SLUGS.has(place.slug),
+        is_featured: Boolean(place.is_featured),
 
         /**
          * Adapter kategori.

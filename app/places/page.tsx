@@ -7,7 +7,6 @@ import { PlacesClientPage } from "@/components/PlacesClientPage";
 import {
     getPlaces as getPlacesFromApi,
     mapApiPlaceToLegacyPlace,
-    FEATURED_PLACE_SLUGS,
 } from "@/lib/api/places";
 import type { Place } from "@/types/database";
 
@@ -60,7 +59,7 @@ async function getPublishedPlaces(): Promise<Place[]> {
             apiPlaces.forEach((p) => map.set(p.slug, p));
             return Array.from(map.values()).map((p) => ({
                 ...p,
-                is_featured: FEATURED_PLACE_SLUGS.has(p.slug),
+                is_featured: Boolean(p.is_featured),
             }));
         }
     } catch (error) {
@@ -69,7 +68,7 @@ async function getPublishedPlaces(): Promise<Place[]> {
 
     return jsonPlaces.map((p) => ({
         ...p,
-        is_featured: FEATURED_PLACE_SLUGS.has(p.slug),
+        is_featured: Boolean(p.is_featured),
     }));
 }
 

@@ -13,7 +13,7 @@ import { HomeFaqSection } from "@/components/home/HomeFaqSection";
 import { HOME_FAQS } from "@/lib/faq-data";
 import { OwnerBusinessSection } from "@/components/home/OwnerBusinessSection";
 import { WhySaranwak } from "@/components/WhySaranwak";
-import { getFeaturedPlaces, type ApiPlace } from "@/lib/api/places";
+import { getFeaturedPlaces, mapApiPlaceToLegacyPlace } from "@/lib/api/places";
 import type { Place } from "@/types/database";
 
 export const revalidate = 3600;
@@ -168,30 +168,30 @@ export default async function Home() {
   );
 }
 
-const TARGET_FEATURED_SLUGS = [
-  "hq-coffee-eatery",
-  "endorphins-space",
-  "jiwani-coffee",
-  "maison-merjer",
-];
-
 async function getHomeFeaturedPlaces(): Promise<Place[]> {
-  // 1. Coba baca data lokal public/data/places.json sebagai sumber utama kurasi
+  // 1. Ambil langsung dari API/D1 agar selalu sinkron dengan status is_featured di CMS
+  try {
+    const places = await getFeaturedPlaces(4);
+
+    if (places && places.length > 0) {
+      const featured = places
+        .map(mapApiPlaceToLegacyPlace)
+        .filter((p) => Boolean(p.is_featured));
+      if (featured.length > 0) {
+        return featured.slice(0, 4);
+      }
+    }
+  } catch (error) {
+    console.error("Featured places API fetch error:", error);
+  }
+
+  // 2. Fallback baca data lokal public/data/places.json dengan status is_featured === true
   try {
     const filePath = path.join(process.cwd(), "public", "data", "places.json");
     const fileContent = await fs.readFile(filePath, "utf8");
     const jsonPlaces = JSON.parse(fileContent) as Place[];
 
-    const placeMap = new Map(jsonPlaces.map((p) => [p.slug, p]));
-    const targetPlaces = TARGET_FEATURED_SLUGS.map((slug) => placeMap.get(slug)).filter(
-      (p): p is Place => Boolean(p)
-    );
-
-    if (targetPlaces.length === TARGET_FEATURED_SLUGS.length) {
-      return targetPlaces;
-    }
-
-    const featuredPlaces = jsonPlaces.filter((p) => p.is_featured);
+    const featuredPlaces = jsonPlaces.filter((p) => Boolean(p.is_featured));
     if (featuredPlaces.length > 0) {
       return featuredPlaces.slice(0, 4);
     }
@@ -199,38 +199,7 @@ async function getHomeFeaturedPlaces(): Promise<Place[]> {
     console.error("Featured places JSON read error:", fileError);
   }
 
-  // 2. Fallback fetch API jika file JSON tidak dapat dibaca
-  try {
-    const places = await getFeaturedPlaces(4);
-
-    if (places && places.length > 0) {
-      return places.map(mapApiPlaceToLegacyPlace);
-    }
-  } catch (error) {
-    console.error("Featured places API fetch error:", error);
-  }
-
   return [];
-}
-
-function mapApiPlaceToLegacyPlace(place: ApiPlace): Place {
-  return {
-    ...place,
-
-    /**
-     * Adapter field lama.
-     * Component existing Saranwak kemungkinan masih pakai nama field lama.
-     */
-    maps_url: place.google_maps_url,
-    is_published: Boolean(place.is_active),
-    is_featured: Boolean(place.is_featured),
-
-    /**
-     * Fallback supaya komponen lama tidak crash kalau field ini belum ada.
-     */
-    tags: [],
-    gallery: [],
-  } as unknown as Place;
 }
 
 function SectionBlock({

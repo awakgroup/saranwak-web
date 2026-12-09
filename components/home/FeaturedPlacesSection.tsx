@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Bookmark, Star } from "lucide-react";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
+import { getFeaturedPlaces, mapApiPlaceToLegacyPlace } from "@/lib/api/places";
 import { useSavedPlaces, savePlaceToStorage } from "@/lib/saved-places";
 import { OpenStatusBadge } from "@/components/OpenStatusBadge";
 import type { Place } from "@/types/database";
@@ -16,13 +18,37 @@ type FeaturedPlacesSectionProps = {
 export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
     const router = useRouter();
     const { isPlaceSaved } = useSavedPlaces();
+    const [displayPlaces, setDisplayPlaces] = useState<Place[]>(() => places.slice(0, 4));
 
-    if (!places || places.length === 0) {
+    // Sinkronkan 4 spot featured langsung dari API D1 agar perubahan di CMS langsung tampil di Home
+    useEffect(() => {
+        let isCancelled = false;
+
+        getFeaturedPlaces(4)
+            .then((apiPlaces) => {
+                if (isCancelled || !apiPlaces || apiPlaces.length === 0) return;
+
+                const featured = apiPlaces
+                    .map(mapApiPlaceToLegacyPlace)
+                    .filter((p) => Boolean(p.is_featured))
+                    .slice(0, 4);
+
+                if (featured.length > 0) {
+                    setDisplayPlaces(featured);
+                }
+            })
+            .catch(() => {
+                // Tetap gunakan initial places hasil build jika offline / API gagal
+            });
+
+        return () => {
+            isCancelled = true;
+        };
+    }, []);
+
+    if (!displayPlaces || displayPlaces.length === 0) {
         return null;
     }
-
-    // Limit to 4 cards to mirror the Stitch 4-column layout perfectly
-    const displayPlaces = places.slice(0, 4);
 
     return (
         <section className="relative w-full mt-6 sm:mt-0" id="rekomendasi-populer">
