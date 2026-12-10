@@ -300,39 +300,15 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
     const selectedPrice = getSelectedPrice(effectiveParams.price);
     const selectedTagsKey = selectedTags.join(",");
     const listContainerRef = useRef<HTMLElement | null>(null);
-    const filterCardRef = useRef<HTMLDivElement | null>(null);
-    const [filterHeight, setFilterHeight] = useState<number | undefined>(undefined);
 
-    // Sinkronkan tinggi list cafe agar sama persis dengan section filter pada desktop
-    useEffect(() => {
-        const updateHeight = () => {
-            if (typeof window !== "undefined" && window.innerWidth >= 1024 && filterCardRef.current) {
-                setFilterHeight(filterCardRef.current.offsetHeight);
-            } else {
-                setFilterHeight(undefined);
-            }
-        };
-
-        updateHeight();
-
-        if (typeof window === "undefined" || !filterCardRef.current) return;
-        const observer = new ResizeObserver(() => {
-            updateHeight();
-        });
-        observer.observe(filterCardRef.current);
-        window.addEventListener("resize", updateHeight);
-
-        return () => {
-            observer.disconnect();
-            window.removeEventListener("resize", updateHeight);
-        };
-    }, []);
-
-    // Reset pagination dan scroll list container ke posisi teratas saat filter berubah tanpa menggeser window
+    // Reset pagination dan arahkan viewport ke atas daftar jika user sedang scroll jauh ke bawah saat filter berubah
     useEffect(() => {
         setVisibleCount(8);
-        if (listContainerRef.current) {
-            listContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
+        if (typeof window !== "undefined" && window.innerWidth >= 1024 && listContainerRef.current) {
+            const top = listContainerRef.current.getBoundingClientRect().top + window.scrollY - 104;
+            if (window.scrollY > top) {
+                window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+            }
         }
     }, [currentQ, effectiveParams.area, effectiveParams.category, effectiveParams.openNow, selectedPrice, selectedTagsKey]);
 
@@ -1009,7 +985,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                     </div>
                 ) : (
                     <div className="grid gap-6 lg:grid-cols-[300px_1fr] lg:items-start xl:grid-cols-[320px_1fr]">
-                        <aside className="w-full px-5 lg:px-0">
+                        <aside className="w-full px-5 lg:sticky lg:top-24 lg:px-0">
                             {/* Mobile Collapsible Filter Drawer */}
                             <details className="group mb-5 rounded-[26px] border border-[#E7D8C8] bg-[#FFFDF8] p-4 shadow-[0_14px_45px_rgba(47,35,25,0.06)] lg:hidden">
                                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
@@ -1046,8 +1022,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
 
                             {/* Desktop Filter Card */}
                             <div
-                                ref={filterCardRef}
-                                className="hidden rounded-3xl border border-[#EBE5DC] bg-white p-6 shadow-bento lg:block"
+                                className="hidden rounded-3xl border border-[#EBE5DC] bg-white p-6 shadow-bento lg:block lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain custom-scroll"
                             >
                                 <div className="mb-5 flex items-center justify-between border-b border-[#EBE5DC] pb-4">
                                     <div className="flex items-center gap-2">
@@ -1086,8 +1061,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                         <section
                             id="places-list"
                             ref={listContainerRef}
-                            style={filterHeight ? { height: `${filterHeight}px` } : undefined}
-                            className="min-w-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:pb-4 custom-scroll"
+                            className="min-w-0"
                         >
                             {/* Interactive Active Filters Bar */}
                             {hasFilter ? (
