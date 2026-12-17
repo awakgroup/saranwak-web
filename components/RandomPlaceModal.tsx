@@ -82,6 +82,9 @@ function extractPlaceTagSlugs(place: Place): string[] {
     return list;
 }
 
+let cachedRandomPlaces: Place[] | null = null;
+let inflightRandomPlacesFetch: Promise<Place[] | null> | null = null;
+
 export function RandomPlaceModal({
     isOpen,
     onClose,
@@ -101,27 +104,50 @@ export function RandomPlaceModal({
     const [pickedPlace, setPickedPlace] = useState<Place | null>(null);
     const [hasPicked, setHasPicked] = useState(false);
 
-    // Sync jika prop placesData berubah atau fetch update dari API
+    // Hanya fetch saat modal dibuka & belum ada placesData / cache
     useEffect(() => {
+        if (!isOpen) return;
+
         if (placesData && placesData.length > 0) {
             setAllPlaces(placesData);
             return;
         }
 
-        fetch("/api/places?limit=150")
-            .then((res) => {
-                if (!res.ok) throw new Error();
-                return res.json() as Promise<{ data?: Place[] }>;
-            })
-            .then((json) => {
-                if (Array.isArray(json?.data) && json.data.length > 0) {
-                    setAllPlaces(json.data);
-                }
-            })
-            .catch(() => {
-                // Fallback staticPlaces
-            });
-    }, [placesData]);
+        if (cachedRandomPlaces && cachedRandomPlaces.length > 0) {
+            setAllPlaces(cachedRandomPlaces);
+            return;
+        }
+
+        let isMounted = true;
+        if (!inflightRandomPlacesFetch) {
+            inflightRandomPlacesFetch = fetch("/api/places?limit=150")
+                .then((res) => {
+                    if (!res.ok) throw new Error();
+                    return res.json() as Promise<{ data?: Place[] }>;
+                })
+                .then((json) => {
+                    if (Array.isArray(json?.data) && json.data.length > 0) {
+                        cachedRandomPlaces = json.data;
+                        return json.data;
+                    }
+                    return null;
+                })
+                .catch(() => null)
+                .finally(() => {
+                    inflightRandomPlacesFetch = null;
+                });
+        }
+
+        inflightRandomPlacesFetch.then((data) => {
+            if (isMounted && data && data.length > 0) {
+                setAllPlaces(data);
+            }
+        });
+
+        return () => {
+            isMounted = false;
+        };
+    }, [isOpen, placesData]);
 
     function handlePickRandom() {
         const sourcePool = allPlaces.length > 0 ? allPlaces : (staticPlaces as unknown as Place[]);

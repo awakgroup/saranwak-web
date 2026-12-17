@@ -408,10 +408,12 @@ export function Navbar() {
             />
 
             {/* Kocok Tempat Modal */}
-            <RandomPlaceModal
-                isOpen={isRandomOpen}
-                onClose={() => setIsRandomOpen(false)}
-            />
+            {isRandomOpen && (
+                <RandomPlaceModal
+                    isOpen={isRandomOpen}
+                    onClose={() => setIsRandomOpen(false)}
+                />
+            )}
         </>
     );
 }
