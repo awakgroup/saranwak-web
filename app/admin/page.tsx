@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, LogOut, Mail, PlusCircle, ShieldCheck, Store, User } from "lucide-react";
+import { ExternalLink, List, LogOut, Mail, PlusCircle, ShieldCheck, User } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminTabs } from "@/components/admin/AdminTabs";
 import { PlaceForm } from "@/components/admin/PlaceForm";
@@ -635,8 +635,8 @@ export default function AdminPage() {
     }
 
     return (
-        <main className="min-h-screen bg-[#161311] px-4 pt-0 pb-28 text-[#E9E1DD] sm:px-5 xl:pb-10 xl:pt-10">
-            <section className="mx-auto max-w-md xl:max-w-7xl">
+        <main className="min-h-screen w-full overflow-x-clip bg-[#161311] px-4 pt-0 pb-28 text-[#E9E1DD] sm:px-5 xl:pb-10 xl:pt-10">
+            <section className="mx-auto w-full max-w-md xl:max-w-7xl">
                 <AdminHeader
                     activeTab={activeTab}
                     isEditMode={isEditMode}
@@ -798,32 +798,32 @@ export default function AdminPage() {
             {!loadingMeta && (mobileSection === "list" || mobileSection === "profile") ? (
                 <nav
                     aria-label="Admin Mobile Navigation"
-                    className="fixed inset-x-0 bottom-0 z-40 border-t border-[#444748]/30 bg-[#1E1B19] pb-[env(safe-area-inset-bottom,0px)] xl:hidden"
+                    className="fixed bottom-0 left-0 right-0 z-40 mx-auto max-w-md border-t border-[#444748]/30 bg-[#1E1B19] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] xl:hidden"
                 >
-                    <div className="mx-auto grid h-16 max-w-md grid-cols-3">
+                    <div className="grid grid-cols-3 gap-1">
                         <button
                             type="button"
                             onClick={() => {
                                 setMobileSection("list");
                                 window.scrollTo({ top: 0, behavior: "smooth" });
                             }}
-                            className={`flex flex-col items-center justify-center gap-1 transition-all duration-150 hover:bg-[#2D2927] active:scale-95 ${
+                            className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold tracking-wider transition-colors active:scale-95 ${
                                 mobileSection === "list"
-                                    ? "font-bold text-white"
-                                    : "text-[#C4C7C8]"
+                                    ? "bg-[#2D2927] text-white"
+                                    : "text-[#C4C7C8] hover:text-[#E9E1DD]"
                             }`}
                         >
-                            <Store className="h-[22px] w-[22px]" />
-                            <span className="text-xs font-semibold">Daftar</span>
+                            <List className="h-5 w-5" />
+                            <span>Daftar</span>
                         </button>
 
                         <button
                             type="button"
                             onClick={handleCreateNewMobile}
-                            className="flex flex-col items-center justify-center gap-1 text-[#C4C7C8] transition-all duration-150 hover:bg-[#2D2927] active:scale-95"
+                            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold tracking-wider text-[#C4C7C8] transition-colors hover:text-[#E9E1DD] active:scale-95"
                         >
-                            <PlusCircle className="h-[22px] w-[22px]" />
-                            <span className="text-xs font-semibold">Tambah</span>
+                            <PlusCircle className="h-5 w-5" />
+                            <span>Tambah</span>
                         </button>
 
                         <button
@@ -832,14 +832,14 @@ export default function AdminPage() {
                                 setMobileSection("profile");
                                 window.scrollTo({ top: 0, behavior: "smooth" });
                             }}
-                            className={`flex flex-col items-center justify-center gap-1 transition-all duration-150 hover:bg-[#2D2927] active:scale-95 ${
+                            className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold tracking-wider transition-colors active:scale-95 ${
                                 mobileSection === "profile"
-                                    ? "font-bold text-white"
-                                    : "text-[#C4C7C8]"
+                                    ? "bg-[#2D2927] text-white"
+                                    : "text-[#C4C7C8] hover:text-[#FFB4AB]"
                             }`}
                         >
-                            <User className="h-[22px] w-[22px]" />
-                            <span className="text-xs font-semibold">Profil</span>
+                            <User className="h-5 w-5" />
+                            <span>Profil</span>
                         </button>
                     </div>
                 </nav>
