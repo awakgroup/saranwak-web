@@ -153,7 +153,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
             {
                 question: "Fasilitas apa saja yang penting untuk nugas di cafe Padang?",
                 answer:
-                    "Prioritas utama adalah koneksi WiFi stabil minimal 20-50 Mbps, stopkontak listrik mudah dijangkau, meja dengan tinggi standar, dan pencahayaan yang cukup.",
+                    "Prioritas utama adalah koneksi WiFi stabil, stopkontak listrik mudah dijangkau, meja dengan tinggi standar, dan pencahayaan yang cukup.",
             },
             {
                 question: "Apakah ada cafe di Padang yang buka hingga larut malam untuk nugas?",

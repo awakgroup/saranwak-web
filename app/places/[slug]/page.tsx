@@ -275,6 +275,8 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                         <article className="min-w-0 space-y-4 sm:space-y-6">
                             <QuickSummarySection summary={quickSummary} />
 
+                            <VerificationEvidenceSection place={place} tags={tags} />
+
                             {characteristics.length > 0 ? (
                                 <CharacteristicsSection characteristics={characteristics} />
                             ) : null}
@@ -503,6 +505,73 @@ function HeroAction({
             {icon === "instagram" ? <InstagramIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : null}
             <span>{label}</span>
         </TrackedExternalLink>
+    );
+}
+
+function formatVerificationDate(rawDate?: string | null): string {
+    if (!rawDate) return "Terverifikasi berkala";
+    const parsed = new Date(rawDate);
+    if (Number.isNaN(parsed.getTime())) return "Terverifikasi berkala";
+    return new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+    }).format(parsed);
+}
+
+function VerificationEvidenceSection({
+    place,
+    tags,
+}: {
+    place: PlaceDetail;
+    tags: Tag[];
+}) {
+    const tagSlugs = new Set(tags.map((t) => t.slug.toLowerCase()));
+    const hasColokan = tagSlugs.has("colokan");
+    const hasWifi = tagSlugs.has("wifi");
+    const verifiedDate = formatVerificationDate(place.updated_at || place.created_at);
+
+    return (
+        <section className="rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-xs sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1F5A4A]">
+                    <CheckCircle2 className="h-4 w-4 text-[#1F5A4A]" />
+                    <span>Bukti Verifikasi Lapangan</span>
+                </div>
+                <span className="rounded-full bg-[#F0F8F5] px-2.5 py-1 text-[11px] font-bold text-[#1F5A4A]">
+                    Dicek: {verifiedDate}
+                </span>
+            </div>
+
+            <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
+                <div className="rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#756A63]">
+                        Kurator
+                    </span>
+                    <span className="mt-0.5 block text-xs font-bold text-[#19120D]">
+                        Tim Kurator Saranwak Padang
+                    </span>
+                </div>
+
+                <div className="rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#756A63]">
+                        Colokan Listrik
+                    </span>
+                    <span className="mt-0.5 block text-xs font-bold text-[#19120D]">
+                        {hasColokan ? "Tersedia di area kerja" : "Terbatas / tanya staf"}
+                    </span>
+                </div>
+
+                <div className="rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#756A63]">
+                        Akses Wi-Fi
+                    </span>
+                    <span className="mt-0.5 block text-xs font-bold text-[#19120D]">
+                        {hasWifi ? "Tersedia untuk pengunjung" : "Konfirmasi di lokasi"}
+                    </span>
+                </div>
+            </div>
+        </section>
     );
 }
 

@@ -122,7 +122,7 @@ const MOBILE_FOUNDERS = [
 const FAQS = [
     {
         q: "Bagaimana cara Saranwak memverifikasi kafe?",
-        a: "Tim kami mengumpulkan data langsung di lokasi atau dari kurasi komunitas terpercaya, memeriksa colokan listrik, menguji kecepatan Wi-Fi, kenyamanan meja, ketersediaan mushola, dan pemisahan area merokok.",
+        a: "Tim kami mengumpulkan data langsung di lokasi atau dari kurasi komunitas terpercaya, memeriksa colokan listrik, memastikan ketersediaan Wi-Fi, kenyamanan meja, ketersediaan mushola, dan pemisahan area merokok.",
     },
     {
         q: "Apakah pemilik kedai kopi bisa mendaftarkan tempatnya secara gratis?",
@@ -256,7 +256,7 @@ export default async function AboutPage() {
                                     <h3 className="text-[13px] text-[#0d0401] font-bold">Kebutuhan WFC Pasti</h3>
                                 </div>
                                 <p className="text-[12px] text-[#4e4540] leading-relaxed">
-                                    Kejelasan rasio stopkontak per meja, uji kecepatan Wi-Fi riil (Mbps), kestabilan kursi ergonomis, serta tingkat desibel kebisingan.
+                                    Kejelasan ketersediaan stopkontak, akses Wi-Fi di area kerja, kenyamanan kursi ergonomis, serta suasana ruang.
                                 </p>
                             </div>
                         </div>

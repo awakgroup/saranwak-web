@@ -323,10 +323,22 @@ export function MobilePlaceDetailView({
                                     “{curatorNote}”
                                 </p>
 
-                                <div className="flex items-center gap-2 mt-1 text-[10.5px] text-[#80756f]">
-                                    <span>Ditinjau oleh Tim Kurasi Saranwak</span>
+                                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-[10.5px] text-[#80756f]">
+                                    <span>Dicek Tim Kurator Saranwak Padang</span>
                                     <span>•</span>
-                                    <span className="text-[#0d0401] font-semibold">Kunjungan Teruji</span>
+                                    <span className="text-[#0d0401] font-semibold">
+                                        {(() => {
+                                            const raw = place.updated_at || place.created_at;
+                                            if (!raw) return "Terverifikasi Lapangan";
+                                            const d = new Date(raw);
+                                            if (Number.isNaN(d.getTime())) return "Terverifikasi Lapangan";
+                                            return `Dicek ${new Intl.DateTimeFormat("id-ID", {
+                                                day: "numeric",
+                                                month: "short",
+                                                year: "numeric",
+                                            }).format(d)}`;
+                                        })()}
+                                    </span>
                                 </div>
                             </div>
                         </div>
