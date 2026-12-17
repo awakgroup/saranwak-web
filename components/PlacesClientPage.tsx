@@ -985,7 +985,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                     </div>
                 ) : (
                     <div className="grid gap-6 lg:grid-cols-[300px_1fr] lg:items-start xl:grid-cols-[320px_1fr]">
-                        <aside className="w-full px-5 lg:sticky lg:top-24 lg:px-0">
+                        <aside className="w-full px-5 lg:px-0">
                             {/* Mobile Collapsible Filter Drawer */}
                             <details className="group mb-5 rounded-[26px] border border-[#E7D8C8] bg-[#FFFDF8] p-4 shadow-[0_14px_45px_rgba(47,35,25,0.06)] lg:hidden">
                                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
@@ -1022,7 +1022,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
 
                             {/* Desktop Filter Card */}
                             <div
-                                className="hidden rounded-3xl border border-[#EBE5DC] bg-white p-6 shadow-bento lg:block lg:max-h-[calc(100vh-7.5rem)] lg:overflow-y-auto lg:overscroll-contain custom-scroll"
+                                className="hidden rounded-3xl border border-[#EBE5DC] bg-white p-6 shadow-bento lg:block"
                             >
                                 <div className="mb-5 flex items-center justify-between border-b border-[#EBE5DC] pb-4">
                                     <div className="flex items-center gap-2">
