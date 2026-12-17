@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Plus } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminTabs } from "@/components/admin/AdminTabs";
 import { PlaceForm } from "@/components/admin/PlaceForm";
@@ -627,11 +628,13 @@ export default function AdminPage() {
     }
 
     return (
-        <main className="min-h-screen bg-neutral-950 px-4 pt-5 pb-28 text-white sm:px-5 sm:pt-8 xl:pb-10 lg:pt-10">
+        <main className="min-h-screen bg-[#161311] px-4 pt-4 pb-28 text-[#E9E1DD] sm:px-5 sm:pt-8 xl:pb-10 lg:pt-10">
             <section className="mx-auto max-w-7xl">
                 <AdminHeader
                     activeTab={activeTab}
                     isEditMode={isEditMode}
+                    showMobileBack={mobileSection === "form"}
+                    onMobileBack={() => setMobileSection("list")}
                     onLogout={handleLogout}
                 />
 
@@ -639,14 +642,14 @@ export default function AdminPage() {
 
                 {/* Mobile Quick Switcher antara Data Tempat & Form Input/Edit */}
                 {!loadingMeta ? (
-                    <div className="sticky top-2 z-30 mb-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-neutral-900/95 p-1.5 backdrop-blur-xl xl:hidden">
+                    <div className="sticky top-2 z-30 mb-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#444748]/40 bg-[#1E1B19]/95 p-1.5 backdrop-blur-xl xl:hidden">
                         <button
                             type="button"
                             onClick={() => setMobileSection("list")}
                             className={`rounded-xl px-3 py-2.5 text-xs font-black transition ${
                                 mobileSection === "list"
-                                    ? "bg-white text-black shadow-sm"
-                                    : "text-neutral-300 hover:bg-white/10"
+                                    ? "bg-white text-[#161311] shadow-sm"
+                                    : "text-[#C4C7C8] hover:bg-white/10"
                             }`}
                         >
                             Daftar Tempat ({places.length})
@@ -657,8 +660,8 @@ export default function AdminPage() {
                             onClick={() => setMobileSection("form")}
                             className={`truncate rounded-xl px-3 py-2.5 text-xs font-black transition ${
                                 mobileSection === "form"
-                                    ? "bg-white text-black shadow-sm"
-                                    : "text-neutral-300 hover:bg-white/10"
+                                    ? "bg-white text-[#161311] shadow-sm"
+                                    : "text-[#C4C7C8] hover:bg-white/10"
                             }`}
                         >
                             {isEditMode ? `Edit: ${form.name || "Tempat"}` : "+ Input Baru"}
@@ -667,7 +670,7 @@ export default function AdminPage() {
                 ) : null}
 
                 {loadingMeta ? (
-                    <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-6 text-sm text-neutral-300 sm:rounded-[28px] sm:p-8">
+                    <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-6 text-sm text-[#C4C7C8] sm:rounded-[28px] sm:p-8">
                         Loading CMS...
                     </div>
                 ) : (
@@ -726,14 +729,26 @@ export default function AdminPage() {
                 )}
             </section>
 
+            {/* Mobile Floating + Tambah Button when in List view */}
+            {!loadingMeta && mobileSection === "list" ? (
+                <button
+                    type="button"
+                    onClick={handleCreateNewMobile}
+                    className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-3 text-xs font-black text-[#161311] shadow-[0_12px_30px_rgba(0,0,0,0.5)] transition active:scale-95 xl:hidden"
+                >
+                    <Plus className="h-4 w-4" />
+                    <span>Tambah</span>
+                </button>
+            ) : null}
+
             <style jsx global>{`
         .input-cms {
           width: 100%;
-          border-radius: 16px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          background: rgba(255, 255, 255, 0.04);
-          padding: 12px 14px;
-          color: white;
+          border-radius: 12px;
+          border: 1px solid rgba(68, 71, 72, 0.5);
+          background: #100e0c;
+          padding: 11px 14px;
+          color: #e9e1dd;
           outline: none;
           transition: 0.2s ease;
           font-size: 16px;
@@ -741,19 +756,19 @@ export default function AdminPage() {
 
         @media (min-width: 640px) {
           .input-cms {
-            border-radius: 18px;
-            padding: 14px 16px;
+            border-radius: 16px;
+            padding: 13px 16px;
             font-size: 15px;
           }
         }
 
         .input-cms::placeholder {
-          color: rgba(255, 255, 255, 0.35);
+          color: rgba(196, 199, 200, 0.4);
         }
 
         .input-cms:focus {
-          border-color: rgba(255, 255, 255, 0.35);
-          background: rgba(255, 255, 255, 0.07);
+          border-color: #ffb4a3;
+          box-shadow: 0 0 0 1px rgba(255, 180, 163, 0.4);
         }
       `}</style>
         </main>

@@ -1,6 +1,7 @@
 import type { AdminPlace } from "@/types/admin";
 import { getCategoryName } from "@/lib/admin-utils";
-import { Star } from "lucide-react";
+import { getSafePlaceImageUrl } from "@/lib/image-url";
+import { Plus, RefreshCw, Search, Star } from "lucide-react";
 
 export type PlaceStatusFilter = "all" | "live" | "draft" | "featured";
 
@@ -58,13 +59,15 @@ export function PlaceListPanel({
         placeSearch || placeStatusFilter !== "all" || placeSort !== "newest";
 
     return (
-        <aside className="min-w-0 space-y-6">
-            <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-[28px] sm:p-5 md:p-7 xl:sticky xl:top-6">
-                <div className="mb-4 flex items-start justify-between gap-3 sm:mb-5">
+        <aside className="min-w-0 space-y-4 sm:space-y-6">
+            <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-3.5 sm:rounded-[28px] sm:p-5 md:p-7 xl:sticky xl:top-6">
+                <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5">
                     <div>
-                        <h2 className="text-xl font-black sm:text-2xl">Data Tempat</h2>
+                        <h2 className="text-lg font-black text-[#E9E1DD] sm:text-2xl">
+                            Data Tempat
+                        </h2>
 
-                        <p className="mt-1 text-xs text-neutral-500 sm:text-sm">
+                        <p className="mt-0.5 text-xs text-[#C4C7C8]/75 sm:text-sm">
                             {filteredPlaces.length} dari {places.length} tempat
                         </p>
                     </div>
@@ -74,38 +77,99 @@ export function PlaceListPanel({
                             <button
                                 type="button"
                                 onClick={onCreateNew}
-                                className="rounded-full bg-white px-3.5 py-2 text-xs font-black text-black transition hover:bg-neutral-200 xl:hidden"
+                                className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-2 text-xs font-black text-[#161311] transition hover:bg-[#E2E2E2] xl:hidden"
                             >
-                                + Tambah
+                                <Plus className="h-3.5 w-3.5" />
+                                <span>Tambah</span>
                             </button>
                         ) : null}
 
                         <button
                             type="button"
                             onClick={onRefresh}
-                            className="rounded-full border border-white/10 px-3.5 py-2 text-xs font-bold transition hover:bg-white hover:text-black sm:px-4"
+                            aria-label="Refresh data tempat"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#444748]/50 bg-[#100E0C] px-3 py-2 text-xs font-bold text-[#E9E1DD] transition hover:bg-white hover:text-[#161311] sm:px-4"
                         >
-                            Refresh
+                            <RefreshCw className="h-3.5 w-3.5" />
+                            <span className="hidden sm:inline">Refresh</span>
                         </button>
                     </div>
                 </div>
 
-                <div className="mb-4 grid grid-cols-4 gap-1.5 sm:gap-2 xl:grid-cols-2">
-                    <AdminMiniSummary label="Total" value={placeSummary.total} />
-                    <AdminMiniSummary label="Live" value={placeSummary.live} />
-                    <AdminMiniSummary label="Draft" value={placeSummary.draft} />
-                    <AdminMiniSummary label="Featured" value={placeSummary.featured} />
+                {/* 4-column KPI strip matching Stitch Data Tempat */}
+                <div className="mb-4 grid grid-cols-4 gap-2 xl:grid-cols-2">
+                    <AdminMiniSummary label="Total" value={placeSummary.total} tone="neutral" />
+                    <AdminMiniSummary label="Live" value={placeSummary.live} tone="emerald" />
+                    <AdminMiniSummary label="Draft" value={placeSummary.draft} tone="muted" />
+                    <AdminMiniSummary label="Featured" value={placeSummary.featured} tone="terracotta" />
                 </div>
 
-                <div className="mb-4 space-y-2.5 rounded-[20px] border border-white/10 bg-black/20 p-2.5 sm:space-y-3 sm:rounded-[22px] sm:p-3">
-                    <input
-                        value={placeSearch}
-                        onChange={(event) => onSearchChange(event.target.value)}
-                        placeholder="Cari nama, area, kategori..."
-                        className="input-cms"
-                    />
+                {/* Search & Filter Card */}
+                <div className="mb-4 space-y-2.5 rounded-2xl border border-[#444748]/35 bg-[#100E0C]/70 p-2.5 sm:space-y-3 sm:p-3">
+                    <div className="relative flex items-center">
+                        <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#C4C7C8]/60" />
+                        <input
+                            value={placeSearch}
+                            onChange={(event) => onSearchChange(event.target.value)}
+                            placeholder="Cari nama, area, kategori..."
+                            className="input-cms !pl-10"
+                        />
+                    </div>
 
-                    <div className="grid grid-cols-2 gap-2 xl:grid-cols-1">
+                    {/* Mobile Horizontal Filter Chips + Sort */}
+                    <div className="flex items-center gap-2 xl:hidden">
+                        <div className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto py-0.5">
+                            {(
+                                [
+                                    { key: "all", label: "Semua" },
+                                    { key: "live", label: "Live" },
+                                    { key: "draft", label: "Draft" },
+                                    { key: "featured", label: "Featured" },
+                                ] as const
+                            ).map((chip) => {
+                                const active = placeStatusFilter === chip.key;
+                                return (
+                                    <button
+                                        key={chip.key}
+                                        type="button"
+                                        onClick={() => onStatusFilterChange(chip.key)}
+                                        className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold transition ${
+                                            active
+                                                ? "bg-white text-[#161311]"
+                                                : "border border-[#444748]/50 bg-[#1E1B19] text-[#C4C7C8]"
+                                        }`}
+                                    >
+                                        {chip.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        <select
+                            value={placeSort}
+                            onChange={(event) =>
+                                onSortChange(event.target.value as PlaceSortOption)
+                            }
+                            aria-label="Urutkan"
+                            className="shrink-0 rounded-full border border-[#444748]/50 bg-[#1E1B19] px-3 py-1.5 text-[11px] font-bold text-[#E9E1DD] outline-none"
+                        >
+                            <option value="newest" className="bg-[#1E1B19]">
+                                Terbaru
+                            </option>
+                            <option value="name_asc" className="bg-[#1E1B19]">
+                                A-Z
+                            </option>
+                            <option value="featured_first" className="bg-[#1E1B19]">
+                                Featured
+                            </option>
+                            <option value="draft_first" className="bg-[#1E1B19]">
+                                Draft
+                            </option>
+                        </select>
+                    </div>
+
+                    {/* Desktop Select Filters */}
+                    <div className="hidden xl:grid xl:grid-cols-1 xl:gap-2">
                         <select
                             value={placeStatusFilter}
                             onChange={(event) =>
@@ -113,16 +177,16 @@ export function PlaceListPanel({
                             }
                             className="input-cms"
                         >
-                            <option value="all" className="bg-neutral-900">
+                            <option value="all" className="bg-[#1E1B19]">
                                 Semua status
                             </option>
-                            <option value="live" className="bg-neutral-900">
+                            <option value="live" className="bg-[#1E1B19]">
                                 Live
                             </option>
-                            <option value="draft" className="bg-neutral-900">
+                            <option value="draft" className="bg-[#1E1B19]">
                                 Draft
                             </option>
-                            <option value="featured" className="bg-neutral-900">
+                            <option value="featured" className="bg-[#1E1B19]">
                                 Featured
                             </option>
                         </select>
@@ -134,16 +198,16 @@ export function PlaceListPanel({
                             }
                             className="input-cms"
                         >
-                            <option value="newest" className="bg-neutral-900">
+                            <option value="newest" className="bg-[#1E1B19]">
                                 Terbaru
                             </option>
-                            <option value="name_asc" className="bg-neutral-900">
+                            <option value="name_asc" className="bg-[#1E1B19]">
                                 Nama A-Z
                             </option>
-                            <option value="featured_first" className="bg-neutral-900">
+                            <option value="featured_first" className="bg-[#1E1B19]">
                                 Featured dulu
                             </option>
-                            <option value="draft_first" className="bg-neutral-900">
+                            <option value="draft_first" className="bg-[#1E1B19]">
                                 Draft dulu
                             </option>
                         </select>
@@ -153,7 +217,7 @@ export function PlaceListPanel({
                         <button
                             type="button"
                             onClick={onResetFilter}
-                            className="w-full rounded-2xl border border-white/10 px-4 py-3 text-xs font-black text-neutral-300 transition hover:bg-white hover:text-black"
+                            className="w-full rounded-xl border border-[#444748]/50 px-4 py-2.5 text-xs font-black text-[#FFB4A3] transition hover:bg-white hover:text-[#161311]"
                         >
                             Reset Filter
                         </button>
@@ -200,41 +264,57 @@ function PlaceListItem({
     onEdit: () => void;
     onDelete: () => void;
 }) {
+    const thumbUrl = getSafePlaceImageUrl(place.image_url);
+
     return (
         <div
-            className={`rounded-2xl border p-4 transition ${selected
-                    ? "border-white bg-white text-black"
-                    : "border-white/10 bg-white/[0.03]"
+            className={`rounded-2xl border p-3.5 transition sm:p-4 ${selected
+                    ? "border-white bg-white text-[#161311]"
+                    : "border-[#444748]/35 bg-[#221F1D]"
                 }`}
         >
             <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                    <h3 className="truncate font-black leading-tight">{place.name}</h3>
+                <div className="flex min-w-0 items-start gap-3">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#444748]/40 bg-[#100E0C]">
+                        <img
+                            src={thumbUrl}
+                            alt={place.name}
+                            className="h-full w-full object-cover"
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                        />
+                    </div>
 
-                    <p
-                        className={`mt-1 line-clamp-2 text-xs ${selected ? "text-black/60" : "text-neutral-500"
-                            }`}
-                    >
-                        {getCategoryName(place.categories)} · {place.area || "Tanpa area"}
-                    </p>
+                    <div className="min-w-0">
+                        <h3 className="truncate text-sm font-black leading-tight sm:text-base">
+                            {place.name}
+                        </h3>
 
-                    <p
-                        className={`mt-2 text-xs font-bold ${selected ? "text-black/60" : "text-neutral-500"
-                            }`}
-                    >
-                        Harga: {place.price_range || "Belum ada"}
-                    </p>
+                        <p
+                            className={`mt-1 line-clamp-1 text-xs ${selected ? "text-[#161311]/70" : "text-[#C4C7C8]/75"
+                                }`}
+                        >
+                            {getCategoryName(place.categories)} · {place.area || "Tanpa area"}
+                        </p>
+
+                        <p
+                            className={`mt-1.5 text-xs font-bold ${selected ? "text-[#161311]/70" : "text-[#FFB4A3]"
+                                }`}
+                        >
+                            {place.price_range || "Belum ada harga"}
+                        </p>
+                    </div>
                 </div>
 
                 <div className="flex shrink-0 flex-col items-end gap-1.5">
                     <div
-                        className={`rounded-full px-2 py-1 text-[10px] font-black uppercase ${place.is_published
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${place.is_published
                                 ? selected
-                                    ? "bg-black text-white"
-                                    : "bg-emerald-400/10 text-emerald-300"
+                                    ? "bg-[#161311] text-white"
+                                    : "bg-[#68FCBF]/15 text-[#68FCBF]"
                                 : selected
                                     ? "bg-black/10 text-black"
-                                    : "bg-neutral-700 text-neutral-300"
+                                    : "bg-[#383432] text-[#C4C7C8]"
                             }`}
                     >
                         {place.is_published ? "Live" : "Draft"}
@@ -244,7 +324,7 @@ function PlaceListItem({
                         <div
                             className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${selected
                                     ? "bg-violet-900 text-violet-100"
-                                    : "bg-violet-500/20 text-violet-300 border border-violet-500/30"
+                                    : "border border-violet-500/30 bg-violet-500/20 text-violet-300"
                                 }`}
                         >
                             Admin CMS
@@ -256,7 +336,7 @@ function PlaceListItem({
                             title="Featured"
                             className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${selected
                                     ? "bg-amber-400 text-black"
-                                    : "bg-amber-400/10 text-amber-300"
+                                    : "bg-[#B52701]/25 text-[#FFB4A3]"
                                 }`}
                         >
                             <Star className="h-2.5 w-2.5 fill-current" />
@@ -266,13 +346,13 @@ function PlaceListItem({
                 </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="mt-3.5 grid grid-cols-2 gap-2">
                 <button
                     type="button"
                     onClick={onEdit}
                     className={`rounded-xl px-3 py-2.5 text-xs font-black transition ${selected
-                            ? "bg-black text-white"
-                            : "bg-white text-black hover:bg-neutral-200"
+                            ? "bg-[#161311] text-white"
+                            : "bg-white text-[#161311] hover:bg-[#E2E2E2]"
                         }`}
                 >
                     Edit
@@ -282,7 +362,7 @@ function PlaceListItem({
                     type="button"
                     onClick={onDelete}
                     disabled={deleting}
-                    className="rounded-xl border border-red-400/20 px-3 py-2.5 text-xs font-black text-red-300 transition hover:bg-red-400/10 disabled:opacity-60"
+                    className="rounded-xl border border-[#FFB4AB]/25 px-3 py-2.5 text-xs font-black text-[#FFB4AB] transition hover:bg-[#93000A]/30 disabled:opacity-60"
                 >
                     {deleting ? "..." : "Delete"}
                 </button>
@@ -291,14 +371,31 @@ function PlaceListItem({
     );
 }
 
-function AdminMiniSummary({ label, value }: { label: string; value: number }) {
+function AdminMiniSummary({
+    label,
+    value,
+    tone = "neutral",
+}: {
+    label: string;
+    value: number;
+    tone?: "neutral" | "emerald" | "muted" | "terracotta";
+}) {
+    const toneClasses = {
+        neutral: "text-[#E9E1DD]",
+        emerald: "text-[#68FCBF]",
+        muted: "text-[#C4C7C8]",
+        terracotta: "text-[#FFB4A3]",
+    }[tone];
+
     return (
-        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2 sm:rounded-2xl sm:p-3">
-            <p className="truncate text-[9px] font-black uppercase tracking-[0.14em] text-neutral-500 sm:text-[10px] sm:tracking-[0.18em]">
+        <div className="rounded-xl border border-[#444748]/35 bg-[#100E0C]/70 p-2.5 text-center sm:p-3 xl:text-left">
+            <p className={`truncate text-[9px] font-black uppercase tracking-[0.14em] sm:text-[10px] ${toneClasses}`}>
                 {label}
             </p>
 
-            <p className="mt-0.5 text-lg font-black text-white sm:mt-1 sm:text-xl">{value}</p>
+            <p className={`mt-0.5 text-lg font-black tabular-nums sm:mt-1 sm:text-xl ${toneClasses}`}>
+                {value}
+            </p>
         </div>
     );
 }

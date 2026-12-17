@@ -139,8 +139,11 @@ export function PlaceForm({
         <form onSubmit={onSubmit} className="space-y-5 sm:space-y-6">
             <AdminPanel title="Data Utama">
                 {isEditMode ? (
-                    <div className="rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm font-bold text-amber-200">
-                        Mode edit: {form.name}
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-[#FFB4A3]/30 bg-[#B52701]/20 px-3.5 py-2.5 text-xs font-bold text-[#FFB4A3] sm:text-sm">
+                        <div className="flex items-center gap-2 min-w-0">
+                            <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFB4A3] animate-pulse" />
+                            <span className="truncate">Mode edit: {form.name}</span>
+                        </div>
                     </div>
                 ) : null}
 
@@ -779,13 +782,13 @@ export function PlaceForm({
             </AdminPanel>
 
             {/* Mobile Sticky Save Bar */}
-            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-neutral-950/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] backdrop-blur-xl xl:hidden">
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#444748]/40 bg-[#161311]/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] backdrop-blur-xl xl:hidden">
                 <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
                     <div className="min-w-0">
-                        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-neutral-400">
+                        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#FFB4A3]">
                             {isEditMode ? "Mode Edit" : "Tempat Baru"}
                         </p>
-                        <p className="truncate text-xs font-bold text-white">
+                        <p className="truncate text-xs font-bold text-[#E9E1DD]">
                             {form.name.trim() || "Belum ada nama"}
                         </p>
                     </div>
@@ -795,7 +798,7 @@ export function PlaceForm({
                             <button
                                 type="button"
                                 onClick={onResetForm}
-                                className="rounded-xl border border-white/15 px-3.5 py-2.5 text-xs font-black text-neutral-200 transition hover:bg-white/10"
+                                className="rounded-xl border border-[#444748]/60 px-3.5 py-2.5 text-xs font-black text-[#E9E1DD] transition hover:bg-white/10"
                             >
                                 Batal
                             </button>
@@ -804,7 +807,7 @@ export function PlaceForm({
                         <button
                             type="submit"
                             disabled={loadingSubmit}
-                            className="rounded-xl bg-white px-4 py-2.5 text-xs font-black text-black transition hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#161311] transition hover:bg-[#E2E2E2] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             {loadingSubmit
                                 ? "Menyimpan..."
