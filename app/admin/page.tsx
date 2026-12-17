@@ -279,16 +279,40 @@ export default function AdminPage() {
     }
 
     function toggleTag(tagId: string) {
+        const clickedTag = tags.find((t) => t.id === tagId);
+        const oppositeSlug =
+            clickedTag?.slug === "tenang"
+                ? "rame"
+                : clickedTag?.slug === "rame"
+                    ? "tenang"
+                    : null;
+        const oppositeTag = oppositeSlug
+            ? tags.find((t) => t.slug === oppositeSlug)
+            : null;
+
         setForm((prev) => {
             const isSelected = prev.tag_ids.includes(tagId);
 
+            if (isSelected) {
+                return {
+                    ...prev,
+                    tag_ids: prev.tag_ids.filter((id) => id !== tagId),
+                };
+            }
+
+            const nextIds = oppositeTag
+                ? prev.tag_ids.filter((id) => id !== oppositeTag.id)
+                : prev.tag_ids;
+
             return {
                 ...prev,
-                tag_ids: isSelected
-                    ? prev.tag_ids.filter((id) => id !== tagId)
-                    : [...prev.tag_ids, tagId],
+                tag_ids: [...nextIds, tagId],
             };
         });
+
+        if (oppositeTag && !form.tag_ids.includes(tagId) && form.tag_ids.includes(oppositeTag.id)) {
+            toast.info(`Tag "${clickedTag?.name}" dan "${oppositeTag.name}" saling eksklusif — "${oppositeTag.name}" otomatis dilepas.`);
+        }
     }
 
     function updatePhotoUrl(index: number, value: string) {

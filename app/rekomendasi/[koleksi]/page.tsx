@@ -8,9 +8,11 @@ import { ArrowLeft, ChevronRight, HelpCircle, Lightbulb, MapPin, Sparkles } from
 import { PlaceCard } from "@/components/PlaceCard";
 import {
     CURATED_COLLECTIONS,
+    extractPlaceTagSlugs,
     getCuratedCollection,
     type CuratedCollection,
 } from "@/lib/curated-collections";
+import { getStartingPriceLabel } from "@/lib/place-filters";
 import {
     getPlaces as getPlacesFromApi,
     mapApiPlaceToLegacyPlace,
@@ -90,33 +92,22 @@ async function getAllPlaces(): Promise<Place[]> {
 }
 
 function filterPlacesByCollection(places: Place[], collection: CuratedCollection): Place[] {
-    return places.filter((place) => {
+    const filtered = places.filter((place) => {
         if (!place.is_published) return false;
         if (collection.customFilter) {
             return collection.customFilter(place);
         }
 
-        const tagSlugs: string[] = [];
-        (place.place_tags || []).forEach((pt) => {
-            const t = pt.tags;
-            if (Array.isArray(t)) {
-                t.forEach((item) => {
-                    if (item?.slug) tagSlugs.push(item.slug.toLowerCase());
-                });
-            } else if (t && typeof t === "object" && "slug" in t && typeof t.slug === "string") {
-                tagSlugs.push(t.slug.toLowerCase());
-            }
-        });
-
-        // Juga cek format tags API jika ada
-        if (Array.isArray((place as unknown as { tags?: Array<{ slug?: string }> }).tags)) {
-            (place as unknown as { tags?: Array<{ slug?: string }> }).tags?.forEach((t) => {
-                if (t.slug) tagSlugs.push(t.slug.toLowerCase());
-            });
-        }
-
-        return collection.filterTags.some((tag) => tagSlugs.includes(tag.toLowerCase()));
+        const tagSlugs = extractPlaceTagSlugs(place);
+        return collection.filterTags.some((tag) => tagSlugs.has(tag.toLowerCase()));
     });
+
+    if (collection.scorePlace) {
+        const scorer = collection.scorePlace;
+        return filtered.slice().sort((a, b) => scorer(b) - scorer(a));
+    }
+
+    return filtered;
 }
 
 export default async function CuratedCollectionPage({
@@ -302,6 +293,64 @@ export default async function CuratedCollectionPage({
                         </div>
                     </div>
                 </section>
+
+                {/* Top 5 Editor Picks with Reasons */}
+                {matchedPlaces.length > 0 ? (
+                    <section className="mt-8 rounded-[28px] border border-[#E7D8C8] bg-[#FFFDF8] p-6 shadow-[0_12px_40px_rgba(47,35,25,0.05)] sm:p-7">
+                        <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+                            <div>
+                                <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#FF5C35]">
+                                    TOP {Math.min(5, matchedPlaces.length)} PILIHAN SARANWAK
+                                </p>
+                                <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight text-[#201813]">
+                                    Paling Direkomendasikan untuk {collection.shortTitle}
+                                </h2>
+                            </div>
+                            <span className="text-xs font-semibold text-[#756A60]">
+                                Diurutkan berdasarkan kecocokan fasilitas &amp; suasana
+                            </span>
+                        </div>
+
+                        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+                            {matchedPlaces.slice(0, 5).map((place, idx) => {
+                                const reason =
+                                    collection.getReason?.(place) ||
+                                    `Cocok untuk ${collection.shortTitle}`;
+                                const price = getStartingPriceLabel(place);
+
+                                return (
+                                    <Link
+                                        key={`top-${place.id}`}
+                                        href={`/places/${place.slug}/`}
+                                        className="group flex flex-col justify-between rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#FF5C35]/60 hover:shadow-md"
+                                    >
+                                        <div>
+                                            <div className="mb-2.5 flex items-center justify-between gap-2">
+                                                <span className="inline-flex h-6 items-center rounded-full bg-[#19120D] px-2.5 text-[11px] font-extrabold text-[#FDBA74]">
+                                                    #{idx + 1}
+                                                </span>
+                                                <span className="text-xs font-extrabold text-[#C8784A]">
+                                                    {price}
+                                                </span>
+                                            </div>
+
+                                            <h3 className="line-clamp-1 font-sans text-sm font-extrabold text-[#19120D] transition-colors group-hover:text-[#FF5C35]">
+                                                {place.name}
+                                            </h3>
+                                            <p className="mt-0.5 text-[11px] font-semibold text-[#756A60]">
+                                                {place.area || place.city || "Padang"}
+                                            </p>
+                                        </div>
+
+                                        <p className="mt-3 rounded-xl bg-[#FAF6F0] px-2.5 py-2 text-[11px] font-semibold leading-snug text-[#4B4038]">
+                                            {reason}
+                                        </p>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </section>
+                ) : null}
 
                 {/* Places Grid */}
                 <section className="mt-8">

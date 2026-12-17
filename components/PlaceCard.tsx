@@ -364,11 +364,24 @@ function getPlaceArea(place: Place): string {
 }
 
 function getPlaceSubtitle(place: Place): string {
-    if (place.short_description) {
-        return place.short_description.slice(0, 42);
+    if (place.short_description?.trim()) {
+        return place.short_description.trim();
     }
-    if (place.description) {
-        return place.description.slice(0, 42);
+    const charTitle = (place as unknown as { characteristics?: Array<{ title?: string }> | null }).characteristics?.[0]?.title?.trim();
+    if (charTitle) {
+        return charTitle;
     }
-    return "Tempat ngopi & ruang kerja santai";
+    if (place.vibe?.trim()) {
+        return place.vibe.trim();
+    }
+    if (place.description?.trim()) {
+        const firstSentence = place.description.trim().split(/[.!?]/)[0]?.trim() || "";
+        if (firstSentence.length <= 68) {
+            return firstSentence;
+        }
+        const words = firstSentence.slice(0, 68).trim();
+        const lastSpace = words.lastIndexOf(" ");
+        return `${(lastSpace > 20 ? words.slice(0, lastSpace) : words).trim()}…`;
+    }
+    return `Spot kopi kurasi di ${getPlaceArea(place)}`;
 }

@@ -1,5 +1,28 @@
 import type { Place } from "@/types/database";
-import { getPlacePriceBounds } from "@/lib/place-filters";
+import { getPlacePriceBounds, getStartingPriceLabel } from "@/lib/place-filters";
+
+export function extractPlaceTagSlugs(place: Place): Set<string> {
+    const tagSlugs = new Set<string>();
+    (place.place_tags || []).forEach((pt) => {
+        const t = pt.tags;
+        if (Array.isArray(t)) {
+            t.forEach((item) => {
+                if (item?.slug) tagSlugs.add(item.slug.toLowerCase());
+            });
+        } else if (t && typeof t === "object" && "slug" in t && typeof t.slug === "string") {
+            tagSlugs.add(t.slug.toLowerCase());
+        }
+    });
+
+    const apiTags = (place as unknown as { tags?: Array<{ slug?: string }> }).tags;
+    if (Array.isArray(apiTags)) {
+        apiTags.forEach((t) => {
+            if (t.slug) tagSlugs.add(t.slug.toLowerCase());
+        });
+    }
+
+    return tagSlugs;
+}
 
 export interface CuratedCollection {
     slug: string;
@@ -13,6 +36,8 @@ export interface CuratedCollection {
     editorialParagraphs: string[];
     filterTags: string[];
     customFilter?: (place: Place) => boolean;
+    scorePlace?: (place: Place) => number;
+    getReason?: (place: Place) => string;
     tips: string[];
     faqs: { question: string; answer: string }[];
 }
@@ -33,6 +58,30 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
             "Area outdoor sangat ideal untuk nongkrong santai bersama komunitas atau teman tanpa merasa pengap. Di daftar ini, Saranwak memilihkan tempat-tempat ngopi outdoor terbaik di Padang yang memiliki pencahayaan temaram hangat saat malam hari dan sirkulasi udara yang nyaman.",
         ],
         filterTags: ["outdoor"],
+        customFilter: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            return tags.has("outdoor");
+        },
+        scorePlace: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            return (
+                (place.is_featured ? 3 : 0) +
+                (tags.has("healing") ? 2 : 0) +
+                (tags.has("nongkrong") ? 2 : 0) +
+                (tags.has("smoking-area") ? 1 : 0) +
+                (tags.has("aesthetic") ? 1 : 0)
+            );
+        },
+        getReason: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            const highlights = [
+                "Area outdoor terbuka",
+                tags.has("aesthetic") ? "spot estetik" : null,
+                tags.has("smoking-area") ? "smoking-friendly" : null,
+                tags.has("healing") ? "suasana santai sore" : null,
+            ].filter(Boolean);
+            return highlights.join(" · ");
+        },
         tips: [
             "Waktu terbaik berkunjung adalah pukul 16.30 - 18.30 WIB untuk menikmati pemandangan senja Padang tanpa terik panas.",
             "Pastikan memilih tempat yang memiliki kanopi atau area semi-outdoor cadangan jika tiba-tiba turun hujan sore khas Padang.",
@@ -65,6 +114,37 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
             "Saranwak mengkurasi cafe nugas di Padang yang memenuhi kriteria meja ergonomis yang pas untuk laptop, jarak antar meja yang tidak terlalu sempit, serta suasana yang tidak terlalu bising di jam-jam siang hingga malam.",
         ],
         filterTags: ["nugas", "wfc", "colokan", "wifi"],
+        customFilter: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            // Syarat ketat: wajib siap kerja (WFC + WiFi + Colokan) dan bukan tempat live-musik
+            return (
+                tags.has("wfc") &&
+                tags.has("wifi") &&
+                tags.has("colokan") &&
+                !tags.has("live-musik")
+            );
+        },
+        scorePlace: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            return (
+                (place.is_featured ? 4 : 0) +
+                (tags.has("tenang") ? 4 : 0) +
+                (tags.has("ac") ? 2 : 0) +
+                (tags.has("meeting") ? 2 : 0) +
+                (tags.has("indoor") ? 1 : 0) +
+                (tags.has("rame") ? -3 : 0)
+            );
+        },
+        getReason: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            const points = [
+                "WiFi + Colokan siap",
+                tags.has("tenang") ? "suasana tenang" : null,
+                tags.has("ac") ? "indoor ber-AC" : null,
+                tags.has("meeting") ? "ramah meeting" : null,
+            ].filter(Boolean);
+            return points.join(" · ");
+        },
         tips: [
             "Datang di siang hari antara pukul 11.00 - 15.00 WIB untuk mendapatkan spot dekat colokan dan suasana yang lebih tenang sebelum ramai di sore hari.",
             "Pilih tempat yang menyediakan area indoor ber-AC dan stopkontak di setiap barisan meja.",
@@ -97,6 +177,34 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
             "Kategori nongkrong ini memuat cafe-cafe di Padang yang memiliki tempat duduk komunal yang lapang, menu cemilan sharing yang beragam, serta atmosfer hangat yang bikin betah duduk berjam-jam tanpa canggung.",
         ],
         filterTags: ["nongkrong", "rame"],
+        customFilter: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            return (
+                tags.has("nongkrong") &&
+                (tags.has("rame") || tags.has("outdoor") || tags.has("live-musik") || tags.has("board-game"))
+            );
+        },
+        scorePlace: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            return (
+                (place.is_featured ? 3 : 0) +
+                (tags.has("rame") ? 3 : 0) +
+                (tags.has("live-musik") ? 2 : 0) +
+                (tags.has("outdoor") ? 2 : 0) +
+                (tags.has("board-game") ? 2 : 0) +
+                (tags.has("photobox") ? 1 : 0)
+            );
+        },
+        getReason: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            const points = [
+                tags.has("rame") ? "Atmosfer seru & hidup" : "Spot kumpul santai",
+                tags.has("live-musik") ? "ada live musik" : null,
+                tags.has("outdoor") ? "area outdoor lega" : null,
+                tags.has("board-game") ? "tersedia board game" : null,
+            ].filter(Boolean);
+            return points.join(" · ");
+        },
         tips: [
             "Untuk kumpul rombongan di atas 5 orang, pilih cafe dengan kapasitas seating area komunal atau meja panjang di area outdoor.",
             "Cek apakah cafe memiliki variasi menu non-kopi dan makanan ringan sharing seperti kentang goreng, tahu cabe garam, atau roti bakar.",
@@ -124,6 +232,33 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
             "Kurasi ini memilihkan coffee shop di Padang yang memiliki tata ruang nyaman, pencahayaan warm aesthetic, serta alunan playlist musik yang lembut sehingga kamu dan teman kencan bisa saling bercerita dengan nyaman.",
         ],
         filterTags: ["nge-date", "tenang", "aesthetic"],
+        customFilter: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            return (
+                tags.has("nge-date") &&
+                (tags.has("tenang") || tags.has("aesthetic") || tags.has("cozy")) &&
+                !tags.has("live-musik")
+            );
+        },
+        scorePlace: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            return (
+                (place.is_featured ? 3 : 0) +
+                (tags.has("tenang") ? 4 : 0) +
+                (tags.has("aesthetic") ? 3 : 0) +
+                (tags.has("cozy") ? 2 : 0) +
+                (tags.has("rame") ? -3 : 0)
+            );
+        },
+        getReason: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            const points = [
+                tags.has("tenang") ? "Suasana tenang & intim" : "Vibes hangat",
+                tags.has("aesthetic") ? "interior estetik" : null,
+                tags.has("cozy") ? "seating cozy" : null,
+            ].filter(Boolean);
+            return points.join(" · ");
+        },
         tips: [
             "Pilih jam temu sekitar pukul 16.30 atau 19.30 WIB untuk suasana pencahayaan lampu temaram yang paling estetik.",
             "Pilih tempat duduk pojok semi-private agar percakapan lebih fokus dan tidak terganggu lalu-lalang pengunjung lain.",
@@ -154,6 +289,25 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         customFilter: (place: Place) => {
             const { min } = getPlacePriceBounds(place);
             return min > 0 && min < 25000;
+        },
+        scorePlace: (place: Place) => {
+            const { min } = getPlacePriceBounds(place);
+            const tags = extractPlaceTagSlugs(place);
+            return (
+                Math.max(0, Math.round((25000 - min) / 1000)) +
+                (tags.has("wifi") && tags.has("colokan") ? 3 : 0) +
+                (place.is_featured ? 2 : 0)
+            );
+        },
+        getReason: (place: Place) => {
+            const tags = extractPlaceTagSlugs(place);
+            const price = getStartingPriceLabel(place);
+            const extras = [
+                `Mulai ${price}`,
+                tags.has("wifi") && tags.has("colokan") ? "WiFi + Colokan" : null,
+                tags.has("ac") ? "ber-AC" : null,
+            ].filter(Boolean);
+            return extras.join(" · ");
         },
         tips: [
             "Cek promo 'happy hour' atau paket bundling kopi + toast yang sering ditawarkan cafe di hari kerja (weekdays).",
