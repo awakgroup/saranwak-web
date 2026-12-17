@@ -28,7 +28,25 @@ function isDirectGoogleImageUrl(url: string) {
     return url.includes("lh3.googleusercontent.com");
 }
 
-export function getSafePlaceImageUrl(imageUrl?: string | null) {
+function applyGoogleImageResize(url: string, width: number) {
+    if (!url.includes("lh3.googleusercontent.com/d/")) {
+        return url;
+    }
+
+    // If URL already has size parameters (e.g. =w800 or =s640), leave it intact
+    if (/=[ws]\d+/.test(url)) {
+        return url;
+    }
+
+    return `${url}=w${width}-rw`;
+}
+
+export function getSafePlaceImageUrl(
+    imageUrl?: string | null,
+    options?: { width?: number }
+) {
+    const targetWidth = options?.width ?? 800;
+
     if (!imageUrl) {
         return PLACEHOLDER_IMAGE;
     }
@@ -40,14 +58,14 @@ export function getSafePlaceImageUrl(imageUrl?: string | null) {
     }
 
     if (isDirectGoogleImageUrl(trimmedUrl)) {
-        return trimmedUrl;
+        return applyGoogleImageResize(trimmedUrl, targetWidth);
     }
 
     if (isGoogleDriveUrl(trimmedUrl)) {
         const fileId = extractGoogleDriveFileId(trimmedUrl);
 
         if (fileId) {
-            return `https://lh3.googleusercontent.com/d/${fileId}`;
+            return `https://lh3.googleusercontent.com/d/${fileId}=w${targetWidth}-rw`;
         }
 
         return PLACEHOLDER_IMAGE;

@@ -113,8 +113,10 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                 className="no-scrollbar flex gap-3 overflow-x-auto px-4 pb-1.5 snap-x snap-mandatory overscroll-x-contain sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
                 style={{ scrollPaddingLeft: "1rem" }}
             >
-                {displayPlaces.map((place) => {
-                    const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url);
+                {displayPlaces.map((place, index) => {
+                    const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url, {
+                        width: 480,
+                    });
                     const district = getDistrictName(place);
                     const subtitle = getVibeSubtitle(place);
                     const priceLabel = getDisplayPrice(place);
@@ -138,6 +140,7 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                                 src={imageUrl}
                                 alt={place.name}
                                 fill
+                                priority={index === 0}
                                 sizes="(max-width: 640px) 160px, (max-width: 1024px) 50vw, 25vw"
                                 className="pointer-events-none object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                             />

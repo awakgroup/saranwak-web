@@ -48,12 +48,14 @@ type HighlightItem = {
     iconType: string;
 };
 
-export function PlaceCard({ place, userDistance }: PlaceCardProps) {
+export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
     const router = useRouter();
     const { isPlaceSaved } = useSavedPlaces();
     const isSaved = isPlaceSaved(place.slug);
     const detailHref = `/places/${place.slug}`;
-    const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url);
+    const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url, {
+        width: 640,
+    });
     const district = getPlaceArea(place);
     const subtitle = getPlaceSubtitle(place);
     const priceText = getDisplayPrice(place);
@@ -77,6 +79,7 @@ export function PlaceCard({ place, userDistance }: PlaceCardProps) {
                 src={imageUrl}
                 alt={place.name}
                 fill
+                priority={position === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="pointer-events-none object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />

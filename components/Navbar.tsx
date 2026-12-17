@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -16,8 +17,16 @@ import {
     Search,
 } from "lucide-react";
 import { useSavedPlaces } from "@/lib/saved-places";
-import { SavedPlacesModal } from "@/components/SavedPlacesModal";
-import { QuickSearchModal } from "@/components/QuickSearchModal";
+
+const SavedPlacesModal = dynamic(
+    () => import("@/components/SavedPlacesModal").then((mod) => mod.SavedPlacesModal),
+    { ssr: false }
+);
+
+const QuickSearchModal = dynamic(
+    () => import("@/components/QuickSearchModal").then((mod) => mod.QuickSearchModal),
+    { ssr: false }
+);
 
 const WHATSAPP_NUMBER = "6281932097214";
 const whatsappPromoMessage = encodeURIComponent(

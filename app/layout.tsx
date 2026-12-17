@@ -183,6 +183,14 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${plusJakartaSans.variable} ${caveat.variable}`}
     >
+      <head>
+        <link
+          rel="preconnect"
+          href="https://lh3.googleusercontent.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
+      </head>
       <body className="font-sans antialiased text-[#141414]">
         <Navbar />
         {children}
