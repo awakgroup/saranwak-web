@@ -60,34 +60,35 @@ export default function AdminLoginPage() {
     }
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-[#100E0C] px-4 py-6 text-[#E9E1DD] antialiased">
-            <div className="flex w-full max-w-sm flex-col items-center gap-6">
-                <section className="flex w-full flex-col gap-6 rounded-xl border border-[#444748]/40 bg-[#1E1B19] p-6">
-                    <header className="flex flex-col gap-2">
-                        <div className="flex items-center gap-2">
-                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#B52701]">
-                                <span className="text-xs font-semibold text-[#FFCDC2]">S</span>
-                            </div>
-                            <span className="text-[10px] font-bold tracking-widest text-[#C4C7C8]">
-                                SARANWAK CMS
-                            </span>
+        <main className="flex min-h-screen flex-col items-center justify-center bg-[#100E0C] p-6 text-[#E9E1DD] antialiased selection:bg-[#B52701] selection:text-[#FFCDC2]">
+            <div className="flex w-full max-w-[420px] flex-col items-center">
+                <section className="w-full rounded-xl border border-[#444748] bg-[#1E1B19] p-6 sm:p-8">
+                    {/* Brand Badge */}
+                    <div className="mb-6 flex items-center gap-3 sm:mb-7">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B52701] text-base font-bold tracking-tight text-white">
+                            S
                         </div>
+                        <span className="text-[10px] font-bold tracking-widest text-[#C4C7C8]">
+                            SARANWAK CMS
+                        </span>
+                    </div>
 
-                        <div className="flex flex-col gap-1 pt-1">
-                            <h1 className="text-2xl font-semibold leading-8 tracking-tight text-[#E9E1DD]">
-                                Admin Login
-                            </h1>
-                            <p className="text-sm leading-5 text-[#C4C7C8]">
-                                Masuk untuk mengelola database coffee shop &amp; spot WFC Saranwak Padang.
-                            </p>
-                        </div>
-                    </header>
+                    {/* Heading & Subtitle */}
+                    <div className="mb-6 sm:mb-7">
+                        <h1 className="mb-2 text-2xl font-semibold leading-8 tracking-tight text-[#E9E1DD]">
+                            Admin Login
+                        </h1>
+                        <p className="text-sm leading-5 text-[#C4C7C8]">
+                            Masuk untuk mengelola database coffee shop &amp; spot WFC Saranwak Padang.
+                        </p>
+                    </div>
 
-                    <form onSubmit={handleLogin} className="flex flex-col gap-4">
-                        <div className="flex flex-col gap-1">
+                    {/* Login Form */}
+                    <form onSubmit={handleLogin} className="space-y-5">
+                        <div>
                             <label
                                 htmlFor="username"
-                                className="text-xs font-semibold text-[#E9E1DD]"
+                                className="mb-2 block text-xs font-semibold text-[#C4C7C8]"
                             >
                                 Username
                             </label>
@@ -98,20 +99,20 @@ export default function AdminLoginPage() {
                                 value={username}
                                 onChange={(event) => setUsername(event.target.value)}
                                 placeholder="admin"
-                                className="input-cms"
+                                className="w-full rounded-lg border border-[#444748] bg-[#100E0C] px-3.5 py-2.5 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/40 transition-colors duration-150 focus:border-[#FFB4A3] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]/30 sm:text-sm"
                                 autoComplete="username"
                                 required
                             />
                         </div>
 
-                        <div className="flex flex-col gap-1">
+                        <div>
                             <label
                                 htmlFor="password"
-                                className="text-xs font-semibold text-[#E9E1DD]"
+                                className="mb-2 block text-xs font-semibold text-[#C4C7C8]"
                             >
                                 Password
                             </label>
-                            <div className="relative flex items-center">
+                            <div className="relative">
                                 <input
                                     id="password"
                                     name="password"
@@ -119,7 +120,7 @@ export default function AdminLoginPage() {
                                     value={password}
                                     onChange={(event) => setPassword(event.target.value)}
                                     placeholder="••••••••"
-                                    className="input-cms pr-10"
+                                    className="w-full rounded-lg border border-[#444748] bg-[#100E0C] py-2.5 pl-3.5 pr-11 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/40 transition-colors duration-150 focus:border-[#FFB4A3] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]/30 sm:text-sm"
                                     autoComplete="current-password"
                                     required
                                 />
@@ -129,7 +130,7 @@ export default function AdminLoginPage() {
                                     aria-label={
                                         showPassword ? "Sembunyikan password" : "Tampilkan password"
                                     }
-                                    className="absolute right-2.5 flex items-center justify-center rounded-lg p-1 text-[#C4C7C8] transition-colors hover:text-[#E9E1DD]"
+                                    className="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-[#C4C7C8] transition-colors duration-150 hover:text-[#E9E1DD] focus:outline-none"
                                 >
                                     {showPassword ? (
                                         <EyeOff className="h-5 w-5" />
@@ -146,21 +147,24 @@ export default function AdminLoginPage() {
                             </div>
                         ) : null}
 
-                        <button
-                            type="submit"
-                            disabled={loading}
-                            className="mt-1 w-full rounded-lg bg-white px-4 py-3 text-xs font-semibold text-[#100E0C] transition-all duration-150 hover:bg-[#E2E2E2] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                            {loading ? "Masuk..." : "Masuk ke CMS"}
-                        </button>
+                        <div className="pt-2">
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-xs font-semibold text-[#2F3131] transition-colors duration-150 hover:bg-[#E2E2E2] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3] focus:ring-offset-2 focus:ring-offset-[#1E1B19] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                <span>{loading ? "Masuk..." : "Masuk ke CMS"}</span>
+                            </button>
+                        </div>
                     </form>
-
-                    <footer className="border-t border-[#444748]/30 pt-2 text-center">
-                        <p className="text-xs text-[#C4C7C8]/70">
-                            Saranwak CMS · PWA Ready
-                        </p>
-                    </footer>
                 </section>
+
+                {/* Subtle Footer */}
+                <footer className="mt-6 text-center">
+                    <p className="text-xs text-[#C4C7C8]/60">
+                        Saranwak CMS · PWA Ready
+                    </p>
+                </footer>
             </div>
 
             <style jsx global>{`
