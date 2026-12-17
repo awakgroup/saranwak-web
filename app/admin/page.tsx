@@ -854,7 +854,7 @@ export default function AdminPage() {
 
                             {/* FORM VIEW (Add / Edit) */}
                             {mobileSection === "form" ? (
-                                <div className="mx-auto w-full min-w-0 max-w-4xl space-y-5 sm:space-y-6">
+                                <div className="w-full min-w-0 space-y-5 sm:space-y-6">
                                     <div className="hidden items-center justify-between xl:flex">
                                         <button
                                             type="button"

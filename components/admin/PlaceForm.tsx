@@ -5,6 +5,7 @@ import {
     ChevronDown,
     FileEdit,
     ImagePlus,
+    Info,
     Loader2,
     MapPin,
     SlidersHorizontal,
@@ -150,8 +151,34 @@ export function PlaceForm({
 
     return (
         <form id="edit-venue-form" onSubmit={onSubmit} className="space-y-4 sm:space-y-6">
+            {/* Desktop Page Header matching Stitch HTML */}
+            <div className="hidden flex-wrap items-center justify-between gap-4 xl:flex">
+                <div className="space-y-1">
+                    <div className="flex items-center gap-3">
+                        <h1 className="text-4xl font-bold tracking-tight text-[#E9E1DD]">
+                            {isEditMode ? "Update Data Tempat" : "Input Data Tempat"}
+                        </h1>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#444748]/60 bg-[#2D2927] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
+                            <span
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                    form.is_published ? "bg-[#45DFA4]" : "bg-[#FFB4A3]"
+                                }`}
+                            />
+                            <span>
+                                {isEditMode
+                                    ? `Mode Edit: ${form.name.trim() || "Tempat"}`
+                                    : `Status: ${form.is_published ? "Live" : "Draft"}`}
+                            </span>
+                        </span>
+                    </div>
+                    <p className="text-sm text-[#C4C7C8]">
+                        Lengkapi detail kurasi kedai kopi spesialti sebelum dipublikasikan ke direktori Saranwak.
+                    </p>
+                </div>
+            </div>
+
             {isEditMode ? (
-                <div className="flex items-center justify-between rounded-xl border border-[#FFB4A3]/30 bg-[#B52701]/20 px-3.5 py-2.5 text-xs font-semibold text-[#FFB4A3]">
+                <div className="flex items-center justify-between rounded-xl border border-[#FFB4A3]/30 bg-[#B52701]/20 px-3.5 py-2.5 text-xs font-semibold text-[#FFB4A3] xl:hidden">
                     <div className="flex min-w-0 items-center gap-2">
                         <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#FFB4A3]" />
                         <span className="truncate">Mode edit: {form.name}</span>
@@ -159,7 +186,7 @@ export function PlaceForm({
                     <FileEdit className="h-4 w-4 shrink-0 text-[#FFB4A3]" />
                 </div>
             ) : (
-                <div className="flex items-center">
+                <div className="flex items-center xl:hidden">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#444748]/60 bg-[#221F1D] px-2.5 py-0.5 text-[10px] font-bold text-[#C4C7C8]">
                         <span
                             className={`h-1.5 w-1.5 rounded-full ${
@@ -170,6 +197,9 @@ export function PlaceForm({
                     </span>
                 </div>
             )}
+
+            <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 xl:grid-cols-12">
+                <div className="space-y-4 sm:space-y-6 xl:col-span-7">
 
             <AdminPanel
                 title="Data Utama"
@@ -365,6 +395,9 @@ export function PlaceForm({
                 </div>
             </AdminPanel>
 
+                </div>
+
+                <div className="space-y-4 sm:space-y-6 xl:col-span-5">
             <AdminPanel
                 title="Lokasi, Harga & Jam"
                 icon={<MapPin className="h-[18px] w-[18px]" />}
@@ -847,7 +880,7 @@ export function PlaceForm({
                     </div>
                 ) : null}
 
-                <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto]">
+                <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto] xl:hidden">
                     <button
                         type="submit"
                         disabled={loadingSubmit}
@@ -871,6 +904,61 @@ export function PlaceForm({
                     ) : null}
                 </div>
             </AdminPanel>
+                </div>
+            </div>
+
+            {/* Desktop Sticky Bottom Action Bar matching Stitch HTML */}
+            <div className="sticky bottom-0 z-20 -mx-8 mt-6 hidden border-t border-[#444748]/40 bg-[#1E1B19]/95 px-8 py-4 backdrop-blur-md xl:block">
+                <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+                    <div className="flex items-center gap-2 text-xs text-[#C4C7C8]">
+                        <Info className="h-4 w-4 text-[#FFB4A3]" />
+                        <span>
+                            {isEditMode
+                                ? `Sedang mengedit "${form.name.trim() || "Tempat"}".`
+                                : "Perubahan belum disimpan ke direktori."}
+                        </span>
+                    </div>
+
+                    {isEditMode ? (
+                        <div className="flex items-center gap-3">
+                            <button
+                                type="button"
+                                onClick={onResetForm}
+                                className="rounded-lg border border-[#444748]/60 bg-transparent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#2D2927] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]"
+                            >
+                                Batal
+                            </button>
+                            <button
+                                type="submit"
+                                form="edit-venue-form"
+                                disabled={loadingSubmit}
+                                className="rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-[#2F3131] transition-colors hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-[#FFB4A3] disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {loadingSubmit ? "Menyimpan..." : "Simpan Perubahan"}
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="flex items-center gap-3">
+                            <button
+                                type="button"
+                                disabled={loadingSubmit}
+                                onClick={() => onQuickSave?.(false)}
+                                className="rounded-lg border border-[#444748]/60 bg-transparent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#2D2927] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3] disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {loadingSubmit ? "Menyimpan..." : "Simpan Draft"}
+                            </button>
+                            <button
+                                type="button"
+                                disabled={loadingSubmit}
+                                onClick={() => onQuickSave?.(true)}
+                                className="rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-[#2F3131] transition-colors hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-[#FFB4A3] disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {loadingSubmit ? "Menyimpan..." : "Publish"}
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </div>
 
             {/* Mobile Sticky Save Bar */}
             <footer className="fixed inset-x-0 bottom-0 z-50 border-t border-[#444748]/40 bg-[#221F1D]/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] backdrop-blur-md xl:hidden">
