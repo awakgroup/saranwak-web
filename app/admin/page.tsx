@@ -635,8 +635,8 @@ export default function AdminPage() {
     }
 
     return (
-        <main className="min-h-screen w-full overflow-x-clip bg-[#161311] px-4 pt-0 pb-28 text-[#E9E1DD] sm:px-5 xl:pb-10 xl:pt-10">
-            <section className="mx-auto w-full max-w-md xl:max-w-7xl">
+        <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#161311] pt-0 pb-28 text-[#E9E1DD] xl:pb-10 xl:pt-10">
+            <section className="mx-auto w-full min-w-0 max-w-md xl:max-w-7xl xl:px-6">
                 <AdminHeader
                     activeTab={activeTab}
                     isEditMode={isEditMode}
@@ -646,7 +646,8 @@ export default function AdminPage() {
                     onLogout={handleLogout}
                 />
 
-                <AdminTabs activeTab={activeTab} onChange={setActiveTab} />
+                <div className="w-full min-w-0 px-4 pt-4 sm:px-5 xl:px-0 xl:pt-0">
+                    <AdminTabs activeTab={activeTab} onChange={setActiveTab} />
 
                 {loadingMeta ? (
                     <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-6 text-sm text-[#C4C7C8] sm:rounded-[28px] sm:p-8">
@@ -792,6 +793,7 @@ export default function AdminPage() {
                         ) : null}
                     </div>
                 )}
+                </div>
             </section>
 
             {/* Mobile Fixed 3-Tab Bottom Navigation matching Stitch HTML */}
