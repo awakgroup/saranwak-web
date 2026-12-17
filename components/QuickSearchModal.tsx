@@ -69,8 +69,22 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
         let isMounted = true;
         setIsLoading(true);
 
-        fetch("/data/places.json")
-            .then((res) => res.json() as Promise<QuickSearchPlace[]>)
+        fetch("/api/places?limit=150")
+            .then(async (res) => {
+                if (!res.ok) throw new Error("Failed to fetch /api/places");
+                const json = (await res.json()) as {
+                    success?: boolean;
+                    data?: QuickSearchPlace[];
+                };
+                if (!json.success || !Array.isArray(json.data)) {
+                    throw new Error("Invalid /api/places payload");
+                }
+                return json.data;
+            })
+            .catch(async () => {
+                const fallbackRes = await fetch("/data/places.json");
+                return (await fallbackRes.json()) as QuickSearchPlace[];
+            })
             .then((data) => {
                 if (isMounted) {
                     cachedPlaces = data;
