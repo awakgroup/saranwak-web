@@ -11,7 +11,9 @@ import {
     Mail,
     PlusCircle,
     Search,
+    Server,
     ShieldCheck,
+    Store,
     User,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
@@ -925,87 +927,223 @@ export default function AdminPage() {
 
                             {/* PROFILE VIEW (Mobile & Desktop) */}
                             {mobileSection === "profile" ? (
-                                <div className="mx-auto max-w-lg space-y-5 pt-2 xl:pt-0">
-                                    {/* Admin Data Card */}
-                                    <section className="space-y-5 rounded-xl border border-[#444748]/40 bg-[#221F1D] p-5">
-                                        <div className="flex items-center gap-4">
-                                            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#FFB4A3]/20 bg-[#B52701] text-[#FFCDC2]">
-                                                <span className="text-2xl font-bold">A</span>
+                                <>
+                                    {/* Mobile Profil View */}
+                                    <div className="mx-auto max-w-lg space-y-5 pt-2 xl:hidden">
+                                        {/* Admin Data Card */}
+                                        <section className="space-y-5 rounded-xl border border-[#444748]/40 bg-[#221F1D] p-5">
+                                            <div className="flex items-center gap-4">
+                                                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#FFB4A3]/20 bg-[#B52701] text-[#FFCDC2]">
+                                                    <span className="text-2xl font-bold">A</span>
+                                                </div>
+
+                                                <div className="min-w-0 flex-1 space-y-1">
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <h2 className="truncate text-base font-semibold text-[#E9E1DD]">
+                                                            Admin Saranwak
+                                                        </h2>
+                                                        <span className="inline-flex items-center gap-1 rounded-full border border-[#444748]/60 bg-[#2D2927] px-2.5 py-0.5 text-[10px] font-bold text-[#E9E1DD]">
+                                                            <ShieldCheck className="h-3 w-3 text-[#FFB4A3]" />
+                                                            Administrator
+                                                        </span>
+                                                    </div>
+                                                    <p className="truncate text-xs text-[#C4C7C8]">@admin</p>
+                                                </div>
                                             </div>
 
-                                            <div className="min-w-0 flex-1 space-y-1">
-                                                <div className="flex flex-wrap items-center gap-2">
-                                                    <h2 className="truncate text-base font-semibold text-[#E9E1DD]">
-                                                        Admin Saranwak
-                                                    </h2>
-                                                    <span className="inline-flex items-center gap-1 rounded-full border border-[#444748]/60 bg-[#2D2927] px-2.5 py-0.5 text-[10px] font-bold text-[#E9E1DD]">
-                                                        <ShieldCheck className="h-3 w-3 text-[#FFB4A3]" />
-                                                        Administrator
+                                            <div className="h-px bg-[#444748]/30" />
+
+                                            <div className="flex items-center justify-between gap-3">
+                                                <div className="flex items-center gap-2.5 text-[#C4C7C8]">
+                                                    <Mail className="h-[18px] w-[18px]" />
+                                                    <span className="text-xs">Email</span>
+                                                </div>
+                                                <span className="text-sm font-medium text-[#E9E1DD]">
+                                                    admin@saranwak.com
+                                                </span>
+                                            </div>
+                                        </section>
+
+                                        {/* Account & App Info Section */}
+                                        <section className="divide-y divide-[#444748]/30 rounded-xl border border-[#444748]/40 bg-[#221F1D]">
+                                            <div className="flex items-center justify-between px-5 py-3.5">
+                                                <span className="text-xs text-[#C4C7C8]">Status</span>
+                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#68FCBF]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#45DFA4]">
+                                                    <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
+                                                    Aktif
+                                                </span>
+                                            </div>
+
+                                            <div className="flex items-center justify-between px-5 py-3.5">
+                                                <span className="text-xs text-[#C4C7C8]">Versi</span>
+                                                <span className="text-xs font-medium text-[#E9E1DD]">
+                                                    Saranwak CMS · PWA Ready
+                                                </span>
+                                            </div>
+
+                                            <a
+                                                href="/"
+                                                className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#2D2927]"
+                                            >
+                                                <span className="text-xs text-[#C4C7C8]">Website Publik</span>
+                                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFB4A3]">
+                                                    <span>saranwak.com</span>
+                                                    <ExternalLink className="h-3.5 w-3.5" />
+                                                </span>
+                                            </a>
+                                        </section>
+
+                                        {/* Logout Action */}
+                                        <section className="pt-1">
+                                            <button
+                                                type="button"
+                                                onClick={handleLogout}
+                                                className="flex w-full items-center justify-between rounded-xl border border-[#FFB4AB]/40 bg-[#221F1D] px-5 py-3.5 text-[#FFB4AB] transition-all duration-150 hover:bg-[#93000A]/25 active:scale-95"
+                                            >
+                                                <div className="flex items-center gap-3">
+                                                    <LogOut className="h-5 w-5" />
+                                                    <span className="text-sm font-semibold">Keluar dari CMS</span>
+                                                </div>
+                                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFB4AB]/80">
+                                                    Logout
+                                                </span>
+                                            </button>
+                                        </section>
+                                    </div>
+
+                                    {/* Desktop Profil View matching Stitch HTML */}
+                                    <div className="mx-auto hidden max-w-5xl xl:block">
+                                        <div className="mb-8 flex items-end justify-between">
+                                            <div>
+                                                <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[#FFB4A3]">
+                                                    Curator Workspace
+                                                </p>
+                                                <h1 className="text-4xl font-bold tracking-tight text-[#E9E1DD]">
+                                                    Profil
+                                                </h1>
+                                            </div>
+                                            <div className="text-xs text-[#C4C7C8]">
+                                                Session active · Encrypted
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+                                            {/* Left Card: Admin Identity */}
+                                            <section className="flex flex-col justify-between gap-6 rounded-xl border border-[#444748] bg-[#1E1B19] p-6 lg:col-span-7">
+                                                <div className="flex items-start justify-between gap-4">
+                                                    <div className="flex items-center gap-4">
+                                                        <div className="relative">
+                                                            <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-[#444748] bg-[#B52701] text-2xl font-bold text-[#FFCDC2]">
+                                                                A
+                                                            </div>
+                                                            <div className="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-lg border border-[#444748] bg-[#2D2927] text-[#FFB4A3]">
+                                                                <Coffee className="h-4 w-4" />
+                                                            </div>
+                                                        </div>
+
+                                                        <div>
+                                                            <h2 className="text-xl font-semibold text-[#E9E1DD]">
+                                                                Admin Saranwak
+                                                            </h2>
+                                                            <p className="mt-0.5 text-sm text-[#FFB4A3]">
+                                                                Curator Admin
+                                                            </p>
+                                                        </div>
+                                                    </div>
+
+                                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#68FCBF]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#45DFA4]">
+                                                        <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
+                                                        Verified
                                                     </span>
                                                 </div>
-                                                <p className="truncate text-xs text-[#C4C7C8]">@admin</p>
-                                            </div>
+
+                                                <div className="grid grid-cols-1 gap-4 border-t border-[#444748]/60 pt-5 sm:grid-cols-2">
+                                                    <div className="rounded-lg border border-[#444748]/60 bg-[#100E0C] p-3.5">
+                                                        <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
+                                                            Email Address
+                                                        </div>
+                                                        <div className="text-sm font-medium text-[#E9E1DD]">
+                                                            admin@saranwak.com
+                                                        </div>
+                                                    </div>
+
+                                                    <a
+                                                        href="/"
+                                                        className="rounded-lg border border-[#444748]/60 bg-[#100E0C] p-3.5 transition-colors hover:bg-[#221F1D]"
+                                                    >
+                                                        <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
+                                                            Website Publik
+                                                        </div>
+                                                        <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FFB4A3]">
+                                                            <span>saranwak.com</span>
+                                                            <ExternalLink className="h-3.5 w-3.5" />
+                                                        </div>
+                                                    </a>
+                                                </div>
+
+                                                <div className="flex items-center justify-between pt-2">
+                                                    <span className="text-xs text-[#C4C7C8]">
+                                                        Full editorial &amp; publishing permissions
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={handleLogout}
+                                                        className="inline-flex items-center gap-2 rounded-lg border border-[#FFB4AB]/40 px-4 py-2 text-xs font-semibold text-[#FFB4AB] transition-colors duration-150 hover:bg-[#93000A]/20 focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]"
+                                                    >
+                                                        <LogOut className="h-4 w-4" />
+                                                        <span>Logout</span>
+                                                    </button>
+                                                </div>
+                                            </section>
+
+                                            {/* Right Card: System Info */}
+                                            <section className="flex flex-col gap-5 rounded-xl border border-[#444748] bg-[#1E1B19] p-6 lg:col-span-5">
+                                                <div className="flex items-center justify-between">
+                                                    <div className="flex items-center gap-2.5">
+                                                        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#444748] bg-[#2D2927] text-[#E9E1DD]">
+                                                            <Server className="h-4 w-4" />
+                                                        </div>
+                                                        <h2 className="text-base font-semibold text-[#E9E1DD]">
+                                                            System Info
+                                                        </h2>
+                                                    </div>
+
+                                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#68FCBF]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#45DFA4]">
+                                                        <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
+                                                        Online
+                                                    </span>
+                                                </div>
+
+                                                <div className="rounded-lg border border-[#444748]/60 bg-[#100E0C] p-4">
+                                                    <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
+                                                        Platform
+                                                    </div>
+                                                    <div className="text-sm font-semibold text-[#E9E1DD]">
+                                                        Saranwak CMS · PWA Ready
+                                                    </div>
+                                                    <p className="mt-1 text-xs text-[#C4C7C8]">
+                                                        Offline-capable editorial shell synced with directory edge cache.
+                                                    </p>
+                                                </div>
+
+                                                <div className="flex items-center justify-between rounded-lg border border-[#444748]/60 bg-[#100E0C] p-4">
+                                                    <div>
+                                                        <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
+                                                            Database Status
+                                                        </div>
+                                                        <div className="text-base font-semibold text-[#E9E1DD]">
+                                                            {placeSummary.total} Tempat Terdaftar
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#444748] bg-[#2D2927] text-[#FFB4A3]">
+                                                        <Store className="h-5 w-5" />
+                                                    </div>
+                                                </div>
+                                            </section>
                                         </div>
-
-                                        <div className="h-px bg-[#444748]/30" />
-
-                                        <div className="flex items-center justify-between gap-3">
-                                            <div className="flex items-center gap-2.5 text-[#C4C7C8]">
-                                                <Mail className="h-[18px] w-[18px]" />
-                                                <span className="text-xs">Email</span>
-                                            </div>
-                                            <span className="text-sm font-medium text-[#E9E1DD]">
-                                                admin@saranwak.com
-                                            </span>
-                                        </div>
-                                    </section>
-
-                                    {/* Account & App Info Section */}
-                                    <section className="divide-y divide-[#444748]/30 rounded-xl border border-[#444748]/40 bg-[#221F1D]">
-                                        <div className="flex items-center justify-between px-5 py-3.5">
-                                            <span className="text-xs text-[#C4C7C8]">Status</span>
-                                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#68FCBF]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#45DFA4]">
-                                                <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
-                                                Aktif
-                                            </span>
-                                        </div>
-
-                                        <div className="flex items-center justify-between px-5 py-3.5">
-                                            <span className="text-xs text-[#C4C7C8]">Versi</span>
-                                            <span className="text-xs font-medium text-[#E9E1DD]">
-                                                Saranwak CMS · PWA Ready
-                                            </span>
-                                        </div>
-
-                                        <a
-                                            href="/"
-                                            className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#2D2927]"
-                                        >
-                                            <span className="text-xs text-[#C4C7C8]">Website Publik</span>
-                                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFB4A3]">
-                                                <span>saranwak.com</span>
-                                                <ExternalLink className="h-3.5 w-3.5" />
-                                            </span>
-                                        </a>
-                                    </section>
-
-                                    {/* Logout Action */}
-                                    <section className="pt-1">
-                                        <button
-                                            type="button"
-                                            onClick={handleLogout}
-                                            className="flex w-full items-center justify-between rounded-xl border border-[#FFB4AB]/40 bg-[#221F1D] px-5 py-3.5 text-[#FFB4AB] transition-all duration-150 hover:bg-[#93000A]/25 active:scale-95"
-                                        >
-                                            <div className="flex items-center gap-3">
-                                                <LogOut className="h-5 w-5" />
-                                                <span className="text-sm font-semibold">Keluar dari CMS</span>
-                                            </div>
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFB4AB]/80">
-                                                Logout
-                                            </span>
-                                        </button>
-                                    </section>
-                                </div>
+                                    </div>
+                                </>
                             ) : null}
                         </>
                     )}
