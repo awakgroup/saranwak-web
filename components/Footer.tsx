@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Coffee, Navigation, ArrowRight } from "lucide-react";
 import { useSavedPlaces } from "@/lib/saved-places";
 
@@ -18,7 +19,13 @@ const claimCafeUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
 const whatsappOfficialUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export function Footer() {
+    const pathname = usePathname();
     const { savedCount } = useSavedPlaces();
+
+    // Sembunyikan footer publik di area admin
+    if (pathname?.startsWith("/admin")) {
+        return null;
+    }
 
     return (
         <footer className="hidden sm:block w-full border-t border-[#2A1D15] bg-[#140D08] text-[#F2F0ED]">
