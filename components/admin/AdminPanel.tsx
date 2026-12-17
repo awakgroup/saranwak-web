@@ -22,7 +22,7 @@ export function AdminPanel({
                 </div>
 
                 {badge ? (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
+                    <span className="rounded-full border border-[#FFB4A3]/30 bg-[#B52701]/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFB4A3]">
                         {badge}
                     </span>
                 ) : null}

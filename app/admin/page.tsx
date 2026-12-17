@@ -456,6 +456,10 @@ export default function AdminPage() {
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        await savePlace();
+    }
+
+    async function savePlace(publishOverride?: boolean) {
 
         setMessage("");
         setErrorMessage("");
@@ -556,7 +560,10 @@ export default function AdminPage() {
                     price_max: priceMax,
                     opening_hours: formattedOpeningHours,
                     is_featured: form.is_featured,
-                    is_published: form.is_published,
+                    is_published:
+                        typeof publishOverride === "boolean"
+                            ? publishOverride
+                            : form.is_published,
                     tag_ids: form.tag_ids,
                     photo_urls: photoUrls,
                 }),
@@ -658,6 +665,7 @@ export default function AdminPage() {
                                 errorMessage={errorMessage}
                                 cleanCharacteristics={cleanCharacteristics}
                                 onSubmit={handleSubmit}
+                                onQuickSave={(publishState) => savePlace(publishState)}
                                 onResetForm={() => {
                                     resetForm();
                                     setMobileSection("list");

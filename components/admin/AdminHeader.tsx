@@ -20,7 +20,9 @@ export function AdminHeader({
         activeTab === "places"
             ? isEditMode
                 ? "Update Data Tempat"
-                : "Data Tempat"
+                : showMobileBack
+                    ? "Input Data Tempat"
+                    : "Data Tempat"
             : "Analytics";
 
     const description =

@@ -40,6 +40,7 @@ type PlaceFormProps = {
     errorMessage: string;
     cleanCharacteristics: Characteristic[];
     onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+    onQuickSave?: (publishState: boolean) => void;
     onResetForm: () => void;
     updateField: UpdateField;
     updateCharacteristic: (
@@ -65,6 +66,7 @@ export function PlaceForm({
     errorMessage,
     cleanCharacteristics,
     onSubmit,
+    onQuickSave,
     onResetForm,
     updateField,
     updateCharacteristic,
@@ -156,7 +158,18 @@ export function PlaceForm({
                     </div>
                     <FileEdit className="h-4 w-4 shrink-0 text-[#FFB4A3]" />
                 </div>
-            ) : null}
+            ) : (
+                <div className="flex items-center">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#444748]/60 bg-[#221F1D] px-2.5 py-0.5 text-[10px] font-bold text-[#C4C7C8]">
+                        <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                                form.is_published ? "bg-[#45DFA4]" : "bg-[#FFB4A3]"
+                            }`}
+                        />
+                        {form.is_published ? "Live" : "Draft"}
+                    </span>
+                </div>
+            )}
 
             <AdminPanel
                 title="Data Utama"
@@ -860,35 +873,59 @@ export function PlaceForm({
             </AdminPanel>
 
             {/* Mobile Sticky Save Bar */}
-            <footer className="fixed inset-x-0 bottom-0 z-50 border-t border-[#444748]/40 bg-[#1E1B19]/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] backdrop-blur-md xl:hidden">
+            <footer className="fixed inset-x-0 bottom-0 z-50 border-t border-[#444748]/40 bg-[#221F1D]/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] backdrop-blur-md xl:hidden">
                 <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
                     <div className="min-w-0">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-[#FFB4A3]">
-                            {isEditMode ? "MODE EDIT" : "TEMPAT BARU"}
+                            {isEditMode ? "MODE EDIT" : "INPUT BARU"}
                         </p>
                         <p className="truncate text-sm font-semibold text-[#E9E1DD]">
-                            {form.name.trim() || "Belum ada nama"}
+                            {isEditMode
+                                ? form.name.trim() || "Belum ada nama"
+                                : `Status: ${form.is_published ? "Live" : "Draft"}`}
                         </p>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={onResetForm}
-                            className="rounded-lg border border-[#444748]/60 px-4 py-2.5 text-xs font-semibold text-[#E9E1DD] transition-all hover:bg-[#2D2927] active:scale-95"
-                        >
-                            Batal
-                        </button>
+                    {isEditMode ? (
+                        <div className="flex shrink-0 items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={onResetForm}
+                                className="rounded-lg border border-[#444748]/60 px-4 py-2.5 text-xs font-semibold text-[#E9E1DD] transition-all hover:bg-[#2D2927] active:scale-95"
+                            >
+                                Batal
+                            </button>
 
-                        <button
-                            type="submit"
-                            form="edit-venue-form"
-                            disabled={loadingSubmit}
-                            className="rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-[#2F3131] transition-all hover:bg-white/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                            {loadingSubmit ? "Menyimpan..." : "Simpan"}
-                        </button>
-                    </div>
+                            <button
+                                type="submit"
+                                form="edit-venue-form"
+                                disabled={loadingSubmit}
+                                className="rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-[#2F3131] transition-all hover:bg-white/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {loadingSubmit ? "Menyimpan..." : "Simpan"}
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="flex shrink-0 items-center gap-2">
+                            <button
+                                type="button"
+                                disabled={loadingSubmit}
+                                onClick={() => onQuickSave?.(false)}
+                                className="rounded-lg border border-[#444748] bg-transparent px-3.5 py-2 text-xs font-semibold text-[#E9E1DD] transition-all hover:bg-[#2D2927] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {loadingSubmit ? "..." : "Simpan Draft"}
+                            </button>
+
+                            <button
+                                type="button"
+                                disabled={loadingSubmit}
+                                onClick={() => onQuickSave?.(true)}
+                                className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#2F3131] transition-all hover:bg-white/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {loadingSubmit ? "..." : "Publish"}
+                            </button>
+                        </div>
+                    )}
                 </div>
             </footer>
         </form>
