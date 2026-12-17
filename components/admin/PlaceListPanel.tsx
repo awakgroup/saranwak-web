@@ -59,8 +59,8 @@ export function PlaceListPanel({
         placeSearch || placeStatusFilter !== "all" || placeSort !== "newest";
 
     return (
-        <aside className="min-w-0 space-y-4">
-            <div className="space-y-4 xl:sticky xl:top-6 xl:rounded-[28px] xl:border xl:border-[#444748]/40 xl:bg-[#1E1B19] xl:p-6">
+        <aside className="min-w-0 w-full space-y-4">
+            <div className="min-w-0 w-full space-y-4 xl:sticky xl:top-6 xl:rounded-[28px] xl:border xl:border-[#444748]/40 xl:bg-[#1E1B19] xl:p-6">
                 {/* Desktop Sidebar Header */}
                 <div className="hidden xl:flex xl:items-center xl:justify-between xl:gap-3">
                     <div>
@@ -85,7 +85,7 @@ export function PlaceListPanel({
                 </div>
 
                 {/* 4-column KPI strip matching Stitch HTML */}
-                <section className="grid grid-cols-4 gap-2 xl:grid-cols-2">
+                <section className="grid min-w-0 w-full grid-cols-4 gap-2 xl:grid-cols-2">
                     <AdminMiniSummary label="TOTAL" value={placeSummary.total} tone="neutral" />
                     <AdminMiniSummary label="LIVE" value={placeSummary.live} tone="emerald" />
                     <AdminMiniSummary label="DRAFT" value={placeSummary.draft} tone="muted" />
@@ -93,7 +93,7 @@ export function PlaceListPanel({
                 </section>
 
                 {/* Search & Filter Card matching Stitch HTML */}
-                <section className="space-y-3 rounded-xl border border-[#444748]/30 bg-[#1E1B19] p-3">
+                <section className="min-w-0 w-full space-y-3 rounded-xl border border-[#444748]/30 bg-[#1E1B19] p-3">
                     <div className="relative flex items-center">
                         <Search className="pointer-events-none absolute left-3 h-[18px] w-[18px] text-[#C4C7C8]" />
                         <input
@@ -223,7 +223,7 @@ export function PlaceListPanel({
                         Tidak ada tempat yang cocok dengan filter ini.
                     </div>
                 ) : (
-                    <div className="custom-scroll space-y-3 overflow-y-auto pr-1 xl:max-h-[calc(100vh-360px)]">
+                    <div className="custom-scroll min-w-0 w-full space-y-3 overflow-y-auto xl:max-h-[calc(100vh-360px)] xl:pr-1">
                         {filteredPlaces.map((place) => (
                             <PlaceListItem
                                 key={place.id}

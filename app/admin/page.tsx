@@ -653,8 +653,8 @@ export default function AdminPage() {
                         Loading CMS...
                     </div>
                 ) : (
-                    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
-                        <div className={`min-w-0 space-y-5 sm:space-y-6 ${mobileSection === "form" ? "block" : "hidden xl:block"}`}>
+                    <div className="grid min-w-0 w-full grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
+                        <div className={`min-w-0 w-full space-y-5 sm:space-y-6 ${mobileSection === "form" ? "block" : "hidden xl:block"}`}>
                             <PlaceForm
                                 form={form}
                                 categories={categories}
@@ -681,7 +681,7 @@ export default function AdminPage() {
                             />
                         </div>
 
-                        <div className={mobileSection === "list" ? "block" : "hidden xl:block"}>
+                        <div className={mobileSection === "list" ? "block min-w-0 w-full" : "hidden min-w-0 xl:block"}>
                             <PlaceListPanel
                                 places={places}
                                 filteredPlaces={filteredPlaces}
