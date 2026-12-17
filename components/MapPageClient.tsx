@@ -25,6 +25,7 @@ import {
     getPlaceCoordinates,
 } from "@/lib/place-coordinates";
 import { getPlaceOpenStatus } from "@/lib/opening-hours";
+import { PADANG_AREAS, PADANG_AREA_VALUES } from "@/lib/areas";
 
 const PlacesMapView = dynamic(
     () => import("@/components/PlacesMapView").then((mod) => mod.PlacesMapView),
@@ -352,7 +353,7 @@ export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
                     {/* Dropdown / Pills for Area Filter when tune is active or area !== 'all' */}
                     {isAreaModalOpen && (
                         <div className="mt-2 p-2.5 bg-white rounded-2xl border border-[#e4e2de] shadow-md flex flex-wrap gap-1.5 animate-fadeIn">
-                            {["all", "Padang Barat", "Padang Timur", "Padang Selatan", "Padang Utara", "Nanggalo", "Koto Tangah"].map((areaKey) => (
+                            {["all", ...PADANG_AREA_VALUES].map((areaKey) => (
                                 <button
                                     key={areaKey}
                                     type="button"
@@ -439,12 +440,11 @@ export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
                                     className="w-full cursor-pointer appearance-none border-none bg-transparent p-0 pr-4 text-xs font-medium text-white focus:ring-0 sm:text-sm"
                                 >
                                     <option value="all" className="bg-[#19120D] text-white">Semua Wilayah</option>
-                                    <option value="Padang Barat" className="bg-[#19120D] text-white">Padang Barat</option>
-                                    <option value="Padang Timur" className="bg-[#19120D] text-white">Padang Timur</option>
-                                    <option value="Padang Selatan" className="bg-[#19120D] text-white">Padang Selatan</option>
-                                    <option value="Padang Utara" className="bg-[#19120D] text-white">Padang Utara</option>
-                                    <option value="Nanggalo" className="bg-[#19120D] text-white">Nanggalo / Siteba</option>
-                                    <option value="Koto Tangah" className="bg-[#19120D] text-white">Koto Tangah / Kuranji</option>
+                                    {PADANG_AREAS.map((area) => (
+                                        <option key={area.value} value={area.value} className="bg-[#19120D] text-white">
+                                            {area.label}
+                                        </option>
+                                    ))}
                                 </select>
                             </div>
 

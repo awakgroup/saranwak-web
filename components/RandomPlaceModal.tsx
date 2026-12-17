@@ -20,6 +20,7 @@ import { getSafePlaceImageUrl } from "@/lib/image-url";
 import { getPlaceOpenStatus } from "@/lib/opening-hours";
 import { OpenStatusBadge } from "@/components/OpenStatusBadge";
 import staticPlaces from "@/public/data/places.json";
+import { PADANG_AREAS } from "@/lib/areas";
 import {
     Dialog,
     DialogContent,
@@ -43,12 +44,7 @@ const categoryOptions = [
 
 const areaOptions = [
     { label: "Semua Wilayah", value: "all" },
-    { label: "Padang Barat", value: "Padang Barat" },
-    { label: "Padang Timur", value: "Padang Timur" },
-    { label: "Padang Utara", value: "Padang Utara" },
-    { label: "Padang Selatan", value: "Padang Selatan" },
-    { label: "Koto Tangah", value: "Koto Tangah" },
-    { label: "Nanggalo", value: "Nanggalo" },
+    ...PADANG_AREAS,
 ];
 
 function extractPlaceTagSlugs(place: Place): string[] {
@@ -205,7 +201,7 @@ export function RandomPlaceModal({
                         </div>
                         <div>
                             <DialogTitle className="font-sans text-base font-extrabold text-[#19120D] sm:text-lg">
-                                Pilihan Acak Tempat Ngopi
+                                Kocok Tempat Ngopi
                             </DialogTitle>
                             <DialogDescription className="text-xs text-[#756A63]">
                                 Temukan spot ngopi terkurasi di Padang secara acak.

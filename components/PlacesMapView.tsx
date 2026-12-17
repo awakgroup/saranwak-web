@@ -46,7 +46,6 @@ const AREA_CHARACTERS = [
         tag: "Sunset & Pusat Kota",
         desc: "Deretan kafe tepi pantai, kawasan Samudera, dan nongkrong senja santai dengan pemandangan laut lepas.",
         icon: Sun,
-        count: "15+ Spot",
         filterArea: "Padang Barat",
     },
     {
@@ -54,7 +53,6 @@ const AREA_CHARACTERS = [
         tag: "Epicentrum WFC & Nugas",
         desc: "Kawasan Jati dan Sawahan, pusat kedai kopi fokus dengan colokan melimpah, Wi-Fi stabil, dan meja ergonomis.",
         icon: Laptop,
-        count: "18+ Spot",
         filterArea: "Padang Timur",
     },
     {
@@ -62,7 +60,6 @@ const AREA_CHARACTERS = [
         tag: "Heritage & Roastery",
         desc: "Pesona klasik tepi sungai Batang Arau dan pecinan Pondok dengan sentuhan roastery artisanal dan kopi seduh manual.",
         icon: Coffee,
-        count: "10+ Spot",
         filterArea: "Padang Selatan",
     },
     {
@@ -70,7 +67,6 @@ const AREA_CHARACTERS = [
         tag: "Lingkar Kampus & Kreatif",
         desc: "Khatib Sulaiman dan lingkar UNP/Air Tawar, ruang temu mahasiswa, diskusi kreatif, dan harga ramah kantong.",
         icon: Compass,
-        count: "12+ Spot",
         filterArea: "Padang Utara",
     },
 ];
@@ -867,10 +863,13 @@ export function PlacesMapView({
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     {AREA_CHARACTERS.map((area) => {
                         const Icon = area.icon;
+                        const areaCount = places.filter(
+                            (p) => (p.area || "").trim().toLowerCase() === area.filterArea.toLowerCase()
+                        ).length;
                         return (
                             <Link
                                 key={area.name}
-                                href={`/places?area=${encodeURIComponent(area.filterArea)}`}
+                                href={`/places?category=coffee-shop&area=${encodeURIComponent(area.filterArea)}`}
                                 className="group flex flex-col justify-between rounded-2xl border border-[#EBE5DC] bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-[#FF5C35]/50 hover:shadow-md"
                             >
                                 <div>
@@ -879,7 +878,7 @@ export function PlacesMapView({
                                             <Icon className="h-5 w-5" />
                                         </div>
                                         <span className="rounded-full bg-[#FAF6F0] px-2.5 py-0.5 text-xs font-bold text-[#756A63]">
-                                            {area.count}
+                                            {areaCount} Spot
                                         </span>
                                     </div>
                                     <h3 className="font-sans text-lg font-bold text-[#19120D] transition-colors group-hover:text-[#FF5C35]">

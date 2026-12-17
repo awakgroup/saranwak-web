@@ -6,6 +6,7 @@ import { Coffee } from "lucide-react";
 
 import { FeaturedPlacesSection } from "@/components/home/FeaturedPlacesSection";
 import { HomeHeroSection } from "@/components/home/HomeHeroSection";
+import { HomeMoodSection } from "@/components/home/HomeMoodSection";
 import { HomeFeaturePillars } from "@/components/home/HomeFeaturePillars";
 import { HomePromoBento } from "@/components/home/HomePromoBento";
 import { HomeBrandBanner } from "@/components/home/HomeBrandBanner";
@@ -112,6 +113,11 @@ export default async function Home() {
         <HomeHeroSection />
 
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-0 sm:gap-12 px-0 sm:px-8 pb-32 sm:pb-20 lg:gap-14 lg:px-12">
+          {/* Pintu Mood & Penolong Keputusan (Kocok Tempat + Koleksi Rekomendasi) */}
+          <SectionBlock>
+            <HomeMoodSection />
+          </SectionBlock>
+
           {/* Section 2: 4 Pilar Feature Highlights (Desktop) */}
           <div className="hidden sm:block">
             <HomeFeaturePillars />

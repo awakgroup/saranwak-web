@@ -15,19 +15,16 @@ import {
     Coffee,
     Moon,
     Trees,
+    Dices,
+    Sparkles,
 } from "lucide-react";
 import { FilterModal } from "@/components/home/FilterModal";
+import { RandomPlaceModal } from "@/components/RandomPlaceModal";
+import { PADANG_AREAS } from "@/lib/areas";
 
 const AREA_OPTIONS = [
     { label: "Semua Area Kota", value: "" },
-    { label: "Padang Barat", value: "Padang Barat" },
-    { label: "Padang Timur", value: "Padang Timur" },
-    { label: "Padang Utara", value: "Padang Utara" },
-    { label: "Padang Selatan", value: "Padang Selatan" },
-    { label: "Koto Tangah", value: "Koto Tangah" },
-    { label: "Nanggalo", value: "Nanggalo" },
-    { label: "Kuranji", value: "Kuranji" },
-    { label: "Pauh", value: "Pauh" },
+    ...PADANG_AREAS,
 ];
 
 const BUDGET_OPTIONS = [
@@ -53,6 +50,7 @@ export function HomeHeroSection() {
     const [selectedBudget, setSelectedBudget] = useState("");
     const [mobileSearchQuery, setMobileSearchQuery] = useState("");
     const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+    const [isRandomOpen, setIsRandomOpen] = useState(false);
 
     function handleDesktopSearch(e?: React.FormEvent) {
         if (e) e.preventDefault();
@@ -250,13 +248,28 @@ export function HomeHeroSection() {
                             </p>
 
                             {/* Action Buttons */}
-                            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                            <div className="mt-7 flex flex-wrap items-center gap-3">
                                 <Link
                                     href="/places?category=coffee-shop"
                                     className="inline-flex items-center gap-2.5 rounded-2xl bg-[#FF5C35] px-7 py-3.5 text-xs font-bold text-white shadow-[0_12px_32px_-4px_rgba(255,92,53,0.35)] transition-all duration-300 hover:scale-105 hover:bg-[#D8431F] hover:shadow-2xl active:scale-95 sm:text-sm"
                                 >
                                     <span>Mulai Eksplor</span>
                                     <ArrowRight className="h-4 w-4" />
+                                </Link>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsRandomOpen(true)}
+                                    className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3.5 text-xs font-bold text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 active:scale-95 sm:text-sm"
+                                >
+                                    <Dices className="h-4 w-4 text-[#FDBA74]" />
+                                    <span>Kocok Tempat</span>
+                                </button>
+                                <Link
+                                    href="/rekomendasi"
+                                    className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-black/25 px-5 py-3.5 text-xs font-bold text-[#FDBA74] backdrop-blur-md transition-all duration-300 hover:border-[#FDBA74]/40 hover:bg-white/10 active:scale-95 sm:text-sm"
+                                >
+                                    <Sparkles className="h-4 w-4" />
+                                    <span>Koleksi Kurasi</span>
                                 </Link>
                             </div>
                         </div>
@@ -439,6 +452,12 @@ export function HomeHeroSection() {
                 initialArea={selectedArea}
                 initialPrice={selectedBudget}
                 initialQuery={mobileSearchQuery}
+            />
+
+            {/* Kocok Tempat Modal */}
+            <RandomPlaceModal
+                isOpen={isRandomOpen}
+                onClose={() => setIsRandomOpen(false)}
             />
         </>
     );

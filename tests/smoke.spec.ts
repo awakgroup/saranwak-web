@@ -17,7 +17,7 @@ test.describe("Saranwak E2E Smoke Tests", () => {
 
         await page.goto("/");
         await expect(page).toHaveTitle(/Saranwak/i);
-        await expect(page.getByText("Rekomendasi", { exact: false })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Rekomendasi" })).toBeVisible();
         await assertNoHorizontalOverflow(page);
 
         expect(pageErrors).toEqual([]);

@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { promises as fs } from "fs";
+import path from "path";
+import { getPlaces as getPlacesFromApi } from "@/lib/api/places";
 import {
     Coffee,
     MapPin,
@@ -131,7 +134,27 @@ const FAQS = [
     },
 ];
 
-export default function AboutPage() {
+async function getActiveSpotCount(): Promise<number> {
+    try {
+        const places = await getPlacesFromApi({ limit: 150 });
+        if (places && places.length > 0) {
+            return places.length;
+        }
+    } catch {
+        // Fallback ke places.json
+    }
+    try {
+        const filePath = path.join(process.cwd(), "public", "data", "places.json");
+        const content = await fs.readFile(filePath, "utf8");
+        const parsed = JSON.parse(content) as unknown[];
+        return Array.isArray(parsed) ? parsed.length : 35;
+    } catch {
+        return 35;
+    }
+}
+
+export default async function AboutPage() {
+    const spotCount = await getActiveSpotCount();
     return (
         <main className="w-full bg-[#FAF7F2] text-[#19120D] antialiased">
             <script
@@ -182,7 +205,7 @@ export default function AboutPage() {
                     {/* Stats Ringkas */}
                     <div className="grid grid-cols-3 gap-2.5 mt-4">
                         <div className="bg-white border border-[#e4e2de]/40 p-3 rounded-xl text-center shadow-xs">
-                            <span className="block text-[20px] font-extrabold text-[#ac3311]">45+</span>
+                            <span className="block text-[20px] font-extrabold text-[#ac3311]">{spotCount}</span>
                             <span className="text-[11px] text-[#4e4540] font-medium">Spot Teruji</span>
                         </div>
                         <div className="bg-white border border-[#e4e2de]/40 p-3 rounded-xl text-center shadow-xs">

@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { PlaceCard } from "@/components/PlaceCard";
 import { RandomPlaceModal } from "@/components/RandomPlaceModal";
+import { PADANG_AREAS } from "@/lib/areas";
 import { HomeFeaturePillars } from "@/components/home/HomeFeaturePillars";
 import { FilterModal } from "@/components/home/FilterModal";
 import {
@@ -132,13 +133,7 @@ const QUICK_FILTER_CHIPS: Array<{
 
 const POPULAR_PADANG_AREAS = [
     { label: "Semua", value: "" },
-    { label: "Padang Barat", value: "Padang Barat" },
-    { label: "Padang Utara", value: "Padang Utara" },
-    { label: "Padang Selatan", value: "Padang Selatan" },
-    { label: "Padang Timur", value: "Padang Timur" },
-    { label: "Koto Tangah", value: "Koto Tangah" },
-    { label: "Nanggalo", value: "Nanggalo" },
-    { label: "Lubuk Begalung", value: "Lubuk Begalung" },
+    ...PADANG_AREAS,
 ];
 
 export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
@@ -160,7 +155,9 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
 
     const [searchQuery, setSearchQuery] = useState(params.q || "");
     const [livePlacesData, setLivePlacesData] = useState<Place[]>(placesData);
-    const [isRandomOpen, setIsRandomOpen] = useState(false);
+    const [isRandomOpen, setIsRandomOpen] = useState(
+        () => searchParams.get("random") === "1"
+    );
     const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
     const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
     const [visibleCount, setVisibleCount] = useState(8);
@@ -572,14 +569,14 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                 <span>{isLocating ? "Mencari GPS..." : isNearbyActive ? "Terdekat Aktif" : "Terdekat"}</span>
                             </button>
 
-                            {/* Tombol Pilihan Acak */}
+                            {/* Tombol Kocok Tempat */}
                             <button
                                 type="button"
                                 onClick={() => setIsRandomOpen(true)}
                                 className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#e4e2de]/80 text-[#0d0401] hover:border-[#FF5C35] hover:text-[#FF5C35] text-[12px] font-bold transition-all shadow-xs active:scale-95"
                             >
                                 <Dices className="h-3.5 w-3.5 text-[#FF5C35]" />
-                                <span>Pilihan Acak</span>
+                                <span>Kocok Tempat</span>
                             </button>
 
                             {/* Tombol Filter Modal */}
@@ -745,13 +742,11 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                                 className="w-full cursor-pointer appearance-none border-none bg-transparent p-0 pr-5 text-xs font-bold text-[#19120D] outline-none focus:ring-0 sm:text-sm"
                                             >
                                                 <option value="">Semua Wilayah</option>
-                                                <option value="Padang Barat">Padang Barat</option>
-                                                <option value="Padang Timur">Padang Timur</option>
-                                                <option value="Padang Selatan">Padang Selatan</option>
-                                                <option value="Padang Utara">Padang Utara</option>
-                                                <option value="Koto Tangah">Koto Tangah / Kuranji</option>
-                                                <option value="Nanggalo">Nanggalo</option>
-                                                <option value="Lubuk Begalung">Lubuk Begalung</option>
+                                                {PADANG_AREAS.map((area) => (
+                                                    <option key={area.value} value={area.value}>
+                                                        {area.label}
+                                                    </option>
+                                                ))}
                                             </select>
                                             <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#756A63]" />
                                         </div>
@@ -962,7 +957,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                             className="inline-flex items-center gap-1.5 rounded-full border border-[#EBE5DC] bg-white px-3.5 py-1.5 text-xs font-bold text-[#19120D] shadow-xs transition hover:border-[#FF5C35] hover:text-[#FF5C35] active:scale-95"
                         >
                             <Dices className="h-3.5 w-3.5 text-[#FF5C35]" />
-                            <span>Pilihan Acak</span>
+                            <span>Kocok Tempat</span>
                         </button>
                     </div>
                 </div>

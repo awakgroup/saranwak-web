@@ -77,7 +77,19 @@ export function Footer() {
                                 Explore Spot Kopi
                             </Link>
                             <Link
-                                href="/places?view=map"
+                                href="/rekomendasi"
+                                className="text-[#BDB2AB] transition-colors hover:text-white"
+                            >
+                                Koleksi Rekomendasi
+                            </Link>
+                            <Link
+                                href="/places?category=coffee-shop&random=1"
+                                className="text-[#BDB2AB] transition-colors hover:text-white"
+                            >
+                                Kocok Tempat
+                            </Link>
+                            <Link
+                                href="/map"
                                 className="text-[#BDB2AB] transition-colors hover:text-white"
                             >
                                 Peta &amp; Navigasi (Map)
