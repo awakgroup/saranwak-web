@@ -1,7 +1,7 @@
 import type { AdminPlace } from "@/types/admin";
 import { getCategoryName } from "@/lib/admin-utils";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
-import { Plus, RefreshCw, Search, Star } from "lucide-react";
+import { Pencil, RefreshCw, Search, Star, Trash2 } from "lucide-react";
 
 export type PlaceStatusFilter = "all" | "live" | "draft" | "featured";
 
@@ -59,66 +59,54 @@ export function PlaceListPanel({
         placeSearch || placeStatusFilter !== "all" || placeSort !== "newest";
 
     return (
-        <aside className="min-w-0 space-y-4 sm:space-y-6">
-            <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-3.5 sm:rounded-[28px] sm:p-5 md:p-7 xl:sticky xl:top-6">
-                <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5">
+        <aside className="min-w-0 space-y-4">
+            <div className="space-y-4 xl:sticky xl:top-6 xl:rounded-[28px] xl:border xl:border-[#444748]/40 xl:bg-[#1E1B19] xl:p-6">
+                {/* Desktop Sidebar Header */}
+                <div className="hidden xl:flex xl:items-center xl:justify-between xl:gap-3">
                     <div>
-                        <h2 className="text-lg font-black text-[#E9E1DD] sm:text-2xl">
+                        <h2 className="text-2xl font-black text-[#E9E1DD]">
                             Data Tempat
                         </h2>
 
-                        <p className="mt-0.5 text-xs text-[#C4C7C8]/75 sm:text-sm">
+                        <p className="mt-0.5 text-sm text-[#C4C7C8]/75">
                             {filteredPlaces.length} dari {places.length} tempat
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        {onCreateNew ? (
-                            <button
-                                type="button"
-                                onClick={onCreateNew}
-                                className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-2 text-xs font-black text-[#161311] transition hover:bg-[#E2E2E2] xl:hidden"
-                            >
-                                <Plus className="h-3.5 w-3.5" />
-                                <span>Tambah</span>
-                            </button>
-                        ) : null}
-
-                        <button
-                            type="button"
-                            onClick={onRefresh}
-                            aria-label="Refresh data tempat"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[#444748]/50 bg-[#100E0C] px-3 py-2 text-xs font-bold text-[#E9E1DD] transition hover:bg-white hover:text-[#161311] sm:px-4"
-                        >
-                            <RefreshCw className="h-3.5 w-3.5" />
-                            <span className="hidden sm:inline">Refresh</span>
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={onRefresh}
+                        aria-label="Refresh data tempat"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#444748]/50 bg-[#100E0C] px-4 py-2 text-xs font-bold text-[#E9E1DD] transition hover:bg-white hover:text-[#161311]"
+                    >
+                        <RefreshCw className="h-3.5 w-3.5" />
+                        <span>Refresh</span>
+                    </button>
                 </div>
 
-                {/* 4-column KPI strip matching Stitch Data Tempat */}
-                <div className="mb-4 grid grid-cols-4 gap-2 xl:grid-cols-2">
-                    <AdminMiniSummary label="Total" value={placeSummary.total} tone="neutral" />
-                    <AdminMiniSummary label="Live" value={placeSummary.live} tone="emerald" />
-                    <AdminMiniSummary label="Draft" value={placeSummary.draft} tone="muted" />
-                    <AdminMiniSummary label="Featured" value={placeSummary.featured} tone="terracotta" />
-                </div>
+                {/* 4-column KPI strip matching Stitch HTML */}
+                <section className="grid grid-cols-4 gap-2 xl:grid-cols-2">
+                    <AdminMiniSummary label="TOTAL" value={placeSummary.total} tone="neutral" />
+                    <AdminMiniSummary label="LIVE" value={placeSummary.live} tone="emerald" />
+                    <AdminMiniSummary label="DRAFT" value={placeSummary.draft} tone="muted" />
+                    <AdminMiniSummary label="FEATURED" value={placeSummary.featured} tone="terracotta" />
+                </section>
 
-                {/* Search & Filter Card */}
-                <div className="mb-4 space-y-2.5 rounded-2xl border border-[#444748]/35 bg-[#100E0C]/70 p-2.5 sm:space-y-3 sm:p-3">
+                {/* Search & Filter Card matching Stitch HTML */}
+                <section className="space-y-3 rounded-xl border border-[#444748]/30 bg-[#1E1B19] p-3">
                     <div className="relative flex items-center">
-                        <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#C4C7C8]/60" />
+                        <Search className="pointer-events-none absolute left-3 h-[18px] w-[18px] text-[#C4C7C8]" />
                         <input
                             value={placeSearch}
                             onChange={(event) => onSearchChange(event.target.value)}
                             placeholder="Cari nama, area, kategori..."
-                            className="input-cms !pl-10"
+                            className="w-full rounded-lg border border-[#444748]/40 bg-[#100E0C] py-2 pl-9 pr-3 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/60 transition-colors focus:border-[#B52701] focus:outline-none focus:ring-1 focus:ring-[#B52701] sm:text-sm"
                         />
                     </div>
 
-                    {/* Mobile Horizontal Filter Chips + Sort */}
-                    <div className="flex items-center gap-2 xl:hidden">
-                        <div className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto py-0.5">
+                    {/* Mobile Horizontal Filter Chips + Right-Aligned Sort */}
+                    <div className="flex flex-col gap-2 xl:hidden">
+                        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5">
                             {(
                                 [
                                     { key: "all", label: "Semua" },
@@ -133,10 +121,10 @@ export function PlaceListPanel({
                                         key={chip.key}
                                         type="button"
                                         onClick={() => onStatusFilterChange(chip.key)}
-                                        className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold transition ${
+                                        className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition-all active:scale-95 ${
                                             active
-                                                ? "bg-white text-[#161311]"
-                                                : "border border-[#444748]/50 bg-[#1E1B19] text-[#C4C7C8]"
+                                                ? "bg-white text-[#2F3131]"
+                                                : "border border-[#444748]/30 bg-[#2D2927] text-[#C4C7C8] hover:text-[#E9E1DD]"
                                         }`}
                                     >
                                         {chip.label}
@@ -145,27 +133,29 @@ export function PlaceListPanel({
                             })}
                         </div>
 
-                        <select
-                            value={placeSort}
-                            onChange={(event) =>
-                                onSortChange(event.target.value as PlaceSortOption)
-                            }
-                            aria-label="Urutkan"
-                            className="shrink-0 rounded-full border border-[#444748]/50 bg-[#1E1B19] px-3 py-1.5 text-[11px] font-bold text-[#E9E1DD] outline-none"
-                        >
-                            <option value="newest" className="bg-[#1E1B19]">
-                                Terbaru
-                            </option>
-                            <option value="name_asc" className="bg-[#1E1B19]">
-                                A-Z
-                            </option>
-                            <option value="featured_first" className="bg-[#1E1B19]">
-                                Featured
-                            </option>
-                            <option value="draft_first" className="bg-[#1E1B19]">
-                                Draft
-                            </option>
-                        </select>
+                        <div className="flex justify-end">
+                            <select
+                                value={placeSort}
+                                onChange={(event) =>
+                                    onSortChange(event.target.value as PlaceSortOption)
+                                }
+                                aria-label="Urutkan"
+                                className="shrink-0 rounded-full border border-[#444748]/40 bg-[#2D2927] px-3 py-1 text-xs font-semibold text-[#E9E1DD] outline-none"
+                            >
+                                <option value="newest" className="bg-[#1E1B19]">
+                                    Terbaru
+                                </option>
+                                <option value="name_asc" className="bg-[#1E1B19]">
+                                    Nama A-Z
+                                </option>
+                                <option value="featured_first" className="bg-[#1E1B19]">
+                                    Featured dulu
+                                </option>
+                                <option value="draft_first" className="bg-[#1E1B19]">
+                                    Draft dulu
+                                </option>
+                            </select>
+                        </div>
                     </div>
 
                     {/* Desktop Select Filters */}
@@ -217,12 +207,12 @@ export function PlaceListPanel({
                         <button
                             type="button"
                             onClick={onResetFilter}
-                            className="w-full rounded-xl border border-[#444748]/50 px-4 py-2.5 text-xs font-black text-[#FFB4A3] transition hover:bg-white hover:text-[#161311]"
+                            className="w-full rounded-lg border border-[#444748]/50 px-4 py-2 text-xs font-bold text-[#FFB4A3] transition hover:bg-white hover:text-[#161311]"
                         >
                             Reset Filter
                         </button>
                     ) : null}
-                </div>
+                </section>
 
                 {places.length === 0 ? (
                     <p className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-neutral-400">
@@ -267,107 +257,115 @@ function PlaceListItem({
     const thumbUrl = getSafePlaceImageUrl(place.image_url);
 
     return (
-        <div
-            className={`rounded-2xl border p-3.5 transition sm:p-4 ${selected
+        <article
+            className={`space-y-3 rounded-xl border p-3.5 transition-colors ${selected
                     ? "border-white bg-white text-[#161311]"
-                    : "border-[#444748]/35 bg-[#221F1D]"
+                    : "border-[#444748]/30 bg-[#1E1B19] hover:bg-[#221F1D]"
                 }`}
         >
             <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#444748]/40 bg-[#100E0C]">
-                        <img
-                            src={thumbUrl}
-                            alt={place.name}
-                            className="h-full w-full object-cover"
-                            referrerPolicy="no-referrer"
-                            loading="lazy"
-                        />
-                    </div>
+                    <img
+                        src={thumbUrl}
+                        alt={place.name}
+                        className="h-12 w-12 shrink-0 rounded-lg border border-[#444748]/40 bg-[#2D2927] object-cover"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                    />
 
                     <div className="min-w-0">
-                        <h3 className="truncate text-sm font-black leading-tight sm:text-base">
+                        <h3 className="truncate text-[16px] font-semibold leading-snug">
                             {place.name}
                         </h3>
 
                         <p
-                            className={`mt-1 line-clamp-1 text-xs ${selected ? "text-[#161311]/70" : "text-[#C4C7C8]/75"
+                            className={`truncate text-xs ${selected ? "text-[#161311]/70" : "text-[#C4C7C8]"
                                 }`}
                         >
                             {getCategoryName(place.categories)} · {place.area || "Tanpa area"}
                         </p>
 
                         <p
-                            className={`mt-1.5 text-xs font-bold ${selected ? "text-[#161311]/70" : "text-[#FFB4A3]"
+                            className={`mt-1 text-xs font-semibold ${selected ? "text-[#161311]/80" : "text-[#E9E1DD]"
                                 }`}
                         >
-                            {place.price_range || "Belum ada harga"}
+                            Harga: {place.price_range || "Belum ada"}
                         </p>
                     </div>
                 </div>
 
                 <div className="flex shrink-0 flex-col items-end gap-1.5">
-                    <div
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${place.is_published
-                                ? selected
-                                    ? "bg-[#161311] text-white"
-                                    : "bg-[#68FCBF]/15 text-[#68FCBF]"
-                                : selected
-                                    ? "bg-black/10 text-black"
-                                    : "bg-[#383432] text-[#C4C7C8]"
-                            }`}
-                    >
-                        {place.is_published ? "Live" : "Draft"}
-                    </div>
+                    {place.is_published ? (
+                        <span
+                            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${selected
+                                    ? "border-[#161311] bg-[#161311] text-white"
+                                    : "border-[#45DFA4]/40 bg-[#003825]/40 text-[#45DFA4]"
+                                }`}
+                        >
+                            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                            LIVE
+                        </span>
+                    ) : (
+                        <span
+                            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${selected
+                                    ? "border-black/20 bg-black/10 text-black"
+                                    : "border-[#444748]/50 bg-[#2D2927] text-[#C4C7C8]"
+                                }`}
+                        >
+                            DRAFT
+                        </span>
+                    )}
+
+                    {place.is_featured ? (
+                        <span
+                            title="Featured"
+                            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${selected
+                                    ? "border-amber-400 bg-amber-400 text-black"
+                                    : "border-[#FFB4A3]/40 bg-[#B52701]/25 text-[#FFB4A3]"
+                                }`}
+                        >
+                            <Star className="h-2.5 w-2.5 fill-current" />
+                            FEATURED
+                        </span>
+                    ) : null}
 
                     {place.source === "admin_panel" ? (
-                        <div
-                            className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${selected
+                        <span
+                            className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${selected
                                     ? "bg-violet-900 text-violet-100"
                                     : "border border-violet-500/30 bg-violet-500/20 text-violet-300"
                                 }`}
                         >
                             Admin CMS
-                        </div>
-                    ) : null}
-
-                    {place.is_featured ? (
-                        <div
-                            title="Featured"
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${selected
-                                    ? "bg-amber-400 text-black"
-                                    : "bg-[#B52701]/25 text-[#FFB4A3]"
-                                }`}
-                        >
-                            <Star className="h-2.5 w-2.5 fill-current" />
-                            <span>Featured</span>
-                        </div>
+                        </span>
                     ) : null}
                 </div>
             </div>
 
-            <div className="mt-3.5 grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2 border-t border-[#444748]/20 pt-2.5">
                 <button
                     type="button"
                     onClick={onEdit}
-                    className={`rounded-xl px-3 py-2.5 text-xs font-black transition ${selected
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all active:scale-95 ${selected
                             ? "bg-[#161311] text-white"
-                            : "bg-white text-[#161311] hover:bg-[#E2E2E2]"
+                            : "bg-white text-[#2F3131] hover:bg-[#E2E2E2]"
                         }`}
                 >
-                    Edit
+                    <Pencil className="h-3.5 w-3.5" />
+                    <span>Edit</span>
                 </button>
 
                 <button
                     type="button"
                     onClick={onDelete}
                     disabled={deleting}
-                    className="rounded-xl border border-[#FFB4AB]/25 px-3 py-2.5 text-xs font-black text-[#FFB4AB] transition hover:bg-[#93000A]/30 disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#FFB4AB]/40 bg-transparent px-3 py-2 text-xs font-semibold text-[#FFB4AB] transition-all hover:bg-[#93000A]/25 active:scale-95 disabled:opacity-60"
                 >
-                    {deleting ? "..." : "Delete"}
+                    <Trash2 className="h-3.5 w-3.5" />
+                    <span>{deleting ? "..." : "Delete"}</span>
                 </button>
             </div>
-        </div>
+        </article>
     );
 }
 
@@ -382,20 +380,20 @@ function AdminMiniSummary({
 }) {
     const toneClasses = {
         neutral: "text-[#E9E1DD]",
-        emerald: "text-[#68FCBF]",
+        emerald: "text-[#45DFA4]",
         muted: "text-[#C4C7C8]",
         terracotta: "text-[#FFB4A3]",
     }[tone];
 
     return (
-        <div className="rounded-xl border border-[#444748]/35 bg-[#100E0C]/70 p-2.5 text-center sm:p-3 xl:text-left">
-            <p className={`truncate text-[9px] font-black uppercase tracking-[0.14em] sm:text-[10px] ${toneClasses}`}>
+        <div className="flex flex-col items-center justify-center rounded-xl border border-[#444748]/30 bg-[#1E1B19] p-2.5 text-center xl:bg-[#100E0C]/70">
+            <span className={`text-[10px] font-bold uppercase tracking-wider ${toneClasses}`}>
                 {label}
-            </p>
+            </span>
 
-            <p className={`mt-0.5 text-lg font-black tabular-nums sm:mt-1 sm:text-xl ${toneClasses}`}>
+            <span className={`mt-0.5 text-[20px] font-semibold leading-7 tabular-nums ${toneClasses}`}>
                 {value}
-            </p>
+            </span>
         </div>
     );
 }

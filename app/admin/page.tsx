@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus } from "lucide-react";
+import { ExternalLink, List, LogOut, PlusCircle, RefreshCw, User, X } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminTabs } from "@/components/admin/AdminTabs";
 import { PlaceForm } from "@/components/admin/PlaceForm";
@@ -93,6 +93,7 @@ export default function AdminPage() {
 
     const [activeTab, setActiveTab] = useState<AdminTab>("places");
     const [mobileSection, setMobileSection] = useState<"list" | "form">("list");
+    const [isProfileSheetOpen, setIsProfileSheetOpen] = useState(false);
 
     const [placeSearch, setPlaceSearch] = useState("");
     const [placeStatusFilter, setPlaceStatusFilter] =
@@ -628,8 +629,8 @@ export default function AdminPage() {
     }
 
     return (
-        <main className="min-h-screen bg-[#161311] px-4 pt-4 pb-28 text-[#E9E1DD] sm:px-5 sm:pt-8 xl:pb-10 lg:pt-10">
-            <section className="mx-auto max-w-7xl">
+        <main className="min-h-screen bg-[#161311] px-4 pt-0 pb-28 text-[#E9E1DD] sm:px-5 xl:pb-10 xl:pt-10">
+            <section className="mx-auto max-w-md xl:max-w-7xl">
                 <AdminHeader
                     activeTab={activeTab}
                     isEditMode={isEditMode}
@@ -639,35 +640,6 @@ export default function AdminPage() {
                 />
 
                 <AdminTabs activeTab={activeTab} onChange={setActiveTab} />
-
-                {/* Mobile Quick Switcher antara Data Tempat & Form Input/Edit */}
-                {!loadingMeta ? (
-                    <div className="sticky top-2 z-30 mb-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#444748]/40 bg-[#1E1B19]/95 p-1.5 backdrop-blur-xl xl:hidden">
-                        <button
-                            type="button"
-                            onClick={() => setMobileSection("list")}
-                            className={`rounded-xl px-3 py-2.5 text-xs font-black transition ${
-                                mobileSection === "list"
-                                    ? "bg-white text-[#161311] shadow-sm"
-                                    : "text-[#C4C7C8] hover:bg-white/10"
-                            }`}
-                        >
-                            Daftar Tempat ({places.length})
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() => setMobileSection("form")}
-                            className={`truncate rounded-xl px-3 py-2.5 text-xs font-black transition ${
-                                mobileSection === "form"
-                                    ? "bg-white text-[#161311] shadow-sm"
-                                    : "text-[#C4C7C8] hover:bg-white/10"
-                            }`}
-                        >
-                            {isEditMode ? `Edit: ${form.name || "Tempat"}` : "+ Input Baru"}
-                        </button>
-                    </div>
-                ) : null}
 
                 {loadingMeta ? (
                     <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-6 text-sm text-[#C4C7C8] sm:rounded-[28px] sm:p-8">
@@ -729,16 +701,107 @@ export default function AdminPage() {
                 )}
             </section>
 
-            {/* Mobile Floating + Tambah Button when in List view */}
-            {!loadingMeta && mobileSection === "list" ? (
-                <button
-                    type="button"
-                    onClick={handleCreateNewMobile}
-                    className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-3 text-xs font-black text-[#161311] shadow-[0_12px_30px_rgba(0,0,0,0.5)] transition active:scale-95 xl:hidden"
+            {/* Mobile Profile Bottom Sheet */}
+            {isProfileSheetOpen ? (
+                <div
+                    className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs xl:hidden"
+                    onClick={() => setIsProfileSheetOpen(false)}
                 >
-                    <Plus className="h-4 w-4" />
-                    <span>Tambah</span>
-                </button>
+                    <div
+                        className="w-full max-w-md rounded-t-3xl border-t border-[#444748]/40 bg-[#1E1B19] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-2xl"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="mb-4 flex items-center justify-between">
+                            <div>
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-[#FFB4A3]">
+                                    SARANWAK CMS
+                                </p>
+                                <h3 className="text-base font-bold text-[#E9E1DD]">
+                                    Menu &amp; Akun Admin
+                                </h3>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setIsProfileSheetOpen(false)}
+                                aria-label="Tutup menu"
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2D2927] text-[#C4C7C8]"
+                            >
+                                <X className="h-4 w-4" />
+                            </button>
+                        </div>
+
+                        <div className="space-y-2.5">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setIsProfileSheetOpen(false);
+                                    loadMeta();
+                                }}
+                                className="flex w-full items-center gap-3 rounded-xl border border-[#444748]/40 bg-[#221F1D] px-4 py-3 text-left text-sm font-semibold text-[#E9E1DD]"
+                            >
+                                <RefreshCw className="h-4 w-4 text-[#45DFA4]" />
+                                <span>Refresh Data Database</span>
+                            </button>
+
+                            <a
+                                href="/"
+                                className="flex w-full items-center gap-3 rounded-xl border border-[#444748]/40 bg-[#221F1D] px-4 py-3 text-sm font-semibold text-[#E9E1DD]"
+                            >
+                                <ExternalLink className="h-4 w-4 text-[#FFB4A3]" />
+                                <span>Lihat Website Saranwak.com</span>
+                            </a>
+
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setIsProfileSheetOpen(false);
+                                    handleLogout();
+                                }}
+                                className="flex w-full items-center gap-3 rounded-xl border border-[#FFB4AB]/40 bg-[#93000A]/25 px-4 py-3 text-left text-sm font-semibold text-[#FFB4AB]"
+                            >
+                                <LogOut className="h-4 w-4" />
+                                <span>Logout dari CMS</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            ) : null}
+
+            {/* Mobile Fixed 3-Tab Bottom Navigation matching Stitch HTML */}
+            {!loadingMeta && mobileSection === "list" ? (
+                <nav
+                    aria-label="Admin Mobile Navigation"
+                    className="fixed bottom-0 left-0 right-0 z-40 mx-auto max-w-md border-t border-[#444748]/30 bg-[#1E1B19] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] xl:hidden"
+                >
+                    <div className="grid grid-cols-3 gap-1">
+                        <button
+                            type="button"
+                            onClick={() => setMobileSection("list")}
+                            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#2D2927] py-1.5 text-[10px] font-bold tracking-wider text-white transition-colors"
+                        >
+                            <List className="h-5 w-5" />
+                            <span>Daftar</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={handleCreateNewMobile}
+                            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold tracking-wider text-[#C4C7C8] transition-colors hover:text-[#E9E1DD]"
+                        >
+                            <PlusCircle className="h-5 w-5" />
+                            <span>Tambah</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => setIsProfileSheetOpen(true)}
+                            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold tracking-wider text-[#C4C7C8] transition-colors hover:text-[#FFB4AB]"
+                        >
+                            <User className="h-5 w-5" />
+                            <span>Profil</span>
+                        </button>
+                    </div>
+                </nav>
             ) : null}
 
             <style jsx global>{`

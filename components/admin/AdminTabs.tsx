@@ -7,7 +7,7 @@ type AdminTabsProps = {
 
 export function AdminTabs({ activeTab, onChange }: AdminTabsProps) {
     return (
-        <div className="mb-6 flex flex-wrap gap-2 rounded-[24px] border border-white/10 bg-white/[0.03] p-2">
+        <div className="mb-6 hidden flex-wrap gap-2 rounded-[24px] border border-white/10 bg-white/[0.03] p-2 xl:flex">
             <button
                 type="button"
                 onClick={() => onChange("places")}
