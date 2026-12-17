@@ -1,8 +1,12 @@
 export const onRequest: PagesFunction = async (context) => {
     const url = new URL(context.request.url);
 
-    // Allow login page and its subpaths without session
-    if (url.pathname === "/admin/login" || url.pathname.startsWith("/admin/login/")) {
+    // Allow login page, its subpaths, and the admin PWA manifest without session
+    if (
+        url.pathname === "/admin/login" ||
+        url.pathname.startsWith("/admin/login/") ||
+        url.pathname === "/admin/manifest.webmanifest"
+    ) {
         return context.next();
     }
 

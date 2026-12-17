@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Download, Share2, PlusSquare, X } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -10,6 +11,8 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function PwaRegister() {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith("/admin") ?? false;
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstallBanner, setShowInstallBanner] = useState(false);
   const [isIos, setIsIos] = useState(false);
@@ -158,10 +161,12 @@ export function PwaRegister() {
 
           <div className="min-w-0 flex-1">
             <p className="font-serif text-sm font-bold text-[#201813]">
-              Pasang Saranwak di HP
+              {isAdminRoute ? "Pasang Saranwak CMS di HP" : "Pasang Saranwak di HP"}
             </p>
             <p className="mt-0.5 text-xs text-[#756A60] leading-snug">
-              Akses cepat tanpa download di Play Store.
+              {isAdminRoute
+                ? "Akses cepat panel admin tanpa buka browser."
+                : "Akses cepat tanpa download di Play Store."}
             </p>
 
             {/* iOS instructions tooltip */}
