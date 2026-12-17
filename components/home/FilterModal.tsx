@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { X, SlidersHorizontal, Check, RotateCcw } from "lucide-react";
 
@@ -91,12 +91,17 @@ export function FilterModal({
     const [selectedTags, setSelectedTags] = useState<string[]>(initialTags);
     const [isOpenNowSelected, setIsOpenNowSelected] = useState<boolean>(initialOpenNow);
     const [selectedPrice, setSelectedPrice] = useState<string>(initialPrice);
+    const wasOpenRef = useRef(false);
 
     useEffect(() => {
-        if (isOpen) {
+        if (isOpen && !wasOpenRef.current) {
             setSelectedTags(initialTags);
             setIsOpenNowSelected(initialOpenNow);
             setSelectedPrice(initialPrice || "");
+        }
+        wasOpenRef.current = isOpen;
+
+        if (isOpen) {
             document.body.style.overflow = "hidden";
         } else {
             document.body.style.overflow = "";
@@ -104,7 +109,8 @@ export function FilterModal({
         return () => {
             document.body.style.overflow = "";
         };
-    }, [isOpen, initialTags, initialOpenNow, initialPrice]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isOpen]);
 
     if (!isOpen) return null;
 

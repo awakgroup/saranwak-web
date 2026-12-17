@@ -23,6 +23,30 @@ test.describe("Saranwak E2E Smoke Tests", () => {
         expect(pageErrors).toEqual([]);
     });
 
+    test("hero FilterModal selects chips and navigates with active filters", async ({
+        page,
+        isMobile,
+    }) => {
+        test.skip(isMobile, "Desktop hero filter trigger");
+
+        await page.goto("/");
+        await page.getByRole("button", { name: /Pilih Fasilitas & Suasana/i }).click();
+
+        const dialog = page.getByRole("dialog");
+        await expect(dialog).toBeVisible();
+
+        await dialog.getByRole("button", { name: "Nugas", exact: true }).click();
+        await dialog.getByRole("button", { name: "WiFi", exact: true }).click();
+        await dialog.getByRole("button", { name: "Colokan", exact: true }).click();
+        await dialog.getByRole("button", { name: "Sedang Buka", exact: true }).click();
+
+        await expect(dialog.getByText("4 parameter filter dipilih")).toBeVisible();
+        await dialog.getByRole("button", { name: "Terapkan Filter" }).click();
+
+        await expect(page).toHaveURL(/\/places\/\?.*openNow=true/);
+        await expect(page).toHaveURL(/tags=nugas%2Cwifi%2Ccolokan/);
+    });
+
     test("explore /places renders filter UI cleanly on desktop and mobile", async ({
         page,
         isMobile,

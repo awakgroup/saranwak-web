@@ -436,6 +436,9 @@ export function HomeHeroSection() {
             <FilterModal
                 isOpen={isFilterModalOpen}
                 onClose={() => setIsFilterModalOpen(false)}
+                initialArea={selectedArea}
+                initialPrice={selectedBudget}
+                initialQuery={mobileSearchQuery}
             />
         </>
     );
