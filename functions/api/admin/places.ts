@@ -670,7 +670,7 @@ async function replaceGalleries(
 
     const urls = Array.from(
         new Set(photoUrls.map((url) => cleanString(url)).filter(Boolean))
-    ).slice(0, 5);
+    ).slice(0, 6);
 
     for (const [index, url] of urls.entries()) {
         await db.prepare(

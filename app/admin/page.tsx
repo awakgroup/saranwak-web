@@ -275,7 +275,7 @@ export default function AdminPage() {
 
     function addPhotoUrlField() {
         setForm((prev) => {
-            if (prev.photo_urls.length >= 5) return prev;
+            if (prev.photo_urls.length >= 6) return prev;
 
             return {
                 ...prev,
@@ -387,7 +387,7 @@ export default function AdminPage() {
                 .filter(Boolean) ?? [];
 
         const normalizedPhotoUrls =
-            photoUrls.length > 0 ? photoUrls.slice(0, 5) : [""];
+            photoUrls.length > 0 ? photoUrls.slice(0, 6) : [""];
 
         setForm({
             id: place.id,
@@ -526,7 +526,7 @@ export default function AdminPage() {
         const photoUrls = form.photo_urls
             .map((url) => url.trim())
             .filter(Boolean)
-            .slice(0, 5);
+            .slice(0, 6);
 
         try {
             setLoadingSubmit(true);

@@ -7,3 +7,7 @@ binding = "DB"
 database_name = "saranwak-db"
 database_id = "c3382197-5b28-4abd-b0a6-2116afe049c4"
 remote = true
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "saranwak-media"

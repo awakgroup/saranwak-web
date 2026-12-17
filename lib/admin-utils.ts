@@ -431,9 +431,14 @@ export function isValidHttpUrl(value?: string | null) {
 export function isValidImageUrl(value?: string | null) {
     if (!value?.trim()) return true;
 
+    const trimmed = value.trim();
+    if (trimmed.startsWith("/api/media/") && !trimmed.includes("..")) {
+        return true;
+    }
+
     if (!isValidHttpUrl(value)) return false;
 
-    const url = value.trim().toLowerCase();
+    const url = trimmed.toLowerCase();
 
     const allowedHosts = [
         "images.unsplash.com",
@@ -443,6 +448,8 @@ export function isValidImageUrl(value?: string | null) {
         "res.cloudinary.com",
         "ik.imagekit.io",
         "supabase.co",
+        "saranwak.com",
+        "r2.dev",
     ];
 
     const allowedExtensions = [

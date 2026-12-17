@@ -1,5 +1,9 @@
-import type { FormEvent } from "react";
+"use client";
+
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { ImagePlus, Loader2, Upload } from "lucide-react";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
+import { uploadAdminPhoto } from "@/lib/image-upload";
 import { AdminField } from "@/components/admin/AdminField";
 import { AdminPanel } from "@/components/admin/AdminPanel";
 import type { Category, Characteristic, FormState, Tag } from "@/types/admin";
@@ -61,6 +65,12 @@ export function PlaceForm({
     removePhotoUrlField,
     toggleTag,
 }: PlaceFormProps) {
+    const [uploadingMain, setUploadingMain] = useState(false);
+    const [uploadingGallery, setUploadingGallery] = useState(false);
+    const [uploadError, setUploadError] = useState("");
+    const mainFileInputRef = useRef<HTMLInputElement | null>(null);
+    const galleryFileInputRef = useRef<HTMLInputElement | null>(null);
+
     const previewPhotoUrls = getPreviewUrls(form.photo_urls);
 
     const mainImagePreviewUrl = form.image_url.trim()
@@ -70,6 +80,60 @@ export function PlaceForm({
     const galleryPreviewUrls = previewPhotoUrls.map((url) =>
         getSafePlaceImageUrl(url)
     );
+
+    async function handleMainFileChange(event: ChangeEvent<HTMLInputElement>) {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        if (!file) return;
+
+        setUploadError("");
+        try {
+            setUploadingMain(true);
+            const url = await uploadAdminPhoto(file, form.slug || form.name);
+            updateField("image_url", url);
+        } catch (err) {
+            setUploadError(
+                err instanceof Error ? err.message : "Gagal mengunggah foto utama."
+            );
+        } finally {
+            setUploadingMain(false);
+        }
+    }
+
+    async function handleGalleryFilesChange(event: ChangeEvent<HTMLInputElement>) {
+        const files = Array.from(event.target.files ?? []);
+        event.target.value = "";
+        if (files.length === 0) return;
+
+        setUploadError("");
+        try {
+            setUploadingGallery(true);
+            const currentUrls = form.photo_urls.map((u) => u.trim()).filter(Boolean);
+            const availableSlots = Math.max(0, 6 - currentUrls.length);
+
+            if (availableSlots === 0) {
+                setUploadError("Maksimal 6 foto galeri sudah terisi.");
+                return;
+            }
+
+            const targetFiles = files.slice(0, availableSlots);
+            const uploadedUrls: string[] = [];
+
+            for (const file of targetFiles) {
+                const url = await uploadAdminPhoto(file, form.slug || form.name);
+                uploadedUrls.push(url);
+            }
+
+            const merged = [...currentUrls, ...uploadedUrls].slice(0, 6);
+            updateField("photo_urls", merged.length > 0 ? merged : [""]);
+        } catch (err) {
+            setUploadError(
+                err instanceof Error ? err.message : "Gagal mengunggah foto galeri."
+            );
+        } finally {
+            setUploadingGallery(false);
+        }
+    }
 
     return (
         <form onSubmit={onSubmit} className="space-y-5 sm:space-y-6">
@@ -383,13 +447,48 @@ export function PlaceForm({
             </AdminPanel>
 
             <AdminPanel title="Media & Link">
-                <AdminField label="Image URL">
-                    <input
-                        value={form.image_url}
-                        onChange={(event) => updateField("image_url", event.target.value)}
-                        placeholder="https://images.unsplash.com/... atau Google Drive public link"
-                        className="input-cms"
-                    />
+                {uploadError ? (
+                    <div className="rounded-2xl border border-red-400/20 bg-red-400/10 p-3.5 text-xs font-bold text-red-300 sm:text-sm">
+                        {uploadError}
+                    </div>
+                ) : null}
+
+                <AdminField label="Foto Utama (Upload atau URL)">
+                    <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
+                        <input
+                            value={form.image_url}
+                            onChange={(event) => updateField("image_url", event.target.value)}
+                            placeholder="https://... atau klik Upload Foto"
+                            className="input-cms"
+                        />
+
+                        <input
+                            ref={mainFileInputRef}
+                            type="file"
+                            accept="image/*"
+                            onChange={handleMainFileChange}
+                            className="hidden"
+                        />
+
+                        <button
+                            type="button"
+                            disabled={uploadingMain}
+                            onClick={() => mainFileInputRef.current?.click()}
+                            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-xs font-black text-black transition hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+                        >
+                            {uploadingMain ? (
+                                <>
+                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                    <span>Mengunggah...</span>
+                                </>
+                            ) : (
+                                <>
+                                    <Upload className="h-4 w-4" />
+                                    <span>Upload Foto</span>
+                                </>
+                            )}
+                        </button>
+                    </div>
 
                     <div className="mt-3 overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.03]">
                         {form.image_url.trim() ? (
@@ -401,14 +500,14 @@ export function PlaceForm({
                             />
                         ) : (
                             <div className="flex h-48 items-center justify-center px-5 text-center text-sm font-bold text-neutral-500">
-                                Preview image utama akan muncul di sini
+                                Preview foto utama akan muncul di sini
                             </div>
                         )}
                     </div>
 
                     <p className="mt-2 text-xs font-bold text-neutral-500">
-                        Bisa pakai Google Drive public link, Unsplash, Cloudinary, ImageKit,
-                        atau direct image URL.
+                        Foto otomatis dikompres ke WebP sebelum diunggah ke Cloudflare R2. Tetap
+                        mendukung link Google Drive, Unsplash, Cloudinary, atau ImageKit.
                     </p>
                 </AdminField>
 
@@ -416,19 +515,51 @@ export function PlaceForm({
                     <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div>
                             <p className="text-sm font-bold text-neutral-300">
-                                Gallery Photo URLs
+                                Galeri Foto (Maks. 6 Foto)
                             </p>
 
                             <p className="mt-1 text-xs font-bold leading-5 text-neutral-500">
-                                Default 1 foto, bisa tambah sampai maksimal 5 foto. Bisa pakai
-                                Google Drive public link, direct image URL, Unsplash, Cloudinary,
-                                atau ImageKit.
+                                Bisa pilih hingga 6 foto sekaligus dari galeri HP/komputer atau isi
+                                URL manual.
                             </p>
                         </div>
 
-                        <span className="w-fit shrink-0 rounded-full border border-white/10 px-3 py-1 text-xs font-black text-neutral-400">
-                            {form.photo_urls.length}/5
-                        </span>
+                        <div className="flex items-center gap-2">
+                            <input
+                                ref={galleryFileInputRef}
+                                type="file"
+                                accept="image/*"
+                                multiple
+                                onChange={handleGalleryFilesChange}
+                                className="hidden"
+                            />
+
+                            <button
+                                type="button"
+                                disabled={
+                                    uploadingGallery ||
+                                    form.photo_urls.filter((u) => u.trim()).length >= 6
+                                }
+                                onClick={() => galleryFileInputRef.current?.click()}
+                                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-black text-black transition hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {uploadingGallery ? (
+                                    <>
+                                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                        <span>Mengunggah...</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <ImagePlus className="h-3.5 w-3.5" />
+                                        <span>Upload Galeri</span>
+                                    </>
+                                )}
+                            </button>
+
+                            <span className="w-fit shrink-0 rounded-full border border-white/10 px-3 py-1.5 text-xs font-black text-neutral-400">
+                                {form.photo_urls.filter((u) => u.trim()).length}/6
+                            </span>
+                        </div>
                     </div>
 
                     <div className="space-y-3">
@@ -437,11 +568,7 @@ export function PlaceForm({
                                 <input
                                     value={url}
                                     onChange={(event) => updatePhotoUrl(index, event.target.value)}
-                                    placeholder={
-                                        index === 0
-                                            ? "https://drive.google.com/file/d/xxx/view"
-                                            : "https://images.unsplash.com/..."
-                                    }
+                                    placeholder={`URL Foto ${index + 1} (atau upload via tombol Upload Galeri)`}
                                     className="input-cms"
                                 />
 
@@ -461,10 +588,10 @@ export function PlaceForm({
                     <button
                         type="button"
                         onClick={addPhotoUrlField}
-                        disabled={form.photo_urls.length >= 5}
+                        disabled={form.photo_urls.length >= 6}
                         className="mt-4 w-full rounded-2xl border border-white/10 px-5 py-3 text-sm font-black text-white transition hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-40 sm:w-fit"
                     >
-                        + Tambah Foto
+                        + Tambah Slot URL
                     </button>
 
                     <div className="mt-5 rounded-[22px] border border-white/10 bg-white/[0.03] p-4">
