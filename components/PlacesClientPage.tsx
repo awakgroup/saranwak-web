@@ -247,18 +247,19 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
             .then((json) => {
                 if (isMounted && Array.isArray(json?.data) && json.data.length > 0) {
                     const apiPlaces = json.data.map(mapApiPlaceToLegacyPlace);
-                    // Merge agar data baru dan koordinat dari build/JSON tidak tertimpa D1 lama
-                    const map = new Map<string, Place>();
-                    placesData.forEach((p) => map.set(p.slug, p));
-                    apiPlaces.forEach((p) => {
-                        const existing = map.get(p.slug);
-                        map.set(p.slug, {
+                    // Gunakan D1 API sebagai source of truth; pertahankan koordinat dari build/JSON jika cocok
+                    const buildBySlug = new Map<string, Place>();
+                    placesData.forEach((p) => buildBySlug.set(p.slug, p));
+
+                    const syncedPlaces = apiPlaces.map((p) => {
+                        const existing = buildBySlug.get(p.slug);
+                        return {
                             ...p,
                             latitude: p.latitude ?? existing?.latitude,
                             longitude: p.longitude ?? existing?.longitude,
-                        });
+                        };
                     });
-                    setLivePlacesData(Array.from(map.values()));
+                    setLivePlacesData(syncedPlaces);
                 }
             })
             .catch(() => {
