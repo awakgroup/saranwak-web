@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
     Bookmark,
@@ -13,6 +13,12 @@ import {
 } from "lucide-react";
 import { useSavedPlaces, type SavedPlaceItem } from "@/lib/saved-places";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+} from "@/components/ui/dialog";
 
 interface SavedPlacesModalProps {
     isOpen: boolean;
@@ -22,20 +28,6 @@ interface SavedPlacesModalProps {
 export function SavedPlacesModal({ isOpen, onClose }: SavedPlacesModalProps) {
     const { savedPlaces, removePlace, clearAll } = useSavedPlaces();
     const [copied, setCopied] = useState(false);
-
-    // Prevent background scroll when modal open
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "unset";
-        }
-        return () => {
-            document.body.style.overflow = "unset";
-        };
-    }, [isOpen]);
-
-    if (!isOpen) return null;
 
     const handleShareList = () => {
         if (savedPlaces.length === 0) return;
@@ -58,20 +50,8 @@ export function SavedPlacesModal({ isOpen, onClose }: SavedPlacesModalProps) {
     };
 
     return (
-        <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="saved-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-        >
-            {/* Backdrop */}
-            <div
-                onClick={onClose}
-                className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
-            />
-
-            {/* Modal Box */}
-            <div className="relative flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-[32px] border border-[#E7D8C8] bg-[#FFFDF8] shadow-[0_24px_80px_rgba(32,24,19,0.25)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]">
+        <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+            <DialogContent className="top-1/2 left-1/2 flex max-h-[88vh] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[32px] border border-[#E7D8C8] bg-[#FFFDF8] p-0 shadow-[0_24px_80px_rgba(32,24,19,0.25)]">
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-[#E7D8C8] px-6 py-5">
                     <div className="flex items-center gap-3">
@@ -79,17 +59,14 @@ export function SavedPlacesModal({ isOpen, onClose }: SavedPlacesModalProps) {
                             <Bookmark className="h-5 w-5 fill-current" />
                         </span>
                         <div>
-                            <h2
-                                id="saved-modal-title"
-                                className="font-serif text-xl font-bold text-[#201813] sm:text-2xl"
-                            >
+                            <DialogTitle className="font-serif text-xl font-bold text-[#201813] sm:text-2xl">
                                 Cafe Tersimpan
-                            </h2>
-                            <p className="text-xs font-semibold text-[#756A60]">
+                            </DialogTitle>
+                            <DialogDescription className="text-xs font-semibold text-[#756A60]">
                                 {savedPlaces.length > 0
                                     ? `${savedPlaces.length} cafe masuk wishlist kamu`
                                     : "Wishlist cafe di Padang"}
-                            </p>
+                            </DialogDescription>
                         </div>
                     </div>
 
@@ -173,8 +150,8 @@ export function SavedPlacesModal({ isOpen, onClose }: SavedPlacesModalProps) {
                         </div>
                     </div>
                 )}
-            </div>
-        </div>
+            </DialogContent>
+        </Dialog>
     );
 }
 

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
 import { getPlaceOpenStatus } from "@/lib/opening-hours";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 export type QuickSearchPlace = {
     id: string;
@@ -190,17 +191,10 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
         [filteredPlaces, selectedIndex, query, onClose, router]
     );
 
-    if (!isOpen) return null;
-
     return (
-        <div
-            className="fixed inset-0 z-[100] flex items-start justify-center p-3 sm:p-6 sm:pt-20 bg-black/60 backdrop-blur-md animate-in fade-in duration-200"
-            onClick={onClose}
-        >
-            <div
-                className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-[#E7E0D5] bg-[#FAF7F2] shadow-2xl transition-all"
-                onClick={(e) => e.stopPropagation()}
-            >
+        <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+            <DialogContent className="top-4 left-1/2 w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 overflow-hidden rounded-3xl border border-[#E7E0D5] bg-[#FAF7F2] p-0 shadow-2xl sm:top-20">
+                <DialogTitle className="sr-only">Pencarian Cepat Tempat Ngopi</DialogTitle>
                 {/* Search Bar Input */}
                 <div className="relative flex items-center border-b border-[#E7E0D5] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
                     <Search className="h-5 w-5 text-[#80756F] shrink-0" />
@@ -436,7 +430,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
                     </span>
                     <span>Gunakan panah ↑ ↓ untuk navigasi</span>
                 </div>
-            </div>
-        </div>
+            </DialogContent>
+        </Dialog>
     );
 }

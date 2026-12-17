@@ -20,6 +20,12 @@ import { getSafePlaceImageUrl } from "@/lib/image-url";
 import { getPlaceOpenStatus } from "@/lib/opening-hours";
 import { OpenStatusBadge } from "@/components/OpenStatusBadge";
 import staticPlaces from "@/public/data/places.json";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+} from "@/components/ui/dialog";
 
 type RandomPlaceModalProps = {
     isOpen: boolean;
@@ -121,8 +127,6 @@ export function RandomPlaceModal({
             });
     }, [placesData]);
 
-    if (!isOpen) return null;
-
     function handlePickRandom() {
         const sourcePool = allPlaces.length > 0 ? allPlaces : (staticPlaces as unknown as Place[]);
 
@@ -191,15 +195,8 @@ export function RandomPlaceModal({
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop Blur */}
-            <div
-                className="absolute inset-0 bg-[#19120D]/80 backdrop-blur-md transition-opacity duration-200"
-                onClick={onClose}
-            />
-
-            {/* Modal Card */}
-            <div className="custom-scroll relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[32px] border border-[#EBE5DC] bg-white p-5 shadow-2xl overscroll-y-contain sm:p-7 transition-all">
+        <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+            <DialogContent className="custom-scroll top-1/2 left-1/2 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-y-contain rounded-[32px] border border-[#EBE5DC] bg-white p-5 shadow-2xl sm:p-7">
                 {/* Header Modal */}
                 <div className="flex items-center justify-between border-b border-[#EBE5DC] pb-4">
                     <div className="flex items-center gap-3">
@@ -207,12 +204,12 @@ export function RandomPlaceModal({
                             <Dices className="h-5 w-5" />
                         </div>
                         <div>
-                            <h3 className="font-sans text-base font-extrabold text-[#19120D] sm:text-lg">
+                            <DialogTitle className="font-sans text-base font-extrabold text-[#19120D] sm:text-lg">
                                 Pilihan Acak Tempat Ngopi
-                            </h3>
-                            <p className="text-xs text-[#756A63]">
+                            </DialogTitle>
+                            <DialogDescription className="text-xs text-[#756A63]">
                                 Temukan spot ngopi terkurasi di Padang secara acak.
-                            </p>
+                            </DialogDescription>
                         </div>
                     </div>
 
@@ -407,7 +404,7 @@ export function RandomPlaceModal({
                         </div>
                     )
                 )}
-            </div>
-        </div>
+            </DialogContent>
+        </Dialog>
     );
 }
