@@ -5,7 +5,7 @@ import { getSafePlaceImageUrl } from "@/lib/image-url";
 import type { PlaceSortOption, PlaceStatusFilter } from "@/components/admin/PlaceListPanel";
 import {
     ChevronDown,
-    Edit3,
+    Copy,
     ExternalLink,
     FileEdit,
     Pencil,
@@ -30,8 +30,11 @@ type DesktopPlaceTableProps = {
     placeStatusFilter: PlaceStatusFilter;
     placeSort: PlaceSortOption;
     loadingDeleteId: string;
+    loadingToggleId: string;
     onRefresh: () => void;
     onEdit: (place: AdminPlace) => void;
+    onDuplicate: (place: AdminPlace) => void;
+    onToggleStatus: (place: AdminPlace, field: "is_published" | "is_featured") => void;
     onDelete: (place: AdminPlace) => void;
     onSearchChange: (value: string) => void;
     onStatusFilterChange: (value: PlaceStatusFilter) => void;
@@ -50,8 +53,11 @@ export function DesktopPlaceTable({
     placeStatusFilter,
     placeSort,
     loadingDeleteId,
+    loadingToggleId,
     onRefresh,
     onEdit,
+    onDuplicate,
+    onToggleStatus,
     onDelete,
     onSearchChange,
     onStatusFilterChange,
@@ -345,28 +351,81 @@ export function DesktopPlaceTable({
 
                                             <td className="px-4 py-3.5">
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    {place.is_published ? (
-                                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#005137] bg-[#003825] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#45DFA4]">
+                                                    <button
+                                                        type="button"
+                                                        disabled={loadingToggleId === place.id}
+                                                        onClick={() => onToggleStatus(place, "is_published")}
+                                                        title={
+                                                            place.is_published
+                                                                ? "Klik untuk ubah ke Draft"
+                                                                : "Klik untuk publish (Live)"
+                                                        }
+                                                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider transition hover:opacity-80 disabled:opacity-50 ${
+                                                            place.is_published
+                                                                ? "border-[#005137] bg-[#003825] text-[#45DFA4]"
+                                                                : "border-[#444748] bg-[#2D2927] text-[#C4C7C8]"
+                                                        }`}
+                                                    >
+                                                        {place.is_published ? (
                                                             <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
-                                                            LIVE
+                                                        ) : null}
+                                                        <span>
+                                                            {loadingToggleId === place.id
+                                                                ? "..."
+                                                                : place.is_published
+                                                                    ? "LIVE"
+                                                                    : "DRAFT"}
                                                         </span>
-                                                    ) : (
-                                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#444748] bg-[#2D2927] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
-                                                            DRAFT
-                                                        </span>
-                                                    )}
+                                                    </button>
 
-                                                    {place.is_featured ? (
-                                                        <span className="inline-flex items-center gap-1 rounded-full border border-[#B52701] bg-[#621100] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFB4A3]">
-                                                            <Star className="h-2.5 w-2.5 fill-current" />
-                                                            FEATURED
+                                                    <button
+                                                        type="button"
+                                                        disabled={loadingToggleId === place.id}
+                                                        onClick={() => onToggleStatus(place, "is_featured")}
+                                                        title={
+                                                            place.is_featured
+                                                                ? "Klik untuk hapus dari Featured"
+                                                                : "Klik untuk jadikan Featured"
+                                                        }
+                                                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider transition hover:opacity-80 disabled:opacity-50 ${
+                                                            place.is_featured
+                                                                ? "border-[#B52701] bg-[#621100] text-[#FFB4A3]"
+                                                                : "border-[#444748]/60 bg-transparent text-[#C4C7C8]/60 hover:border-[#FFB4A3]/50 hover:text-[#FFB4A3]"
+                                                        }`}
+                                                    >
+                                                        <Star
+                                                            className={`h-2.5 w-2.5 ${
+                                                                place.is_featured ? "fill-current" : ""
+                                                            }`}
+                                                        />
+                                                        <span>
+                                                            {place.is_featured ? "FEATURED" : "Featured"}
                                                         </span>
-                                                    ) : null}
+                                                    </button>
                                                 </div>
                                             </td>
 
                                             <td className="px-5 py-3.5 text-right">
-                                                <div className="inline-flex items-center gap-2">
+                                                <div className="inline-flex items-center gap-1.5">
+                                                    <a
+                                                        href={`/places/${place.slug}`}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                        title="Lihat halaman publik"
+                                                        className="inline-flex items-center justify-center rounded-lg border border-[#444748] p-1.5 text-[#C4C7C8] transition-colors hover:bg-[#2D2927] hover:text-[#FFB4A3] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]"
+                                                    >
+                                                        <ExternalLink className="h-3.5 w-3.5" />
+                                                    </a>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => onDuplicate(place)}
+                                                        title="Duplikat tempat"
+                                                        className="inline-flex items-center justify-center rounded-lg border border-[#444748] p-1.5 text-[#C4C7C8] transition-colors hover:bg-[#2D2927] hover:text-[#E9E1DD] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]"
+                                                    >
+                                                        <Copy className="h-3.5 w-3.5" />
+                                                    </button>
+
                                                     <button
                                                         type="button"
                                                         onClick={() => onEdit(place)}

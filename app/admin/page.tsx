@@ -110,6 +110,7 @@ export default function AdminPage() {
     const [loadingMeta, setLoadingMeta] = useState(true);
     const [loadingSubmit, setLoadingSubmit] = useState(false);
     const [loadingDeleteId, setLoadingDeleteId] = useState("");
+    const [loadingToggleId, setLoadingToggleId] = useState("");
     const [deleteTarget, setDeleteTarget] = useState<AdminPlace | null>(null);
 
     const [message, setMessage] = useState("");
@@ -379,11 +380,11 @@ export default function AdminPage() {
         });
     }
 
-    function handleEdit(place: AdminPlace) {
+    function populateFormFromPlace(place: AdminPlace, duplicate = false) {
         setMessage("");
         setErrorMessage("");
         setActiveTab("places");
-        setIsSlugManuallyEdited(true);
+        setIsSlugManuallyEdited(!duplicate);
 
         const tagIds =
             place.place_tags
@@ -415,10 +416,13 @@ export default function AdminPage() {
         const normalizedPhotoUrls =
             photoUrls.length > 0 ? photoUrls.slice(0, 6) : [""];
 
+        const baseName = place.name ?? "";
+        const baseSlug = place.slug ?? "";
+
         setForm({
-            id: place.id,
-            name: place.name ?? "",
-            slug: place.slug ?? "",
+            id: duplicate ? "" : place.id,
+            name: duplicate ? `${baseName} (Copy)` : baseName,
+            slug: duplicate ? `${baseSlug}-copy` : baseSlug,
             category_id: place.category_id ?? categories[0]?.id ?? "",
             description: place.description ?? "",
             characteristics: normalizeCharacteristics(place.characteristics),
@@ -436,8 +440,8 @@ export default function AdminPage() {
             close_time: parsedHours.close,
             is_24_hours: parsedHours.is24Hours,
             photo_urls: normalizedPhotoUrls,
-            is_featured: Boolean(place.is_featured),
-            is_published: Boolean(place.is_published),
+            is_featured: duplicate ? false : Boolean(place.is_featured),
+            is_published: duplicate ? false : Boolean(place.is_published),
             tag_ids: tagIds,
         });
 
@@ -447,6 +451,65 @@ export default function AdminPage() {
             top: 0,
             behavior: "smooth",
         });
+    }
+
+    function handleEdit(place: AdminPlace) {
+        populateFormFromPlace(place, false);
+    }
+
+    function handleDuplicate(place: AdminPlace) {
+        populateFormFromPlace(place, true);
+        toast.info(`"${place.name}" diduplikasi sebagai draft baru.`);
+    }
+
+    async function handleQuickToggle(
+        place: AdminPlace,
+        field: "is_published" | "is_featured"
+    ) {
+        if (loadingToggleId) return;
+
+        const nextValue = !place[field];
+
+        try {
+            setLoadingToggleId(place.id);
+
+            const response = await fetch("/api/admin/places", {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    id: place.id,
+                    quick_toggle: true,
+                    [field]: nextValue,
+                }),
+            });
+
+            const result = await parseAdminMutationResponse(response);
+
+            if (!response.ok) {
+                throw new Error(result.message || "Gagal mengubah status tempat.");
+            }
+
+            const label =
+                field === "is_published"
+                    ? nextValue
+                        ? "LIVE"
+                        : "DRAFT"
+                    : nextValue
+                        ? "Featured"
+                        : "Unfeatured";
+
+            toast.success(`${place.name} sekarang ${label}.`);
+            await loadMeta();
+            router.refresh();
+        } catch (error) {
+            toast.error(
+                error instanceof Error ? error.message : "Gagal mengubah status tempat."
+            );
+        } finally {
+            setLoadingToggleId("");
+        }
     }
 
     function handleCreateNewMobile() {
@@ -766,6 +829,18 @@ export default function AdminPage() {
                         </div>
 
                         <div className="flex items-center gap-3">
+                            {form.slug ? (
+                                <a
+                                    href={`/places/${form.slug}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#444748] bg-[#1E1B19] px-3 py-1.5 text-xs font-semibold text-[#FFB4A3] transition-colors hover:bg-[#2D2927]"
+                                >
+                                    <span>Lihat Halaman</span>
+                                    <ExternalLink className="h-3.5 w-3.5" />
+                                </a>
+                            ) : null}
+
                             <div className="inline-flex items-center gap-2 rounded-full border border-[#444748] bg-[#221F1D] px-3 py-1.5 text-xs font-semibold text-[#C4C7C8]">
                                 <span className="h-2 w-2 rounded-full bg-[#FFB4A3]" />
                                 <span>
@@ -885,8 +960,11 @@ export default function AdminPage() {
                                             placeStatusFilter={placeStatusFilter}
                                             placeSort={placeSort}
                                             loadingDeleteId={loadingDeleteId}
+                                            loadingToggleId={loadingToggleId}
                                             onRefresh={loadMeta}
                                             onEdit={handleEdit}
+                                            onDuplicate={handleDuplicate}
+                                            onToggleStatus={handleQuickToggle}
                                             onDelete={handleDelete}
                                             onSearchChange={setPlaceSearch}
                                             onStatusFilterChange={setPlaceStatusFilter}

@@ -88,6 +88,7 @@ type PlacePayload = {
     is_featured?: boolean | number | string;
     is_published?: boolean | number | string;
     is_active?: boolean | number | string;
+    quick_toggle?: boolean;
     tag_ids?: string[];
     photo_urls?: string[];
 };
@@ -420,6 +421,44 @@ export const onRequestPatch: PagesFunction<Env> = async (context) => {
                 },
                 400
             );
+        }
+
+        if (payload.quick_toggle === true) {
+            const existing = await context.env.DB
+                .prepare("SELECT id, is_featured, is_active FROM places WHERE id = ?")
+                .bind(id)
+                .first<{ id: string; is_featured: number; is_active: number }>();
+
+            if (!existing) {
+                return json(
+                    {
+                        success: false,
+                        message: "Tempat tidak ditemukan.",
+                    },
+                    404
+                );
+            }
+
+            const nextFeatured =
+                payload.is_featured !== undefined
+                    ? toSqlBool(payload.is_featured)
+                    : existing.is_featured;
+
+            const nextActive =
+                payload.is_published !== undefined || payload.is_active !== undefined
+                    ? toSqlBool(payload.is_published ?? payload.is_active)
+                    : existing.is_active;
+
+            await context.env.DB.prepare(
+                `UPDATE places SET is_featured = ?, is_active = ?, updated_at = ? WHERE id = ?`
+            )
+                .bind(nextFeatured, nextActive, new Date().toISOString(), id)
+                .run();
+
+            return json({
+                success: true,
+                message: "Status tempat diperbarui.",
+            });
         }
 
         const validationError = validatePayload(payload);
