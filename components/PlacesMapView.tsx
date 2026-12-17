@@ -468,7 +468,7 @@ export function PlacesMapView({
                     <div className="custom-scroll flex-1 space-y-3 overflow-y-auto pr-1 pt-3.5 overscroll-y-contain">
                         {filteredPlaces.map((place, index) => {
                             const isSelected = selectedPlace?.id === place.id;
-                            const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url);
+                            const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url, { width: 240 });
                             const priceText = place.price_range || "Mulai Rp 18k";
                             const openStatus = getPlaceOpenStatus(place.opening_hours);
 
@@ -651,7 +651,7 @@ export function PlacesMapView({
 
                                 <div className="pointer-events-none relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#EBE5DC]">
                                     <img
-                                        src={getSafePlaceImageUrl(selectedPlace.image_url || selectedPlace.main_image_url)}
+                                        src={getSafePlaceImageUrl(selectedPlace.image_url || selectedPlace.main_image_url, { width: 480 })}
                                         alt={selectedPlace.name}
                                         className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                                         loading="lazy"
@@ -719,7 +719,7 @@ export function PlacesMapView({
                 <div className="no-scrollbar flex gap-3 overflow-x-auto px-1 pb-3 pt-1 snap-x snap-mandatory overscroll-x-contain">
                     {places.map((place) => {
                         const isSelected = selectedPlace?.id === place.id;
-                        const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url);
+                        const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url, { width: 480 });
                         const openStatus = getPlaceOpenStatus(place.opening_hours);
                         const coords = getPlaceCoordinates(place);
                         const distKm = userCoords ? calculateDistanceKm(userCoords.lat, userCoords.lng, coords.lat, coords.lng) : null;

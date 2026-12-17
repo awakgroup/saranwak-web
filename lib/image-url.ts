@@ -33,9 +33,14 @@ function applyGoogleImageResize(url: string, width: number) {
         return url;
     }
 
-    // If URL already has size parameters (e.g. =w800 or =s640), leave it intact
-    if (/=[ws]\d+/.test(url)) {
-        return url;
+    const sizeMatch = url.match(/=([ws])(\d+)(-[a-zA-Z0-9]+)?$/);
+    if (sizeMatch) {
+        const existingSize = Number(sizeMatch[2]);
+        // Only keep existing size if it is already smaller/equal to target width (and not s0 = original)
+        if (existingSize > 0 && existingSize <= width) {
+            return url;
+        }
+        return url.replace(/=[ws]\d+(-[a-zA-Z0-9]+)?$/, `=w${width}-rw`);
     }
 
     return `${url}=w${width}-rw`;

@@ -18,7 +18,7 @@ export function HomePromoBento() {
                     <div
                         className="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-overlay group-hover:scale-105 transition-transform duration-500"
                         style={{
-                            backgroundImage: `url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80")`,
+                            backgroundImage: `url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=640&q=75&fm=webp")`,
                         }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-[#0d0401] via-[#0d0401]/85 to-[#0d0401]/40" />

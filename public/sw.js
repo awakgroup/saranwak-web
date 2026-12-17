@@ -1,4 +1,4 @@
-const CACHE_NAME = "saranwak-pwa-v4";
+const CACHE_NAME = "saranwak-pwa-v5";
 
 const PRECACHE_ASSETS = [
   "/",
@@ -80,7 +80,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static Assets (Images, Fonts, CSS, JS): Stale-While-Revalidate
+  // Immutable & Static Assets (/_next/static/ & local images/fonts): Cache-First
   if (
     url.origin === self.location.origin &&
     (url.pathname.startsWith("/_next/static/") ||
@@ -88,17 +88,16 @@ self.addEventListener("fetch", (event) => {
   ) {
     event.respondWith(
       caches.match(request).then((cachedResponse) => {
-        const fetchPromise = fetch(request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              const clone = networkResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-            }
-            return networkResponse;
-          })
-          .catch(() => cachedResponse);
-
-        return cachedResponse || fetchPromise;
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+        return fetch(request).then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return networkResponse;
+        });
       })
     );
     return;

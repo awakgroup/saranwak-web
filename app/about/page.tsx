@@ -448,7 +448,7 @@ export default async function AboutPage() {
                         {/* Large Focus Image Card */}
                         <div className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-6 shadow-md transition-all md:col-span-7 md:min-h-[460px] md:p-8">
                             <Image
-                                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=85"
+                                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=75&fm=webp"
                                 alt="WFC Kondusif & Stopkontak di Padang"
                                 fill
                                 sizes="(max-width: 768px) 100vw, 60vw"
@@ -474,7 +474,7 @@ export default async function AboutPage() {
                             {/* Top Card: Mushola & Fasilitas */}
                             <div className="group relative flex h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-5 shadow-sm transition-all md:h-[222px] md:p-6">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80"
+                                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=640&q=75&fm=webp"
                                     alt="Kenyamanan Beribadah & Mushola"
                                     fill
                                     sizes="(max-width: 768px) 100vw, 40vw"
@@ -499,7 +499,7 @@ export default async function AboutPage() {
                             {/* Bottom Card: Area Non-Smoking */}
                             <div className="group relative flex h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-5 shadow-sm transition-all md:h-[222px] md:p-6">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
+                                    src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=640&q=75&fm=webp"
                                     alt="Area Smoking & Non-Smoking Terpisah"
                                     fill
                                     sizes="(max-width: 768px) 100vw, 40vw"

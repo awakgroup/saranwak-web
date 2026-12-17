@@ -164,7 +164,7 @@ function SavedPlaceRow({
     onRemove: () => void;
     onCloseModal: () => void;
 }) {
-    const safeImage = getSafePlaceImageUrl(place.image_url);
+    const safeImage = getSafePlaceImageUrl(place.image_url, { width: 240 });
 
     return (
         <div className="flex items-center gap-3.5 rounded-2xl border border-[#E7D8C8] bg-white p-3 shadow-sm transition hover:border-[#C8784A]/40 sm:p-3.5">

@@ -210,10 +210,11 @@ export function HomeHeroSection() {
                         {/* Background Hero Image with Atmospheric Soft Overlay */}
                         <div className="pointer-events-none absolute inset-0">
                             <Image
-                                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=2000&q=85"
+                                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1280&q=75&fm=webp"
                                 alt="Atmospheric Coffee Sanctuary Padang"
                                 fill
                                 priority
+                                fetchPriority="high"
                                 sizes="(max-width: 1280px) 100vw, 1280px"
                                 className="object-cover object-center brightness-[0.72] contrast-105"
                             />

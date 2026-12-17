@@ -245,7 +245,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
                                 {filteredPlaces.map((place, idx) => {
                                     const isSelected = idx === selectedIndex;
                                     const openStatus = getPlaceOpenStatus(place.opening_hours);
-                                    const safeImage = getSafePlaceImageUrl(place.image_url);
+                                    const safeImage = getSafePlaceImageUrl(place.image_url, { width: 200 });
 
                                     return (
                                         <Link
@@ -388,7 +388,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
                                                 >
                                                     <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-[#F0EAE1]">
                                                         <Image
-                                                            src={getSafePlaceImageUrl(p.image_url)}
+                                                            src={getSafePlaceImageUrl(p.image_url, { width: 160 })}
                                                             alt={p.name}
                                                             fill
                                                             sizes="40px"
