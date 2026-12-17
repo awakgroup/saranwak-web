@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import {
+    Check,
     ChevronDown,
     FileEdit,
     ImagePlus,
@@ -151,31 +152,29 @@ export function PlaceForm({
 
     return (
         <form id="edit-venue-form" onSubmit={onSubmit} className="space-y-4 sm:space-y-6">
-            {/* Desktop Page Header matching Stitch HTML */}
-            <div className="hidden flex-wrap items-center justify-between gap-4 xl:flex">
-                <div className="space-y-1">
-                    <div className="flex items-center gap-3">
-                        <h1 className="text-4xl font-bold tracking-tight text-[#E9E1DD]">
-                            {isEditMode ? "Update Data Tempat" : "Input Data Tempat"}
-                        </h1>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#444748]/60 bg-[#2D2927] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
-                            <span
-                                className={`h-1.5 w-1.5 rounded-full ${
-                                    form.is_published ? "bg-[#45DFA4]" : "bg-[#FFB4A3]"
-                                }`}
-                            />
-                            <span>
-                                {isEditMode
-                                    ? `Mode Edit: ${form.name.trim() || "Tempat"}`
-                                    : `Status: ${form.is_published ? "Live" : "Draft"}`}
+            {/* Desktop Page Header matching Stitch HTML (Input mode; Update mode uses TopNavBar) */}
+            {!isEditMode ? (
+                <div className="hidden flex-wrap items-center justify-between gap-4 xl:flex">
+                    <div className="space-y-1">
+                        <div className="flex items-center gap-3">
+                            <h1 className="text-4xl font-bold tracking-tight text-[#E9E1DD]">
+                                Input Data Tempat
+                            </h1>
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#444748]/60 bg-[#2D2927] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C4C7C8]">
+                                <span
+                                    className={`h-1.5 w-1.5 rounded-full ${
+                                        form.is_published ? "bg-[#45DFA4]" : "bg-[#FFB4A3]"
+                                    }`}
+                                />
+                                <span>Status: {form.is_published ? "Live" : "Draft"}</span>
                             </span>
-                        </span>
+                        </div>
+                        <p className="text-sm text-[#C4C7C8]">
+                            Lengkapi detail kurasi kedai kopi spesialti sebelum dipublikasikan ke direktori Saranwak.
+                        </p>
                     </div>
-                    <p className="text-sm text-[#C4C7C8]">
-                        Lengkapi detail kurasi kedai kopi spesialti sebelum dipublikasikan ke direktori Saranwak.
-                    </p>
                 </div>
-            </div>
+            ) : null}
 
             {isEditMode ? (
                 <div className="flex items-center justify-between rounded-xl border border-[#FFB4A3]/30 bg-[#B52701]/20 px-3.5 py-2.5 text-xs font-semibold text-[#FFB4A3] xl:hidden">
@@ -851,12 +850,13 @@ export function PlaceForm({
                                                         key={tag.id}
                                                         type="button"
                                                         onClick={() => toggleTag(tag.id)}
-                                                        className={`rounded-full border px-3 py-2 text-xs font-bold transition ${active
-                                                                ? "border-white bg-white text-black"
-                                                                : "border-white/10 bg-white/[0.03] text-neutral-300 hover:bg-white/10"
+                                                        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${active
+                                                                ? "border-[#FFB4A3] bg-[#B52701]/30 text-[#FFB4A3]"
+                                                                : "border-[#444748] bg-[#100E0C] text-[#C4C7C8] hover:bg-[#2D2927] hover:text-[#E9E1DD]"
                                                             }`}
                                                     >
-                                                        {tag.name}
+                                                        {active ? <Check className="h-3.5 w-3.5" /> : null}
+                                                        <span>{tag.name}</span>
                                                     </button>
                                                 );
                                             })}

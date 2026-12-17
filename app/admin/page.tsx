@@ -728,58 +728,86 @@ export default function AdminPage() {
             {/* Main Workspace Wrapper */}
             <div className="flex min-h-screen w-full min-w-0 flex-1 flex-col bg-[#161311] xl:ml-60">
                 {/* Desktop TopNavBar */}
-                <header className="sticky top-0 z-30 hidden w-full items-center justify-between border-b border-[#444748] bg-[#161311] px-8 py-4 xl:flex">
-                    <div className="flex items-center gap-3">
-                        <span className="text-xl font-semibold text-[#E9E1DD]">
-                            Saranwak CMS
-                        </span>
-                        <span className="text-xs text-[#C4C7C8]">/</span>
-                        <span className="text-xs font-semibold text-[#C4C7C8]">
-                            {mobileSection === "list"
-                                ? "Directory"
-                                : mobileSection === "form"
-                                    ? isEditMode
-                                        ? "Update Data Tempat"
-                                        : "Input Data Tempat"
-                                    : "Profil Admin"}
-                        </span>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                        <div className="relative w-64">
-                            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#C4C7C8]" />
-                            <input
-                                type="text"
-                                value={placeSearch}
-                                onChange={(event) => {
-                                    setPlaceSearch(event.target.value);
-                                    if (mobileSection !== "list") {
-                                        setMobileSection("list");
-                                    }
-                                }}
-                                placeholder="Quick jump..."
-                                className="w-full rounded-lg border border-[#444748] bg-[#100E0C] py-1.5 pl-9 pr-3 text-xs text-[#E9E1DD] placeholder:text-[#C4C7C8] transition-colors focus:border-[#FFB4A3] focus:outline-none focus:ring-1 focus:ring-[#FFB4A3]"
-                            />
+                {mobileSection === "form" && isEditMode ? (
+                    <header className="sticky top-0 z-30 hidden w-full items-center justify-between border-b border-[#444748]/50 bg-[#161311]/95 px-8 py-4 backdrop-blur-md xl:flex">
+                        <div className="flex items-center gap-4">
+                            <button
+                                type="button"
+                                onClick={() => setMobileSection("list")}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#444748] bg-[#1E1B19] px-3 py-1.5 text-xs font-semibold text-[#E9E1DD] transition-colors duration-150 hover:bg-[#2D2927] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]"
+                            >
+                                <ArrowLeft className="h-3.5 w-3.5" />
+                                <span>Kembali</span>
+                            </button>
+                            <h1 className="text-2xl font-semibold tracking-tight text-[#E9E1DD]">
+                                Update Data Tempat
+                            </h1>
                         </div>
 
-                        <button
-                            type="button"
-                            onClick={handleCreateNewMobile}
-                            className="inline-flex items-center gap-1 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#2F3131] transition-colors duration-150 hover:bg-[#E2E2E2] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]"
-                        >
-                            <span>+ Add Venue</span>
-                        </button>
+                        <div className="flex items-center gap-3">
+                            <div className="inline-flex items-center gap-2 rounded-full border border-[#444748] bg-[#221F1D] px-3 py-1.5 text-xs font-semibold text-[#C4C7C8]">
+                                <span className="h-2 w-2 rounded-full bg-[#FFB4A3]" />
+                                <span>
+                                    Mode edit:{" "}
+                                    <strong className="font-semibold text-[#E9E1DD]">
+                                        {form.name.trim() || "Tempat"}
+                                    </strong>
+                                </span>
+                            </div>
+                        </div>
+                    </header>
+                ) : (
+                    <header className="sticky top-0 z-30 hidden w-full items-center justify-between border-b border-[#444748] bg-[#161311] px-8 py-4 xl:flex">
+                        <div className="flex items-center gap-3">
+                            <span className="text-xl font-semibold text-[#E9E1DD]">
+                                Saranwak CMS
+                            </span>
+                            <span className="text-xs text-[#C4C7C8]">/</span>
+                            <span className="text-xs font-semibold text-[#C4C7C8]">
+                                {mobileSection === "list"
+                                    ? "Directory"
+                                    : mobileSection === "form"
+                                        ? "Input Data Tempat"
+                                        : "Profil Admin"}
+                            </span>
+                        </div>
 
-                        <button
-                            type="button"
-                            onClick={() => setMobileSection("profile")}
-                            title="Profil Admin"
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#444748] bg-[#B52701] text-sm font-bold text-[#FFCDC2] transition-transform hover:scale-105"
-                        >
-                            A
-                        </button>
-                    </div>
-                </header>
+                        <div className="flex items-center gap-4">
+                            <div className="relative w-64">
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#C4C7C8]" />
+                                <input
+                                    type="text"
+                                    value={placeSearch}
+                                    onChange={(event) => {
+                                        setPlaceSearch(event.target.value);
+                                        if (mobileSection !== "list") {
+                                            setMobileSection("list");
+                                        }
+                                    }}
+                                    placeholder="Quick jump..."
+                                    className="w-full rounded-lg border border-[#444748] bg-[#100E0C] py-1.5 pl-9 pr-3 text-xs text-[#E9E1DD] placeholder:text-[#C4C7C8] transition-colors focus:border-[#FFB4A3] focus:outline-none focus:ring-1 focus:ring-[#FFB4A3]"
+                                />
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={handleCreateNewMobile}
+                                className="inline-flex items-center gap-1 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#2F3131] transition-colors duration-150 hover:bg-[#E2E2E2] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]"
+                            >
+                                <span>+ Add Venue</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => setMobileSection("profile")}
+                                title="Profil Admin"
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#444748] bg-[#B52701] text-sm font-bold text-[#FFCDC2] transition-transform hover:scale-105"
+                            >
+                                A
+                            </button>
+                        </div>
+                    </header>
+                )}
 
                 {/* Mobile TopAppBar */}
                 <AdminHeader
@@ -855,16 +883,18 @@ export default function AdminPage() {
                             {/* FORM VIEW (Add / Edit) */}
                             {mobileSection === "form" ? (
                                 <div className="w-full min-w-0 space-y-5 sm:space-y-6">
-                                    <div className="hidden items-center justify-between xl:flex">
-                                        <button
-                                            type="button"
-                                            onClick={() => setMobileSection("list")}
-                                            className="inline-flex items-center gap-2 rounded-lg border border-[#444748] bg-[#1E1B19] px-3.5 py-2 text-xs font-semibold text-[#E9E1DD] transition-colors hover:bg-[#2D2927]"
-                                        >
-                                            <ArrowLeft className="h-4 w-4" />
-                                            <span>Kembali ke Daftar</span>
-                                        </button>
-                                    </div>
+                                    {!isEditMode ? (
+                                        <div className="hidden items-center justify-between xl:flex">
+                                            <button
+                                                type="button"
+                                                onClick={() => setMobileSection("list")}
+                                                className="inline-flex items-center gap-2 rounded-lg border border-[#444748] bg-[#1E1B19] px-3.5 py-2 text-xs font-semibold text-[#E9E1DD] transition-colors hover:bg-[#2D2927]"
+                                            >
+                                                <ArrowLeft className="h-4 w-4" />
+                                                <span>Kembali ke Daftar</span>
+                                            </button>
+                                        </div>
+                                    ) : null}
 
                                     <PlaceForm
                                         form={form}
