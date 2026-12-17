@@ -2,9 +2,20 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, List, LogOut, Mail, PlusCircle, ShieldCheck, User } from "lucide-react";
+import {
+    ArrowLeft,
+    Coffee,
+    ExternalLink,
+    List,
+    LogOut,
+    Mail,
+    PlusCircle,
+    Search,
+    ShieldCheck,
+    User,
+} from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
-import { AdminTabs } from "@/components/admin/AdminTabs";
+import { DesktopPlaceTable } from "@/components/admin/DesktopPlaceTable";
 import { PlaceForm } from "@/components/admin/PlaceForm";
 import {
     PlaceListPanel,
@@ -635,8 +646,142 @@ export default function AdminPage() {
     }
 
     return (
-        <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#161311] pt-0 pb-28 text-[#E9E1DD] xl:pb-10 xl:pt-10">
-            <section className="mx-auto w-full min-w-0 max-w-md xl:max-w-7xl xl:px-6">
+        <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#161311] text-[#E9E1DD] xl:flex">
+            {/* Desktop Persistent Left Rail (SideNavBar) matching Stitch Desktop HTML */}
+            <aside className="fixed top-0 left-0 z-40 hidden h-screen w-60 flex-col justify-between border-r border-[#444748] bg-[#1E1B19] p-4 xl:flex">
+                <div className="flex flex-col gap-6">
+                    {/* Brand Header */}
+                    <div className="flex items-center gap-3 px-2 py-2">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#444748] bg-[#2D2927]">
+                            <Coffee className="h-4 w-4 text-[#FFB4A3]" />
+                        </div>
+                        <div className="flex flex-col">
+                            <span className="text-base font-bold leading-tight text-[#E9E1DD]">
+                                Saranwak CMS
+                            </span>
+                            <span className="text-xs text-[#C4C7C8]">Curator Admin</span>
+                        </div>
+                    </div>
+
+                    {/* Navigation Tabs */}
+                    <nav aria-label="Primary Navigation" className="flex flex-col gap-1">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMobileSection("list");
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className={`flex items-center gap-3 rounded-lg py-2.5 pl-3 pr-3 text-left text-xs font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#FFB4A3] ${
+                                mobileSection === "list"
+                                    ? "border-l-2 border-[#FFB4A3] bg-[#221F1D] text-white"
+                                    : "text-[#C4C7C8] hover:bg-[#2D2927] hover:text-[#E9E1DD]"
+                            }`}
+                        >
+                            <Coffee className="h-4 w-4" />
+                            <span>Daftar</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={handleCreateNewMobile}
+                            className={`flex items-center gap-3 rounded-lg py-2.5 pl-3 pr-3 text-left text-xs font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#FFB4A3] ${
+                                mobileSection === "form"
+                                    ? "border-l-2 border-[#FFB4A3] bg-[#221F1D] text-white"
+                                    : "text-[#C4C7C8] hover:bg-[#2D2927] hover:text-[#E9E1DD]"
+                            }`}
+                        >
+                            <PlusCircle className="h-4 w-4" />
+                            <span>Tambah</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMobileSection("profile");
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className={`flex items-center gap-3 rounded-lg py-2.5 pl-3 pr-3 text-left text-xs font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#FFB4A3] ${
+                                mobileSection === "profile"
+                                    ? "border-l-2 border-[#FFB4A3] bg-[#221F1D] text-white"
+                                    : "text-[#C4C7C8] hover:bg-[#2D2927] hover:text-[#E9E1DD]"
+                            }`}
+                        >
+                            <User className="h-4 w-4" />
+                            <span>Profil</span>
+                        </button>
+                    </nav>
+                </div>
+
+                {/* Footer Logout */}
+                <div className="border-t border-[#444748] pt-4">
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="flex w-full items-center gap-3 rounded-lg py-2.5 pl-3 pr-3 text-left text-xs font-semibold text-[#C4C7C8] transition-colors duration-150 hover:bg-[#2D2927] hover:text-[#FFB4AB] focus:outline-none focus:ring-2 focus:ring-[#FFB4AB]"
+                    >
+                        <LogOut className="h-4 w-4" />
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            {/* Main Workspace Wrapper */}
+            <div className="flex min-h-screen w-full min-w-0 flex-1 flex-col bg-[#161311] xl:ml-60">
+                {/* Desktop TopNavBar */}
+                <header className="sticky top-0 z-30 hidden w-full items-center justify-between border-b border-[#444748] bg-[#161311] px-8 py-4 xl:flex">
+                    <div className="flex items-center gap-3">
+                        <span className="text-xl font-semibold text-[#E9E1DD]">
+                            Saranwak CMS
+                        </span>
+                        <span className="text-xs text-[#C4C7C8]">/</span>
+                        <span className="text-xs font-semibold text-[#C4C7C8]">
+                            {mobileSection === "list"
+                                ? "Directory"
+                                : mobileSection === "form"
+                                    ? isEditMode
+                                        ? "Update Data Tempat"
+                                        : "Input Data Tempat"
+                                    : "Profil Admin"}
+                        </span>
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                        <div className="relative w-64">
+                            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#C4C7C8]" />
+                            <input
+                                type="text"
+                                value={placeSearch}
+                                onChange={(event) => {
+                                    setPlaceSearch(event.target.value);
+                                    if (mobileSection !== "list") {
+                                        setMobileSection("list");
+                                    }
+                                }}
+                                placeholder="Quick jump..."
+                                className="w-full rounded-lg border border-[#444748] bg-[#100E0C] py-1.5 pl-9 pr-3 text-xs text-[#E9E1DD] placeholder:text-[#C4C7C8] transition-colors focus:border-[#FFB4A3] focus:outline-none focus:ring-1 focus:ring-[#FFB4A3]"
+                            />
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={handleCreateNewMobile}
+                            className="inline-flex items-center gap-1 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#2F3131] transition-colors duration-150 hover:bg-[#E2E2E2] focus:outline-none focus:ring-2 focus:ring-[#FFB4A3]"
+                        >
+                            <span>+ Add Venue</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => setMobileSection("profile")}
+                            title="Profil Admin"
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#444748] bg-[#B52701] text-sm font-bold text-[#FFCDC2] transition-transform hover:scale-105"
+                        >
+                            A
+                        </button>
+                    </div>
+                </header>
+
+                {/* Mobile TopAppBar */}
                 <AdminHeader
                     activeTab={activeTab}
                     isEditMode={isEditMode}
@@ -646,155 +791,196 @@ export default function AdminPage() {
                     onLogout={handleLogout}
                 />
 
-                <div className="w-full min-w-0 px-4 pt-4 sm:px-5 xl:px-0 xl:pt-0">
-                    <AdminTabs activeTab={activeTab} onChange={setActiveTab} />
-
-                {loadingMeta ? (
-                    <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-6 text-sm text-[#C4C7C8] sm:rounded-[28px] sm:p-8">
-                        Loading CMS...
-                    </div>
-                ) : (
-                    <div className="grid min-w-0 w-full grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
-                        <div className={`min-w-0 w-full space-y-5 sm:space-y-6 ${mobileSection === "form" ? "block" : "hidden xl:block"}`}>
-                            <PlaceForm
-                                form={form}
-                                categories={categories}
-                                groupedTags={groupedTags}
-                                isEditMode={isEditMode}
-                                loadingSubmit={loadingSubmit}
-                                message={message}
-                                errorMessage={errorMessage}
-                                cleanCharacteristics={cleanCharacteristics}
-                                onSubmit={handleSubmit}
-                                onQuickSave={(publishState) => savePlace(publishState)}
-                                onResetForm={() => {
-                                    resetForm();
-                                    setMobileSection("list");
-                                }}
-                                updateField={updateField}
-                                updateCharacteristic={updateCharacteristic}
-                                addCharacteristicField={addCharacteristicField}
-                                removeCharacteristicField={removeCharacteristicField}
-                                updatePhotoUrl={updatePhotoUrl}
-                                addPhotoUrlField={addPhotoUrlField}
-                                removePhotoUrlField={removePhotoUrlField}
-                                toggleTag={toggleTag}
-                            />
+                <main className="mx-auto w-full min-w-0 max-w-md flex-1 px-4 pt-4 pb-28 sm:px-5 xl:max-w-7xl xl:px-8 xl:py-8">
+                    {loadingMeta ? (
+                        <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-6 text-sm text-[#C4C7C8] sm:rounded-[28px] sm:p-8">
+                            Loading CMS...
                         </div>
+                    ) : (
+                        <>
+                            {/* LIST VIEW: Mobile Card List (< xl) + Desktop Data Table (xl+) */}
+                            {mobileSection === "list" ? (
+                                <div className="w-full min-w-0">
+                                    <div className="xl:hidden">
+                                        <PlaceListPanel
+                                            places={places}
+                                            filteredPlaces={filteredPlaces}
+                                            selectedPlaceId={form.id}
+                                            placeSummary={placeSummary}
+                                            placeSearch={placeSearch}
+                                            placeStatusFilter={placeStatusFilter}
+                                            placeSort={placeSort}
+                                            loadingDeleteId={loadingDeleteId}
+                                            onRefresh={loadMeta}
+                                            onEdit={handleEdit}
+                                            onDelete={handleDelete}
+                                            onCreateNew={handleCreateNewMobile}
+                                            onSearchChange={setPlaceSearch}
+                                            onStatusFilterChange={setPlaceStatusFilter}
+                                            onSortChange={setPlaceSort}
+                                            onResetFilter={() => {
+                                                setPlaceSearch("");
+                                                setPlaceStatusFilter("all");
+                                                setPlaceSort("newest");
+                                            }}
+                                        />
+                                    </div>
 
-                        <div className={mobileSection === "list" ? "block min-w-0 w-full" : "hidden min-w-0 xl:block"}>
-                            <PlaceListPanel
-                                places={places}
-                                filteredPlaces={filteredPlaces}
-                                selectedPlaceId={form.id}
-                                placeSummary={placeSummary}
-                                placeSearch={placeSearch}
-                                placeStatusFilter={placeStatusFilter}
-                                placeSort={placeSort}
-                                loadingDeleteId={loadingDeleteId}
-                                onRefresh={loadMeta}
-                                onEdit={handleEdit}
-                                onDelete={handleDelete}
-                                onCreateNew={handleCreateNewMobile}
-                                onSearchChange={setPlaceSearch}
-                                onStatusFilterChange={setPlaceStatusFilter}
-                                onSortChange={setPlaceSort}
-                                onResetFilter={() => {
-                                    setPlaceSearch("");
-                                    setPlaceStatusFilter("all");
-                                    setPlaceSort("newest");
-                                }}
-                            />
-                        </div>
+                                    <div className="hidden xl:block">
+                                        <DesktopPlaceTable
+                                            places={places}
+                                            filteredPlaces={filteredPlaces}
+                                            selectedPlaceId={form.id}
+                                            placeSummary={placeSummary}
+                                            placeSearch={placeSearch}
+                                            placeStatusFilter={placeStatusFilter}
+                                            placeSort={placeSort}
+                                            loadingDeleteId={loadingDeleteId}
+                                            onRefresh={loadMeta}
+                                            onEdit={handleEdit}
+                                            onDelete={handleDelete}
+                                            onSearchChange={setPlaceSearch}
+                                            onStatusFilterChange={setPlaceStatusFilter}
+                                            onSortChange={setPlaceSort}
+                                            onResetFilter={() => {
+                                                setPlaceSearch("");
+                                                setPlaceStatusFilter("all");
+                                                setPlaceSort("newest");
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                            ) : null}
 
-                        {/* Mobile Dedicated Profil View matching Stitch HTML */}
-                        {mobileSection === "profile" ? (
-                            <div className="space-y-5 pt-2 xl:hidden">
-                                {/* Admin Data Card */}
-                                <section className="space-y-5 rounded-xl border border-[#444748]/40 bg-[#221F1D] p-5">
-                                    <div className="flex items-center gap-4">
-                                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#FFB4A3]/20 bg-[#B52701] text-[#FFCDC2]">
-                                            <span className="text-2xl font-bold">A</span>
-                                        </div>
+                            {/* FORM VIEW (Add / Edit) */}
+                            {mobileSection === "form" ? (
+                                <div className="mx-auto w-full min-w-0 max-w-4xl space-y-5 sm:space-y-6">
+                                    <div className="hidden items-center justify-between xl:flex">
+                                        <button
+                                            type="button"
+                                            onClick={() => setMobileSection("list")}
+                                            className="inline-flex items-center gap-2 rounded-lg border border-[#444748] bg-[#1E1B19] px-3.5 py-2 text-xs font-semibold text-[#E9E1DD] transition-colors hover:bg-[#2D2927]"
+                                        >
+                                            <ArrowLeft className="h-4 w-4" />
+                                            <span>Kembali ke Daftar</span>
+                                        </button>
+                                    </div>
 
-                                        <div className="min-w-0 flex-1 space-y-1">
-                                            <div className="flex flex-wrap items-center gap-2">
-                                                <h2 className="truncate text-base font-semibold text-[#E9E1DD]">
-                                                    Admin Saranwak
-                                                </h2>
-                                                <span className="inline-flex items-center gap-1 rounded-full border border-[#444748]/60 bg-[#2D2927] px-2.5 py-0.5 text-[10px] font-bold text-[#E9E1DD]">
-                                                    <ShieldCheck className="h-3 w-3 text-[#FFB4A3]" />
-                                                    Administrator
-                                                </span>
+                                    <PlaceForm
+                                        form={form}
+                                        categories={categories}
+                                        groupedTags={groupedTags}
+                                        isEditMode={isEditMode}
+                                        loadingSubmit={loadingSubmit}
+                                        message={message}
+                                        errorMessage={errorMessage}
+                                        cleanCharacteristics={cleanCharacteristics}
+                                        onSubmit={handleSubmit}
+                                        onQuickSave={(publishState) => savePlace(publishState)}
+                                        onResetForm={() => {
+                                            resetForm();
+                                            setMobileSection("list");
+                                        }}
+                                        updateField={updateField}
+                                        updateCharacteristic={updateCharacteristic}
+                                        addCharacteristicField={addCharacteristicField}
+                                        removeCharacteristicField={removeCharacteristicField}
+                                        updatePhotoUrl={updatePhotoUrl}
+                                        addPhotoUrlField={addPhotoUrlField}
+                                        removePhotoUrlField={removePhotoUrlField}
+                                        toggleTag={toggleTag}
+                                    />
+                                </div>
+                            ) : null}
+
+                            {/* PROFILE VIEW (Mobile & Desktop) */}
+                            {mobileSection === "profile" ? (
+                                <div className="mx-auto max-w-lg space-y-5 pt-2 xl:pt-0">
+                                    {/* Admin Data Card */}
+                                    <section className="space-y-5 rounded-xl border border-[#444748]/40 bg-[#221F1D] p-5">
+                                        <div className="flex items-center gap-4">
+                                            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#FFB4A3]/20 bg-[#B52701] text-[#FFCDC2]">
+                                                <span className="text-2xl font-bold">A</span>
                                             </div>
-                                            <p className="truncate text-xs text-[#C4C7C8]">@admin</p>
+
+                                            <div className="min-w-0 flex-1 space-y-1">
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <h2 className="truncate text-base font-semibold text-[#E9E1DD]">
+                                                        Admin Saranwak
+                                                    </h2>
+                                                    <span className="inline-flex items-center gap-1 rounded-full border border-[#444748]/60 bg-[#2D2927] px-2.5 py-0.5 text-[10px] font-bold text-[#E9E1DD]">
+                                                        <ShieldCheck className="h-3 w-3 text-[#FFB4A3]" />
+                                                        Administrator
+                                                    </span>
+                                                </div>
+                                                <p className="truncate text-xs text-[#C4C7C8]">@admin</p>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <div className="h-px bg-[#444748]/30" />
+                                        <div className="h-px bg-[#444748]/30" />
 
-                                    <div className="flex items-center justify-between gap-3">
-                                        <div className="flex items-center gap-2.5 text-[#C4C7C8]">
-                                            <Mail className="h-[18px] w-[18px]" />
-                                            <span className="text-xs">Email</span>
+                                        <div className="flex items-center justify-between gap-3">
+                                            <div className="flex items-center gap-2.5 text-[#C4C7C8]">
+                                                <Mail className="h-[18px] w-[18px]" />
+                                                <span className="text-xs">Email</span>
+                                            </div>
+                                            <span className="text-sm font-medium text-[#E9E1DD]">
+                                                admin@saranwak.com
+                                            </span>
                                         </div>
-                                        <span className="text-sm font-medium text-[#E9E1DD]">
-                                            admin@saranwak.com
-                                        </span>
-                                    </div>
-                                </section>
+                                    </section>
 
-                                {/* Account & App Info Section */}
-                                <section className="divide-y divide-[#444748]/30 rounded-xl border border-[#444748]/40 bg-[#221F1D]">
-                                    <div className="flex items-center justify-between px-5 py-3.5">
-                                        <span className="text-xs text-[#C4C7C8]">Status</span>
-                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#68FCBF]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#45DFA4]">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
-                                            Aktif
-                                        </span>
-                                    </div>
-
-                                    <div className="flex items-center justify-between px-5 py-3.5">
-                                        <span className="text-xs text-[#C4C7C8]">Versi</span>
-                                        <span className="text-xs font-medium text-[#E9E1DD]">
-                                            Saranwak CMS · PWA Ready
-                                        </span>
-                                    </div>
-
-                                    <a
-                                        href="/"
-                                        className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#2D2927]"
-                                    >
-                                        <span className="text-xs text-[#C4C7C8]">Website Publik</span>
-                                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFB4A3]">
-                                            <span>saranwak.com</span>
-                                            <ExternalLink className="h-3.5 w-3.5" />
-                                        </span>
-                                    </a>
-                                </section>
-
-                                {/* Logout Action */}
-                                <section className="pt-1">
-                                    <button
-                                        type="button"
-                                        onClick={handleLogout}
-                                        className="flex w-full items-center justify-between rounded-xl border border-[#FFB4AB]/40 bg-[#221F1D] px-5 py-3.5 text-[#FFB4AB] transition-all duration-150 hover:bg-[#93000A]/25 active:scale-95"
-                                    >
-                                        <div className="flex items-center gap-3">
-                                            <LogOut className="h-5 w-5" />
-                                            <span className="text-sm font-semibold">Keluar dari CMS</span>
+                                    {/* Account & App Info Section */}
+                                    <section className="divide-y divide-[#444748]/30 rounded-xl border border-[#444748]/40 bg-[#221F1D]">
+                                        <div className="flex items-center justify-between px-5 py-3.5">
+                                            <span className="text-xs text-[#C4C7C8]">Status</span>
+                                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#68FCBF]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#45DFA4]">
+                                                <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
+                                                Aktif
+                                            </span>
                                         </div>
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFB4AB]/80">
-                                            Logout
-                                        </span>
-                                    </button>
-                                </section>
-                            </div>
-                        ) : null}
-                    </div>
-                )}
-                </div>
-            </section>
+
+                                        <div className="flex items-center justify-between px-5 py-3.5">
+                                            <span className="text-xs text-[#C4C7C8]">Versi</span>
+                                            <span className="text-xs font-medium text-[#E9E1DD]">
+                                                Saranwak CMS · PWA Ready
+                                            </span>
+                                        </div>
+
+                                        <a
+                                            href="/"
+                                            className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#2D2927]"
+                                        >
+                                            <span className="text-xs text-[#C4C7C8]">Website Publik</span>
+                                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFB4A3]">
+                                                <span>saranwak.com</span>
+                                                <ExternalLink className="h-3.5 w-3.5" />
+                                            </span>
+                                        </a>
+                                    </section>
+
+                                    {/* Logout Action */}
+                                    <section className="pt-1">
+                                        <button
+                                            type="button"
+                                            onClick={handleLogout}
+                                            className="flex w-full items-center justify-between rounded-xl border border-[#FFB4AB]/40 bg-[#221F1D] px-5 py-3.5 text-[#FFB4AB] transition-all duration-150 hover:bg-[#93000A]/25 active:scale-95"
+                                        >
+                                            <div className="flex items-center gap-3">
+                                                <LogOut className="h-5 w-5" />
+                                                <span className="text-sm font-semibold">Keluar dari CMS</span>
+                                            </div>
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFB4AB]/80">
+                                                Logout
+                                            </span>
+                                        </button>
+                                    </section>
+                                </div>
+                            ) : null}
+                        </>
+                    )}
+                </main>
+            </div>
 
             {/* Mobile Fixed 3-Tab Bottom Navigation matching Stitch HTML */}
             {!loadingMeta && (mobileSection === "list" || mobileSection === "profile") ? (
@@ -877,6 +1063,6 @@ export default function AdminPage() {
           box-shadow: 0 0 0 1px rgba(255, 180, 163, 0.4);
         }
       `}</style>
-        </main>
+        </div>
     );
 }
