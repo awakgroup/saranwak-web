@@ -80,13 +80,18 @@ async function getPublishedPlaces(): Promise<Place[]> {
 
         if (places && places.length > 0) {
             const apiPlaces = places.map(mapApiPlaceToLegacyPlace);
-            const map = new Map<string, Place>();
-            jsonPlaces.forEach((p) => map.set(p.slug, p));
-            apiPlaces.forEach((p) => map.set(p.slug, p));
-            return Array.from(map.values()).map((p) => ({
-                ...p,
-                is_featured: Boolean(p.is_featured),
-            }));
+            const jsonBySlug = new Map<string, Place>();
+            jsonPlaces.forEach((p) => jsonBySlug.set(p.slug, p));
+
+            return apiPlaces.map((p) => {
+                const fallback = jsonBySlug.get(p.slug);
+                return {
+                    ...p,
+                    latitude: p.latitude ?? fallback?.latitude,
+                    longitude: p.longitude ?? fallback?.longitude,
+                    is_featured: Boolean(p.is_featured),
+                };
+            });
         }
     } catch (apiError) {
         console.error("Map API fetch error:", apiError);

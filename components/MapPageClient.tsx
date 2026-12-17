@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { mapApiPlaceToLegacyPlace, type ApiPlace } from "@/lib/api/places";
 import {
     ChevronRight,
     Compass,
@@ -69,6 +70,7 @@ function placeMatchesKeywords(place: Place, keywords: string[]): boolean {
 }
 
 export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
+    const [livePlaces, setLivePlaces] = useState<Place[]>(initialPlaces);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedArea, setSelectedArea] = useState<string>("all");
     const [activeFilterChip, setActiveFilterChip] = useState<"all" | "wfc" | "open" | "plug" | "24h" | "sunset">("all");
@@ -76,6 +78,40 @@ export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
     const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
     const [isLocating, setIsLocating] = useState(false);
     const [isNearbyActive, setIsNearbyActive] = useState(false);
+
+    useEffect(() => {
+        let isMounted = true;
+        fetch("/api/places?limit=150")
+            .then((res) => {
+                if (!res.ok) throw new Error("Failed to fetch fresh places");
+                return res.json() as Promise<{ data?: ApiPlace[] }>;
+            })
+            .then((json) => {
+                if (isMounted && Array.isArray(json?.data) && json.data.length > 0) {
+                    const apiPlaces = json.data.map(mapApiPlaceToLegacyPlace);
+                    const buildBySlug = new Map<string, Place>();
+                    initialPlaces.forEach((p) => buildBySlug.set(p.slug, p));
+
+                    setLivePlaces(
+                        apiPlaces.map((p) => {
+                            const existing = buildBySlug.get(p.slug);
+                            return {
+                                ...p,
+                                latitude: p.latitude ?? existing?.latitude,
+                                longitude: p.longitude ?? existing?.longitude,
+                            };
+                        })
+                    );
+                }
+            })
+            .catch(() => {
+                // Keep initialPlaces if offline
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, [initialPlaces]);
 
     const handleLocateUser = () => {
         if (isNearbyActive) {
@@ -108,7 +144,7 @@ export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
     };
 
     const filteredPlaces = useMemo(() => {
-        let result = initialPlaces;
+        let result = livePlaces;
 
         if (searchQuery.trim()) {
             const q = searchQuery.toLowerCase().trim();
@@ -164,7 +200,7 @@ export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
         }
 
         return result;
-    }, [initialPlaces, searchQuery, selectedArea, activeFilterChip, isNearbyActive, userCoords]);
+    }, [livePlaces, searchQuery, selectedArea, activeFilterChip, isNearbyActive, userCoords]);
 
     return (
         <main className="min-h-screen bg-[#FAF7F2] px-0 pb-20 sm:px-6 sm:pb-16 sm:pt-6 lg:px-8 lg:pb-24">
@@ -367,7 +403,7 @@ export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
                             </h1>
 
                             <p className="mt-3 text-xs leading-relaxed text-[#D6CECA] sm:text-sm lg:text-base">
-                                Temukan posisi persis {initialPlaces.length}+ spot ngopi, ruang nugas, dan roastery artisanal di Kota Padang. Didukung OpenStreetMap untuk panduan rute akurat tanpa tersesat.
+                                Temukan posisi persis {livePlaces.length} spot ngopi, ruang nugas, dan roastery artisanal di Kota Padang. Didukung OpenStreetMap untuk panduan rute akurat tanpa tersesat.
                             </p>
                         </div>
 
@@ -443,7 +479,7 @@ export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
                     <div className="flex items-center gap-2">
                         <span className="flex h-2.5 w-2.5 rounded-full bg-[#10B981] animate-pulse" />
                         <span className="font-sans text-sm font-bold text-[#19120D]">
-                            Menampilkan {filteredPlaces.length} dari {initialPlaces.length} spot di peta
+                            Menampilkan {filteredPlaces.length} dari {livePlaces.length} spot di peta
                         </span>
                     </div>
 
