@@ -28,6 +28,7 @@ import { TrackedExternalLink } from "@/components/TrackedExternalLink";
 import { OpenStatusBadge } from "@/components/OpenStatusBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { CopyAddressButton } from "@/components/CopyAddressButton";
+import { CopyPlaceLinkButton } from "@/components/CopyPlaceLinkButton";
 import { ReportPlaceCorrection } from "@/components/ReportPlaceCorrection";
 import { MobilePlaceDetailView } from "@/components/MobilePlaceDetailView";
 import { DesktopGallerySection } from "@/components/DesktopGallerySection";
@@ -808,6 +809,8 @@ function PlaceSidebar({
                     <Share2 className="h-4 w-4 text-[#25D366]" />
                     Ajak Teman via WA
                 </a>
+
+                <CopyPlaceLinkButton url={`${siteUrl}/places/${place.slug}`} />
             </div>
 
             {/* Owner Claim Listing Card */}
@@ -1558,33 +1561,67 @@ function makePlaceJsonLd(
         ...galleryImages.map((photo) => getAbsoluteImageUrl(photo.image_url)),
     ].filter(Boolean);
 
-    return {
-        "@context": "https://schema.org",
-        "@type":
-            category?.slug === "coffee-shop" ? "CafeOrCoffeeShop" : "LocalBusiness",
-        name: place.name,
-        description: makeSeoDescription(place, tags),
-        image: imageUrls,
-        url: `${siteUrl}/places/${place.slug}`,
-        address: {
-            "@type": "PostalAddress",
-            streetAddress: place.address || undefined,
-            addressLocality: place.city || "Padang",
-            addressRegion: "Sumatera Barat",
-            addressCountry: "ID",
+    const facilityFeatures = getTagNamesByType(tags, "facility").map((name) => ({
+        "@type": "LocationFeatureSpecification",
+        name,
+        value: true,
+    }));
+
+    return [
+        {
+            "@context": "https://schema.org",
+            "@type":
+                category?.slug === "coffee-shop" ? "CafeOrCoffeeShop" : "LocalBusiness",
+            name: place.name,
+            description: makeSeoDescription(place, tags),
+            image: imageUrls,
+            url: `${siteUrl}/places/${place.slug}`,
+            servesCuisine: "Coffee",
+            address: {
+                "@type": "PostalAddress",
+                streetAddress: place.address || undefined,
+                addressLocality: place.city || "Padang",
+                addressRegion: "Sumatera Barat",
+                addressCountry: "ID",
+            },
+            geo: {
+                "@type": "GeoCoordinates",
+                latitude: -0.9471,
+                longitude: 100.4172,
+            },
+            areaServed: place.area || place.city || "Padang",
+            priceRange: place.price_range || undefined,
+            openingHours: place.opening_hours || undefined,
+            amenityFeature: facilityFeatures.length > 0 ? facilityFeatures : undefined,
+            sameAs: place.instagram_url ? [place.instagram_url] : undefined,
+            hasMap: place.google_maps_url || undefined,
+            keywords: tags.map((tag) => tag.name).join(", "),
         },
-        geo: {
-            "@type": "GeoCoordinates",
-            "latitude": -0.9471,
-            "longitude": 100.4172,
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: siteUrl,
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Explore Coffee Shop",
+                    item: `${siteUrl}/places?category=coffee-shop`,
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    name: place.name,
+                    item: `${siteUrl}/places/${place.slug}`,
+                },
+            ],
         },
-        areaServed: place.area || place.city || "Padang",
-        priceRange: place.price_range || undefined,
-        openingHours: place.opening_hours || undefined,
-        sameAs: place.instagram_url ? [place.instagram_url] : undefined,
-        hasMap: place.google_maps_url || undefined,
-        keywords: tags.map((tag) => tag.name).join(", "),
-    };
+    ];
 }
 
 function normalizeText(value?: string | null) {

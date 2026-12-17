@@ -20,6 +20,7 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
     const { isPlaceSaved } = useSavedPlaces();
     const [displayPlaces, setDisplayPlaces] = useState<Place[]>(() => places.slice(0, 4));
     const [activeSlide, setActiveSlide] = useState(0);
+    const [failedIds, setFailedIds] = useState<Record<string, boolean>>({});
     const carouselRef = useRef<HTMLDivElement>(null);
 
     const handleCarouselScroll = () => {
@@ -114,9 +115,10 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                 style={{ scrollPaddingLeft: "1rem" }}
             >
                 {displayPlaces.map((place, index) => {
-                    const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url, {
+                    const resolvedUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url, {
                         width: 480,
                     });
+                    const imageUrl = failedIds[place.id] ? "/images/place-placeholder.svg" : resolvedUrl;
                     const district = getDistrictName(place);
                     const subtitle = getVibeSubtitle(place);
                     const priceLabel = getDisplayPrice(place);
@@ -141,6 +143,9 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                                 alt={place.name}
                                 fill
                                 priority={index === 0}
+                                onError={() =>
+                                    setFailedIds((prev) => ({ ...prev, [place.id]: true }))
+                                }
                                 sizes="(max-width: 640px) 160px, (max-width: 1024px) 50vw, 25vw"
                                 className="pointer-events-none object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                             />

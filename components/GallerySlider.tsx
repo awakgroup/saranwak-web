@@ -159,6 +159,10 @@ export function GallerySlider({ photos, placeName }: GallerySliderProps) {
                     <img
                         key={activeImageUrl}
                         src={activeImageUrl}
+                        onError={(e) => {
+                            e.currentTarget.src = "/images/place-placeholder.svg";
+                            setImageLoaded(true);
+                        }}
                         alt={getGalleryAltText({
                             placeName,
                             caption: activePhoto.caption,
@@ -170,7 +174,6 @@ export function GallerySlider({ photos, placeName }: GallerySliderProps) {
                         loading={safeActiveIndex === 0 ? "eager" : "lazy"}
                         decoding="async"
                         onLoad={() => setImageLoaded(true)}
-                        onError={() => setImageLoaded(true)}
                     />
 
                     <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-black/58 via-black/10 to-transparent" />

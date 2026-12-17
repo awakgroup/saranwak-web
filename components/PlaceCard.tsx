@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -52,10 +53,12 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
     const router = useRouter();
     const { isPlaceSaved } = useSavedPlaces();
     const isSaved = isPlaceSaved(place.slug);
+    const [imgError, setImgError] = useState(false);
     const detailHref = `/places/${place.slug}`;
-    const imageUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url, {
+    const resolvedUrl = getSafePlaceImageUrl(place.image_url || place.main_image_url, {
         width: 640,
     });
+    const imageUrl = imgError ? "/images/place-placeholder.svg" : resolvedUrl;
     const district = getPlaceArea(place);
     const subtitle = getPlaceSubtitle(place);
     const priceText = getDisplayPrice(place);
@@ -80,6 +83,7 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
                 alt={place.name}
                 fill
                 priority={position === 0}
+                onError={() => setImgError(true)}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="pointer-events-none object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />
