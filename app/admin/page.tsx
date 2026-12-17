@@ -2,6 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Toaster, toast } from "sonner";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import {
     ArrowLeft,
     Coffee,
@@ -99,6 +110,7 @@ export default function AdminPage() {
     const [loadingMeta, setLoadingMeta] = useState(true);
     const [loadingSubmit, setLoadingSubmit] = useState(false);
     const [loadingDeleteId, setLoadingDeleteId] = useState("");
+    const [deleteTarget, setDeleteTarget] = useState<AdminPlace | null>(null);
 
     const [message, setMessage] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
@@ -587,7 +599,9 @@ export default function AdminPage() {
                 throw new Error(result.message || "Gagal menyimpan tempat.");
             }
 
-            setMessage(result.message || "Data berhasil disimpan.");
+            const successMsg = result.message || "Data berhasil disimpan.";
+            setMessage(successMsg);
+            toast.success(successMsg);
 
             setForm((prev) => ({
                 ...initialAdminForm,
@@ -599,23 +613,24 @@ export default function AdminPage() {
             await loadMeta();
             router.refresh();
         } catch (error) {
-            setErrorMessage(
-                error instanceof Error ? error.message : "Gagal menyimpan tempat."
-            );
+            const errMsg =
+                error instanceof Error ? error.message : "Gagal menyimpan tempat.";
+            setErrorMessage(errMsg);
+            toast.error(errMsg);
         } finally {
             setLoadingSubmit(false);
         }
     }
 
-    async function handleDelete(place: AdminPlace) {
+    function handleDelete(place: AdminPlace) {
         setMessage("");
         setErrorMessage("");
+        setDeleteTarget(place);
+    }
 
-        const confirmed = window.confirm(
-            `Hapus "${place.name}"? Data ini akan dinonaktifkan dari CMS dan website.`
-        );
-
-        if (!confirmed) return;
+    async function confirmDelete() {
+        const place = deleteTarget;
+        if (!place) return;
 
         try {
             setLoadingDeleteId(place.id);
@@ -630,18 +645,22 @@ export default function AdminPage() {
                 throw new Error(result.message || "Gagal menghapus tempat.");
             }
 
-            setMessage(result.message || "Tempat berhasil dihapus.");
+            const successMsg = result.message || `"${place.name}" berhasil dihapus.`;
+            setMessage(successMsg);
+            toast.success(successMsg);
 
             if (form.id === place.id) {
                 resetForm();
             }
 
+            setDeleteTarget(null);
             await loadMeta();
             router.refresh();
         } catch (error) {
-            setErrorMessage(
-                error instanceof Error ? error.message : "Gagal menghapus tempat."
-            );
+            const errMsg =
+                error instanceof Error ? error.message : "Gagal menghapus tempat.";
+            setErrorMessage(errMsg);
+            toast.error(errMsg);
         } finally {
             setLoadingDeleteId("");
         }
@@ -1231,6 +1250,44 @@ export default function AdminPage() {
           box-shadow: 0 0 0 1px rgba(255, 180, 163, 0.4);
         }
       `}</style>
+
+            <AlertDialog
+                open={Boolean(deleteTarget)}
+                onOpenChange={(open) => {
+                    if (!open && !loadingDeleteId) {
+                        setDeleteTarget(null);
+                    }
+                }}
+            >
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Hapus Tempat?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            Apakah Anda yakin ingin menghapus{" "}
+                            <strong className="text-[#E9E1DD]">
+                                {deleteTarget?.name}
+                            </strong>
+                            ? Data ini akan dinonaktifkan dari CMS dan website publik.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel disabled={Boolean(loadingDeleteId)}>
+                            Batal
+                        </AlertDialogCancel>
+                        <AlertDialogAction
+                            onClick={(event) => {
+                                event.preventDefault();
+                                void confirmDelete();
+                            }}
+                            disabled={Boolean(loadingDeleteId)}
+                        >
+                            {loadingDeleteId ? "Menghapus..." : "Ya, Hapus"}
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+
+            <Toaster theme="dark" position="top-right" richColors />
         </div>
     );
 }

@@ -25,6 +25,12 @@ import { PlaceCard } from "@/components/PlaceCard";
 import { RandomPlaceModal } from "@/components/RandomPlaceModal";
 import { HomeFeaturePillars } from "@/components/home/HomeFeaturePillars";
 import { FilterModal } from "@/components/home/FilterModal";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+} from "@/components/ui/dialog";
 
 const PlacesMapView = dynamic(
     () => import("@/components/PlacesMapView").then((mod) => mod.PlacesMapView),
@@ -155,6 +161,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
     const [livePlacesData, setLivePlacesData] = useState<Place[]>(placesData);
     const [isRandomOpen, setIsRandomOpen] = useState(false);
     const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+    const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
     const [visibleCount, setVisibleCount] = useState(8);
     const [viewMode, setViewMode] = useState<"grid" | "map">(
         searchParams?.get("view") === "map" ? "map" : "grid"
@@ -986,9 +993,13 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                 ) : (
                     <div className="grid gap-6 lg:grid-cols-[300px_1fr] lg:items-start xl:grid-cols-[320px_1fr]">
                         <aside className="w-full px-5 lg:px-0">
-                            {/* Mobile Collapsible Filter Drawer */}
-                            <details className="group mb-5 rounded-[26px] border border-[#E7D8C8] bg-[#FFFDF8] p-4 shadow-[0_14px_45px_rgba(47,35,25,0.06)] lg:hidden">
-                                <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                            {/* Mobile Filter Sheet Trigger & Bottom Drawer (shadcn/ui Dialog) */}
+                            <div className="mb-5 lg:hidden">
+                                <button
+                                    type="button"
+                                    onClick={() => setMobileFilterOpen(true)}
+                                    className="flex w-full items-center justify-between gap-3 rounded-[26px] border border-[#E7D8C8] bg-[#FFFDF8] p-4 text-left shadow-[0_14px_45px_rgba(47,35,25,0.06)] transition active:scale-[0.99]"
+                                >
                                     <div className="flex items-center gap-2.5">
                                         <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#F4F1EA] text-[#1F5A4A]">
                                             <SlidersHorizontal className="h-4 w-4" />
@@ -1005,20 +1016,57 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                         </div>
                                     </div>
 
-                                    <span className="rounded-full bg-[#201813] px-3.5 py-1.5 text-xs font-bold text-white transition group-open:bg-[#1F5A4A]">
+                                    <span className="rounded-full bg-[#201813] px-3.5 py-1.5 text-xs font-bold text-white">
                                         Pilih Filter
                                     </span>
-                                </summary>
+                                </button>
 
-                                <div className="mt-4 border-t border-[#E7D8C8] pt-4">
-                                    <FilterContent
-                                        params={effectiveParams}
-                                        selectedTags={selectedTags}
-                                        selectedPrice={selectedPrice}
-                                        hasFilter={hasFilter}
-                                    />
-                                </div>
-                            </details>
+                                <Dialog
+                                    open={mobileFilterOpen}
+                                    onOpenChange={setMobileFilterOpen}
+                                >
+                                    <DialogContent className="inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-[28px] border-t border-[#E7D8C8] bg-[#FFFDF8] p-0 lg:hidden">
+                                        <div className="flex items-center justify-between border-b border-[#E7D8C8] px-5 py-4">
+                                            <div>
+                                                <DialogTitle className="text-base font-extrabold text-[#201813]">
+                                                    Filter Kurasi
+                                                </DialogTitle>
+                                                <DialogDescription>
+                                                    Sesuaikan kawasan, budget, dan fasilitas
+                                                </DialogDescription>
+                                            </div>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => setMobileFilterOpen(false)}
+                                                aria-label="Tutup filter"
+                                                className="grid h-8 w-8 place-items-center rounded-full bg-[#F4F1EA] text-[#201813]"
+                                            >
+                                                <X className="h-4 w-4" />
+                                            </button>
+                                        </div>
+
+                                        <div className="flex-1 overflow-y-auto px-5 py-4">
+                                            <FilterContent
+                                                params={effectiveParams}
+                                                selectedTags={selectedTags}
+                                                selectedPrice={selectedPrice}
+                                                hasFilter={hasFilter}
+                                            />
+                                        </div>
+
+                                        <div className="border-t border-[#E7D8C8] bg-[#FFFDF8] px-5 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))]">
+                                            <button
+                                                type="button"
+                                                onClick={() => setMobileFilterOpen(false)}
+                                                className="w-full rounded-2xl bg-[#201813] py-3 text-xs font-bold text-white transition active:scale-[0.98]"
+                                            >
+                                                Tampilkan {places.length} Tempat
+                                            </button>
+                                        </div>
+                                    </DialogContent>
+                                </Dialog>
+                            </div>
 
                             {/* Desktop Filter Card */}
                             <div
