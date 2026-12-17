@@ -2,6 +2,13 @@ import type { AdminPlace } from "@/types/admin";
 import { getCategoryName } from "@/lib/admin-utils";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
 import { Pencil, RefreshCw, Search, Star, Trash2 } from "lucide-react";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 
 export type PlaceStatusFilter = "all" | "live" | "draft" | "featured";
 
@@ -134,27 +141,25 @@ export function PlaceListPanel({
                         </div>
 
                         <div className="flex justify-end">
-                            <select
+                            <Select
                                 value={placeSort}
-                                onChange={(event) =>
-                                    onSortChange(event.target.value as PlaceSortOption)
+                                onValueChange={(value) =>
+                                    onSortChange(value as PlaceSortOption)
                                 }
-                                aria-label="Urutkan"
-                                className="shrink-0 rounded-full border border-[#444748]/40 bg-[#2D2927] px-3 py-1 text-xs font-semibold text-[#E9E1DD] outline-none"
                             >
-                                <option value="newest" className="bg-[#1E1B19]">
-                                    Terbaru
-                                </option>
-                                <option value="name_asc" className="bg-[#1E1B19]">
-                                    Nama A-Z
-                                </option>
-                                <option value="featured_first" className="bg-[#1E1B19]">
-                                    Featured dulu
-                                </option>
-                                <option value="draft_first" className="bg-[#1E1B19]">
-                                    Draft dulu
-                                </option>
-                            </select>
+                                <SelectTrigger
+                                    aria-label="Urutkan"
+                                    className="h-8 w-auto min-w-[120px] rounded-full border-[#444748]/40 bg-[#2D2927] px-3 py-1 text-xs font-semibold text-[#E9E1DD]"
+                                >
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="newest">Terbaru</SelectItem>
+                                    <SelectItem value="name_asc">Nama A-Z</SelectItem>
+                                    <SelectItem value="featured_first">Featured dulu</SelectItem>
+                                    <SelectItem value="draft_first">Draft dulu</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
                     </div>
 

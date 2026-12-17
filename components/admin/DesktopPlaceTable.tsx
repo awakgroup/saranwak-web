@@ -4,7 +4,13 @@ import { getCategoryName } from "@/lib/admin-utils";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
 import type { PlaceSortOption, PlaceStatusFilter } from "@/components/admin/PlaceListPanel";
 import {
-    ChevronDown,
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import {
     Copy,
     ExternalLink,
     FileEdit,
@@ -237,22 +243,25 @@ export function DesktopPlaceTable({
 
                     <div className="hidden h-5 w-px bg-[#444748] sm:block" />
 
-                    <div className="relative">
-                        <select
+                    <Select
+                        value={placeSort}
+                        onValueChange={(value) =>
+                            onSortChange(value as PlaceSortOption)
+                        }
+                    >
+                        <SelectTrigger
                             aria-label="Urutkan"
-                            value={placeSort}
-                            onChange={(event) =>
-                                onSortChange(event.target.value as PlaceSortOption)
-                            }
-                            className="cursor-pointer appearance-none rounded-lg border border-[#444748] bg-[#100E0C] py-1.5 pl-3 pr-8 text-xs font-semibold text-[#E9E1DD] transition-colors focus:border-[#FFB4A3] focus:outline-none focus:ring-1 focus:ring-[#FFB4A3]"
+                            className="h-8 w-[150px] rounded-lg border-[#444748] bg-[#100E0C] px-3 py-1.5 text-xs font-semibold"
                         >
-                            <option value="newest">Terbaru</option>
-                            <option value="name_asc">Nama (A-Z)</option>
-                            <option value="featured_first">Featured dulu</option>
-                            <option value="draft_first">Draft dulu</option>
-                        </select>
-                        <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#C4C7C8]" />
-                    </div>
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="newest">Terbaru</SelectItem>
+                            <SelectItem value="name_asc">Nama (A-Z)</SelectItem>
+                            <SelectItem value="featured_first">Featured dulu</SelectItem>
+                            <SelectItem value="draft_first">Draft dulu</SelectItem>
+                        </SelectContent>
+                    </Select>
 
                     {hasActiveFilter ? (
                         <button

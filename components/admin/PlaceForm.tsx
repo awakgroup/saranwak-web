@@ -18,6 +18,13 @@ import { getSafePlaceImageUrl } from "@/lib/image-url";
 import { uploadAdminPhoto } from "@/lib/image-upload";
 import { AdminField } from "@/components/admin/AdminField";
 import { AdminPanel } from "@/components/admin/AdminPanel";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import type { Category, Characteristic, FormState, Tag } from "@/types/admin";
 import {
     formatOpeningHours,
@@ -231,29 +238,21 @@ export function PlaceForm({
                 </div>
 
                 <AdminField label="Kategori">
-                    <select
+                    <Select
                         value={form.category_id}
-                        onChange={(event) =>
-                            updateField("category_id", event.target.value)
-                        }
-                        className="input-cms"
+                        onValueChange={(value) => updateField("category_id", value)}
                     >
-                        {categories.length === 0 ? (
-                            <option value="" className="bg-neutral-900">
-                                Belum ada kategori
-                            </option>
-                        ) : null}
-
-                        {categories.map((category) => (
-                            <option
-                                key={category.id}
-                                value={category.id}
-                                className="bg-neutral-900"
-                            >
-                                {category.name}
-                            </option>
-                        ))}
-                    </select>
+                        <SelectTrigger className="h-[46px] sm:h-[50px] sm:rounded-2xl">
+                            <SelectValue placeholder="Pilih kategori..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {categories.map((category) => (
+                                <SelectItem key={category.id} value={category.id}>
+                                    {category.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                 </AdminField>
 
                 <AdminField label="Deskripsi">
