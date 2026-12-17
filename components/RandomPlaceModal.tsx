@@ -82,13 +82,14 @@ function extractPlaceTagSlugs(place: Place): string[] {
     return list;
 }
 
+const EMPTY_PLACES: Place[] = [];
 let cachedRandomPlaces: Place[] | null = null;
 let inflightRandomPlacesFetch: Promise<Place[] | null> | null = null;
 
 export function RandomPlaceModal({
     isOpen,
     onClose,
-    placesData = [],
+    placesData = EMPTY_PLACES,
 }: RandomPlaceModalProps) {
     const [allPlaces, setAllPlaces] = useState<Place[]>(() => {
         if (placesData && placesData.length > 0) return placesData;
