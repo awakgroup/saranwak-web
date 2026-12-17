@@ -262,7 +262,7 @@ export function PlaceForm({
                     />
                 </AdminField>
 
-                <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-5">
                     <AdminField label="Area">
                         <input
                             value={form.area}
@@ -288,9 +288,10 @@ export function PlaceForm({
                             Range Harga
                         </p>
 
-                        <div className="grid gap-3 sm:grid-cols-2">
+                        <div className="grid grid-cols-2 gap-3">
                             <input
                                 type="number"
+                                inputMode="numeric"
                                 min="0"
                                 value={form.price_min_input}
                                 onChange={(event) =>
@@ -302,6 +303,7 @@ export function PlaceForm({
 
                             <input
                                 type="number"
+                                inputMode="numeric"
                                 min="0"
                                 value={form.price_max_input}
                                 onChange={(event) =>
@@ -346,7 +348,7 @@ export function PlaceForm({
                             />
                         </label>
 
-                        <div className="grid gap-3 sm:grid-cols-2">
+                        <div className="grid grid-cols-2 gap-3">
                             <input
                                 type="time"
                                 value={form.open_time}
@@ -648,6 +650,44 @@ export function PlaceForm({
                     ) : null}
                 </div>
             </AdminPanel>
+
+            {/* Mobile Sticky Save Bar */}
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-neutral-950/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] backdrop-blur-xl xl:hidden">
+                <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+                    <div className="min-w-0">
+                        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-neutral-400">
+                            {isEditMode ? "Mode Edit" : "Tempat Baru"}
+                        </p>
+                        <p className="truncate text-xs font-bold text-white">
+                            {form.name.trim() || "Belum ada nama"}
+                        </p>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-2">
+                        {isEditMode ? (
+                            <button
+                                type="button"
+                                onClick={onResetForm}
+                                className="rounded-xl border border-white/15 px-3.5 py-2.5 text-xs font-black text-neutral-200 transition hover:bg-white/10"
+                            >
+                                Batal
+                            </button>
+                        ) : null}
+
+                        <button
+                            type="submit"
+                            disabled={loadingSubmit}
+                            className="rounded-xl bg-white px-4 py-2.5 text-xs font-black text-black transition hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            {loadingSubmit
+                                ? "Menyimpan..."
+                                : isEditMode
+                                    ? "Update"
+                                    : "Simpan"}
+                        </button>
+                    </div>
+                </div>
+            </div>
         </form>
     );
 }

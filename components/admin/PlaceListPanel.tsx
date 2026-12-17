@@ -29,6 +29,7 @@ type PlaceListPanelProps = {
     onRefresh: () => void;
     onEdit: (place: AdminPlace) => void;
     onDelete: (place: AdminPlace) => void;
+    onCreateNew?: () => void;
     onSearchChange: (value: string) => void;
     onStatusFilterChange: (value: PlaceStatusFilter) => void;
     onSortChange: (value: PlaceSortOption) => void;
@@ -47,6 +48,7 @@ export function PlaceListPanel({
     onRefresh,
     onEdit,
     onDelete,
+    onCreateNew,
     onSearchChange,
     onStatusFilterChange,
     onSortChange,
@@ -58,32 +60,44 @@ export function PlaceListPanel({
     return (
         <aside className="min-w-0 space-y-6">
             <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-[28px] sm:p-5 md:p-7 xl:sticky xl:top-6">
-                <div className="mb-5 flex items-start justify-between gap-4">
+                <div className="mb-4 flex items-start justify-between gap-3 sm:mb-5">
                     <div>
-                        <h2 className="text-2xl font-black">Data Tempat</h2>
+                        <h2 className="text-xl font-black sm:text-2xl">Data Tempat</h2>
 
-                        <p className="mt-1 text-sm text-neutral-500">
+                        <p className="mt-1 text-xs text-neutral-500 sm:text-sm">
                             {filteredPlaces.length} dari {places.length} tempat
                         </p>
                     </div>
 
-                    <button
-                        type="button"
-                        onClick={onRefresh}
-                        className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold transition hover:bg-white hover:text-black"
-                    >
-                        Refresh
-                    </button>
+                    <div className="flex items-center gap-2">
+                        {onCreateNew ? (
+                            <button
+                                type="button"
+                                onClick={onCreateNew}
+                                className="rounded-full bg-white px-3.5 py-2 text-xs font-black text-black transition hover:bg-neutral-200 xl:hidden"
+                            >
+                                + Tambah
+                            </button>
+                        ) : null}
+
+                        <button
+                            type="button"
+                            onClick={onRefresh}
+                            className="rounded-full border border-white/10 px-3.5 py-2 text-xs font-bold transition hover:bg-white hover:text-black sm:px-4"
+                        >
+                            Refresh
+                        </button>
+                    </div>
                 </div>
 
-                <div className="mb-4 grid grid-cols-2 gap-2">
+                <div className="mb-4 grid grid-cols-4 gap-1.5 sm:gap-2 xl:grid-cols-2">
                     <AdminMiniSummary label="Total" value={placeSummary.total} />
                     <AdminMiniSummary label="Live" value={placeSummary.live} />
                     <AdminMiniSummary label="Draft" value={placeSummary.draft} />
                     <AdminMiniSummary label="Featured" value={placeSummary.featured} />
                 </div>
 
-                <div className="mb-4 space-y-3 rounded-[22px] border border-white/10 bg-black/20 p-3">
+                <div className="mb-4 space-y-2.5 rounded-[20px] border border-white/10 bg-black/20 p-2.5 sm:space-y-3 sm:rounded-[22px] sm:p-3">
                     <input
                         value={placeSearch}
                         onChange={(event) => onSearchChange(event.target.value)}
@@ -91,7 +105,7 @@ export function PlaceListPanel({
                         className="input-cms"
                     />
 
-                    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
+                    <div className="grid grid-cols-2 gap-2 xl:grid-cols-1">
                         <select
                             value={placeStatusFilter}
                             onChange={(event) =>
@@ -256,7 +270,7 @@ function PlaceListItem({
                 <button
                     type="button"
                     onClick={onEdit}
-                    className={`rounded-xl px-3 py-2 text-xs font-black transition ${selected
+                    className={`rounded-xl px-3 py-2.5 text-xs font-black transition ${selected
                             ? "bg-black text-white"
                             : "bg-white text-black hover:bg-neutral-200"
                         }`}
@@ -268,7 +282,7 @@ function PlaceListItem({
                     type="button"
                     onClick={onDelete}
                     disabled={deleting}
-                    className="rounded-xl border border-red-400/20 px-3 py-2 text-xs font-black text-red-300 transition hover:bg-red-400/10 disabled:opacity-60"
+                    className="rounded-xl border border-red-400/20 px-3 py-2.5 text-xs font-black text-red-300 transition hover:bg-red-400/10 disabled:opacity-60"
                 >
                     {deleting ? "..." : "Delete"}
                 </button>
@@ -279,12 +293,12 @@ function PlaceListItem({
 
 function AdminMiniSummary({ label, value }: { label: string; value: number }) {
     return (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
-            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-neutral-500">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2 sm:rounded-2xl sm:p-3">
+            <p className="truncate text-[9px] font-black uppercase tracking-[0.14em] text-neutral-500 sm:text-[10px] sm:tracking-[0.18em]">
                 {label}
             </p>
 
-            <p className="mt-1 text-xl font-black text-white">{value}</p>
+            <p className="mt-0.5 text-lg font-black text-white sm:mt-1 sm:text-xl">{value}</p>
         </div>
     );
 }

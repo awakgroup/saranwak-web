@@ -91,6 +91,7 @@ export default function AdminPage() {
     const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false);
 
     const [activeTab, setActiveTab] = useState<AdminTab>("places");
+    const [mobileSection, setMobileSection] = useState<"list" | "form">("list");
 
     const [placeSearch, setPlaceSearch] = useState("");
     const [placeStatusFilter, setPlaceStatusFilter] =
@@ -414,6 +415,17 @@ export default function AdminPage() {
             tag_ids: tagIds,
         });
 
+        setMobileSection("form");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+        });
+    }
+
+    function handleCreateNewMobile() {
+        resetForm();
+        setMobileSection("form");
         window.scrollTo({
             top: 0,
             behavior: "smooth",
@@ -615,7 +627,7 @@ export default function AdminPage() {
     }
 
     return (
-        <main className="min-h-screen bg-neutral-950 px-4 py-6 text-white sm:px-5 sm:py-8 lg:py-10">
+        <main className="min-h-screen bg-neutral-950 px-4 pt-5 pb-28 text-white sm:px-5 sm:pt-8 xl:pb-10 lg:pt-10">
             <section className="mx-auto max-w-7xl">
                 <AdminHeader
                     activeTab={activeTab}
@@ -625,13 +637,42 @@ export default function AdminPage() {
 
                 <AdminTabs activeTab={activeTab} onChange={setActiveTab} />
 
+                {/* Mobile Quick Switcher antara Data Tempat & Form Input/Edit */}
+                {!loadingMeta ? (
+                    <div className="sticky top-2 z-30 mb-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-neutral-900/95 p-1.5 backdrop-blur-xl xl:hidden">
+                        <button
+                            type="button"
+                            onClick={() => setMobileSection("list")}
+                            className={`rounded-xl px-3 py-2.5 text-xs font-black transition ${
+                                mobileSection === "list"
+                                    ? "bg-white text-black shadow-sm"
+                                    : "text-neutral-300 hover:bg-white/10"
+                            }`}
+                        >
+                            Daftar Tempat ({places.length})
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => setMobileSection("form")}
+                            className={`truncate rounded-xl px-3 py-2.5 text-xs font-black transition ${
+                                mobileSection === "form"
+                                    ? "bg-white text-black shadow-sm"
+                                    : "text-neutral-300 hover:bg-white/10"
+                            }`}
+                        >
+                            {isEditMode ? `Edit: ${form.name || "Tempat"}` : "+ Input Baru"}
+                        </button>
+                    </div>
+                ) : null}
+
                 {loadingMeta ? (
                     <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-6 text-sm text-neutral-300 sm:rounded-[28px] sm:p-8">
                         Loading CMS...
                     </div>
                 ) : (
                     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
-                        <div className="min-w-0 space-y-5 sm:space-y-6">
+                        <div className={`min-w-0 space-y-5 sm:space-y-6 ${mobileSection === "form" ? "block" : "hidden xl:block"}`}>
                             <PlaceForm
                                 form={form}
                                 categories={categories}
@@ -642,7 +683,10 @@ export default function AdminPage() {
                                 errorMessage={errorMessage}
                                 cleanCharacteristics={cleanCharacteristics}
                                 onSubmit={handleSubmit}
-                                onResetForm={resetForm}
+                                onResetForm={() => {
+                                    resetForm();
+                                    setMobileSection("list");
+                                }}
                                 updateField={updateField}
                                 updateCharacteristic={updateCharacteristic}
                                 addCharacteristicField={addCharacteristicField}
@@ -654,27 +698,30 @@ export default function AdminPage() {
                             />
                         </div>
 
-                        <PlaceListPanel
-                            places={places}
-                            filteredPlaces={filteredPlaces}
-                            selectedPlaceId={form.id}
-                            placeSummary={placeSummary}
-                            placeSearch={placeSearch}
-                            placeStatusFilter={placeStatusFilter}
-                            placeSort={placeSort}
-                            loadingDeleteId={loadingDeleteId}
-                            onRefresh={loadMeta}
-                            onEdit={handleEdit}
-                            onDelete={handleDelete}
-                            onSearchChange={setPlaceSearch}
-                            onStatusFilterChange={setPlaceStatusFilter}
-                            onSortChange={setPlaceSort}
-                            onResetFilter={() => {
-                                setPlaceSearch("");
-                                setPlaceStatusFilter("all");
-                                setPlaceSort("newest");
-                            }}
-                        />
+                        <div className={mobileSection === "list" ? "block" : "hidden xl:block"}>
+                            <PlaceListPanel
+                                places={places}
+                                filteredPlaces={filteredPlaces}
+                                selectedPlaceId={form.id}
+                                placeSummary={placeSummary}
+                                placeSearch={placeSearch}
+                                placeStatusFilter={placeStatusFilter}
+                                placeSort={placeSort}
+                                loadingDeleteId={loadingDeleteId}
+                                onRefresh={loadMeta}
+                                onEdit={handleEdit}
+                                onDelete={handleDelete}
+                                onCreateNew={handleCreateNewMobile}
+                                onSearchChange={setPlaceSearch}
+                                onStatusFilterChange={setPlaceStatusFilter}
+                                onSortChange={setPlaceSort}
+                                onResetFilter={() => {
+                                    setPlaceSearch("");
+                                    setPlaceStatusFilter("all");
+                                    setPlaceSort("newest");
+                                }}
+                            />
+                        </div>
                     </div>
                 )}
             </section>
@@ -685,11 +732,11 @@ export default function AdminPage() {
           border-radius: 16px;
           border: 1px solid rgba(255, 255, 255, 0.1);
           background: rgba(255, 255, 255, 0.04);
-          padding: 13px 14px;
+          padding: 12px 14px;
           color: white;
           outline: none;
           transition: 0.2s ease;
-          font-size: 14px;
+          font-size: 16px;
         }
 
         @media (min-width: 640px) {
