@@ -49,6 +49,7 @@ import {
     getPlaceCoordinates,
 } from "@/lib/place-coordinates";
 import {
+    getPlacePriceBounds,
     placeFilterGroups,
     priceFilterOptions,
     type PriceFilterValue,
@@ -1746,16 +1747,12 @@ function getPlaceTagKeys(place: Place) {
 function matchPrice(place: Place, selectedPrice: PriceFilterValue) {
     if (selectedPrice === "all") return true;
 
-    const min = Number(place.price_min ?? 0);
-    const max = Number(place.price_max ?? place.price_min ?? 0);
+    const { min: placeMin, max: placeMax } = getPlacePriceBounds(place);
 
-    if (!min && !max) return false;
-
-    const placeMin = min || max;
-    const placeMax = max || min;
+    if (!placeMin && !placeMax) return false;
 
     if (selectedPrice === "under-20k") {
-        return rangeOverlaps(placeMin, placeMax, 0, 20000);
+        return placeMin > 0 && placeMin < 20000;
     }
 
     if (selectedPrice === "20k-40k") {

@@ -84,3 +84,52 @@ export const priceFilterOptions: PriceFilterOption[] = [
         value: "above-40k",
     },
 ];
+
+type PriceSource = {
+    price_min?: number | null;
+    price_max?: number | null;
+    price_range?: string | null;
+};
+
+function parsePriceRangeNumbers(priceRange?: string | null): number[] {
+    if (!priceRange) return [];
+    const matches = priceRange.match(/\d+(?:[.,]\d+)?\s*k?/gi) ?? [];
+    return matches
+        .map((token) => {
+            const lower = token.toLowerCase().trim();
+            const isK = lower.endsWith("k");
+            const digits = Number(lower.replace(/[^\d]/g, ""));
+            if (!digits || Number.isNaN(digits)) return 0;
+            if (isK && digits < 1000) return digits * 1000;
+            return digits < 1000 ? digits * 1000 : digits;
+        })
+        .filter((n) => n > 0);
+}
+
+export function getPlacePriceBounds(place: PriceSource): {
+    min: number;
+    max: number;
+} {
+    const parsed = parsePriceRangeNumbers(place.price_range);
+    const rawMin = Number(place.price_min ?? 0);
+    const rawMax = Number(place.price_max ?? 0);
+
+    const min = rawMin > 0 ? rawMin : (parsed[0] ?? 0);
+    const max = rawMax > 0 ? rawMax : (parsed[1] ?? parsed[0] ?? min);
+
+    return {
+        min,
+        max: max >= min ? max : min,
+    };
+}
+
+export function getStartingPriceLabel(place: PriceSource): string {
+    const { min } = getPlacePriceBounds(place);
+    if (min > 0) {
+        return `Rp ${Math.round(min / 1000)}k`;
+    }
+    if (place.price_range) {
+        return place.price_range.split("-")[0].trim();
+    }
+    return "Rp 20k";
+}

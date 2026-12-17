@@ -47,6 +47,26 @@ test.describe("Saranwak E2E Smoke Tests", () => {
         await expect(page).toHaveURL(/tags=nugas%2Cwifi%2Ccolokan/);
     });
 
+    test("budget filters under-20k and Hemat <25k only show matching starting prices", async ({
+        page,
+    }) => {
+        await page.goto("/places/?category=coffee-shop&price=under-20k");
+        const priceLabels = await page.locator("article >> text=/^Rp \\d+k$/").allInnerTexts();
+        for (const label of priceLabels) {
+            const num = Number(label.replace(/[^\d]/g, ""));
+            expect(num).toBeGreaterThan(0);
+            expect(num).toBeLessThan(20);
+        }
+
+        await page.goto("/rekomendasi/murah/");
+        const murahLabels = await page.locator("article >> text=/^Rp \\d+k$/").allInnerTexts();
+        for (const label of murahLabels) {
+            const num = Number(label.replace(/[^\d]/g, ""));
+            expect(num).toBeGreaterThan(0);
+            expect(num).toBeLessThan(25);
+        }
+    });
+
     test("explore /places renders filter UI cleanly on desktop and mobile", async ({
         page,
         isMobile,

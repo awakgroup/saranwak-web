@@ -1,4 +1,5 @@
 import type { Place } from "@/types/database";
+import { getPlacePriceBounds } from "@/lib/place-filters";
 
 export interface CuratedCollection {
     slug: string;
@@ -151,9 +152,8 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         ],
         filterTags: ["nugas", "nongkrong"],
         customFilter: (place: Place) => {
-            const min = place.price_min ?? 0;
-            const max = place.price_max ?? 999999;
-            return min <= 20000 || max <= 30000;
+            const { min } = getPlacePriceBounds(place);
+            return min > 0 && min < 25000;
         },
         tips: [
             "Cek promo 'happy hour' atau paket bundling kopi + toast yang sering ditawarkan cafe di hari kerja (weekdays).",

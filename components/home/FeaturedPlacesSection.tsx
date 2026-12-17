@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Bookmark, Star } from "lucide-react";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
+import { getStartingPriceLabel } from "@/lib/place-filters";
 import { getFeaturedPlaces, mapApiPlaceToLegacyPlace } from "@/lib/api/places";
 import { useSavedPlaces, savePlaceToStorage } from "@/lib/saved-places";
 import { OpenStatusBadge } from "@/components/OpenStatusBadge";
@@ -121,7 +122,7 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                     const imageUrl = failedIds[place.id] ? "/images/place-placeholder.svg" : resolvedUrl;
                     const district = getDistrictName(place);
                     const subtitle = getVibeSubtitle(place);
-                    const priceLabel = getDisplayPrice(place);
+                    const priceLabel = getStartingPriceLabel(place);
                     const isSaved = isPlaceSaved(place.slug);
 
                     return (
@@ -247,18 +248,4 @@ function getVibeSubtitle(place: Place): string {
         return place.description.slice(0, 36);
     }
     return "Co-Working & WFC Tenang";
-}
-
-function getDisplayPrice(place: Place): string {
-    if (place.price_range) {
-        const match = place.price_range.match(/Rp?\s*(\d+)k/i);
-        if (match && match[1]) {
-            return `Rp ${match[1]}k`;
-        }
-        return place.price_range.split("-")[0].trim();
-    }
-    if (place.price_min) {
-        return `Rp ${Math.round(place.price_min / 1000)}k`;
-    }
-    return "Rp 20k";
 }

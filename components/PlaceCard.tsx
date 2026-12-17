@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import type { Place } from "@/types/database";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
+import { getStartingPriceLabel } from "@/lib/place-filters";
 import { useSavedPlaces, savePlaceToStorage } from "@/lib/saved-places";
 import { OpenStatusBadge } from "@/components/OpenStatusBadge";
 
@@ -61,7 +62,7 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
     const imageUrl = imgError ? "/images/place-placeholder.svg" : resolvedUrl;
     const district = getPlaceArea(place);
     const subtitle = getPlaceSubtitle(place);
-    const priceText = getDisplayPrice(place);
+    const priceText = getStartingPriceLabel(place);
     const highlights = getPlaceHighlights(place);
 
     return (
@@ -370,25 +371,4 @@ function getPlaceSubtitle(place: Place): string {
         return place.description.slice(0, 42);
     }
     return "Tempat ngopi & ruang kerja santai";
-}
-
-function getDisplayPrice(place: Place): string {
-    if (place.price_range) {
-        if (place.price_range.includes("15k") || place.price_range.includes("18k")) {
-            return "Rp 18k";
-        }
-        if (place.price_range.includes("20k") || place.price_range.includes("22k")) {
-            return "Rp 22k";
-        }
-        if (place.price_range.includes("25k")) {
-            return "Rp 25k";
-        }
-        if (place.price_range.includes("30k") || place.price_range.includes("35k")) {
-            return "Rp 30k";
-        }
-    }
-    if (place.price_min) {
-        return `Rp ${Math.round(place.price_min / 1000)}k`;
-    }
-    return "Rp 20k";
 }

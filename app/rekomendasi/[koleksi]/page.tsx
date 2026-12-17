@@ -11,6 +11,10 @@ import {
     getCuratedCollection,
     type CuratedCollection,
 } from "@/lib/curated-collections";
+import {
+    getPlaces as getPlacesFromApi,
+    mapApiPlaceToLegacyPlace,
+} from "@/lib/api/places";
 import type { Place } from "@/types/database";
 
 export const dynamic = "force-static";
@@ -66,6 +70,15 @@ export async function generateMetadata({
 }
 
 async function getAllPlaces(): Promise<Place[]> {
+    try {
+        const apiPlaces = await getPlacesFromApi({ limit: 150 });
+        if (apiPlaces && apiPlaces.length > 0) {
+            return apiPlaces.map(mapApiPlaceToLegacyPlace);
+        }
+    } catch {
+        // Fallback to static places.json if API is unreachable during build
+    }
+
     try {
         const filePath = path.join(process.cwd(), "public", "data", "places.json");
         const fileContent = await fs.readFile(filePath, "utf8");
