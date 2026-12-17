@@ -1,4 +1,4 @@
-const CACHE_NAME = "saranwak-pwa-v3";
+const CACHE_NAME = "saranwak-pwa-v4";
 
 const PRECACHE_ASSETS = [
   "/",
@@ -42,8 +42,12 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Skip non-GET requests and admin API routes
-  if (request.method !== "GET" || url.pathname.startsWith("/api/admin")) {
+  // Skip non-GET requests, admin pages, and admin API routes (never cache CMS)
+  if (
+    request.method !== "GET" ||
+    url.pathname.startsWith("/api/admin") ||
+    url.pathname.startsWith("/admin")
+  ) {
     return;
   }
 
