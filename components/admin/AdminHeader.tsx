@@ -5,6 +5,7 @@ type AdminHeaderProps = {
     activeTab: AdminTab;
     isEditMode: boolean;
     showMobileBack?: boolean;
+    customMobileTitle?: string;
     onMobileBack?: () => void;
     onLogout: () => void;
 };
@@ -13,11 +14,13 @@ export function AdminHeader({
     activeTab,
     isEditMode,
     showMobileBack = false,
+    customMobileTitle,
     onMobileBack,
     onLogout,
 }: AdminHeaderProps) {
-    const title =
-        activeTab === "places"
+    const title = customMobileTitle
+        ? customMobileTitle
+        : activeTab === "places"
             ? isEditMode
                 ? "Update Data Tempat"
                 : showMobileBack

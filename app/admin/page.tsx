@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, List, LogOut, PlusCircle, RefreshCw, User, X } from "lucide-react";
+import { ExternalLink, LogOut, Mail, PlusCircle, ShieldCheck, Store, User } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminTabs } from "@/components/admin/AdminTabs";
 import { PlaceForm } from "@/components/admin/PlaceForm";
@@ -92,8 +92,7 @@ export default function AdminPage() {
     const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false);
 
     const [activeTab, setActiveTab] = useState<AdminTab>("places");
-    const [mobileSection, setMobileSection] = useState<"list" | "form">("list");
-    const [isProfileSheetOpen, setIsProfileSheetOpen] = useState(false);
+    const [mobileSection, setMobileSection] = useState<"list" | "form" | "profile">("list");
 
     const [placeSearch, setPlaceSearch] = useState("");
     const [placeStatusFilter, setPlaceStatusFilter] =
@@ -642,6 +641,7 @@ export default function AdminPage() {
                     activeTab={activeTab}
                     isEditMode={isEditMode}
                     showMobileBack={mobileSection === "form"}
+                    customMobileTitle={mobileSection === "profile" ? "Profil" : undefined}
                     onMobileBack={() => setMobileSection("list")}
                     onLogout={handleLogout}
                 />
@@ -705,108 +705,141 @@ export default function AdminPage() {
                                 }}
                             />
                         </div>
+
+                        {/* Mobile Dedicated Profil View matching Stitch HTML */}
+                        {mobileSection === "profile" ? (
+                            <div className="space-y-5 pt-2 xl:hidden">
+                                {/* Admin Data Card */}
+                                <section className="space-y-5 rounded-xl border border-[#444748]/40 bg-[#221F1D] p-5">
+                                    <div className="flex items-center gap-4">
+                                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#FFB4A3]/20 bg-[#B52701] text-[#FFCDC2]">
+                                            <span className="text-2xl font-bold">A</span>
+                                        </div>
+
+                                        <div className="min-w-0 flex-1 space-y-1">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <h2 className="truncate text-base font-semibold text-[#E9E1DD]">
+                                                    Admin Saranwak
+                                                </h2>
+                                                <span className="inline-flex items-center gap-1 rounded-full border border-[#444748]/60 bg-[#2D2927] px-2.5 py-0.5 text-[10px] font-bold text-[#E9E1DD]">
+                                                    <ShieldCheck className="h-3 w-3 text-[#FFB4A3]" />
+                                                    Administrator
+                                                </span>
+                                            </div>
+                                            <p className="truncate text-xs text-[#C4C7C8]">@admin</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="h-px bg-[#444748]/30" />
+
+                                    <div className="flex items-center justify-between gap-3">
+                                        <div className="flex items-center gap-2.5 text-[#C4C7C8]">
+                                            <Mail className="h-[18px] w-[18px]" />
+                                            <span className="text-xs">Email</span>
+                                        </div>
+                                        <span className="text-sm font-medium text-[#E9E1DD]">
+                                            admin@saranwak.com
+                                        </span>
+                                    </div>
+                                </section>
+
+                                {/* Account & App Info Section */}
+                                <section className="divide-y divide-[#444748]/30 rounded-xl border border-[#444748]/40 bg-[#221F1D]">
+                                    <div className="flex items-center justify-between px-5 py-3.5">
+                                        <span className="text-xs text-[#C4C7C8]">Status</span>
+                                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#68FCBF]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#45DFA4]">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
+                                            Aktif
+                                        </span>
+                                    </div>
+
+                                    <div className="flex items-center justify-between px-5 py-3.5">
+                                        <span className="text-xs text-[#C4C7C8]">Versi</span>
+                                        <span className="text-xs font-medium text-[#E9E1DD]">
+                                            Saranwak CMS · PWA Ready
+                                        </span>
+                                    </div>
+
+                                    <a
+                                        href="/"
+                                        className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#2D2927]"
+                                    >
+                                        <span className="text-xs text-[#C4C7C8]">Website Publik</span>
+                                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFB4A3]">
+                                            <span>saranwak.com</span>
+                                            <ExternalLink className="h-3.5 w-3.5" />
+                                        </span>
+                                    </a>
+                                </section>
+
+                                {/* Logout Action */}
+                                <section className="pt-1">
+                                    <button
+                                        type="button"
+                                        onClick={handleLogout}
+                                        className="flex w-full items-center justify-between rounded-xl border border-[#FFB4AB]/40 bg-[#221F1D] px-5 py-3.5 text-[#FFB4AB] transition-all duration-150 hover:bg-[#93000A]/25 active:scale-95"
+                                    >
+                                        <div className="flex items-center gap-3">
+                                            <LogOut className="h-5 w-5" />
+                                            <span className="text-sm font-semibold">Keluar dari CMS</span>
+                                        </div>
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFB4AB]/80">
+                                            Logout
+                                        </span>
+                                    </button>
+                                </section>
+                            </div>
+                        ) : null}
                     </div>
                 )}
             </section>
 
-            {/* Mobile Profile Bottom Sheet */}
-            {isProfileSheetOpen ? (
-                <div
-                    className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs xl:hidden"
-                    onClick={() => setIsProfileSheetOpen(false)}
-                >
-                    <div
-                        className="w-full max-w-md rounded-t-3xl border-t border-[#444748]/40 bg-[#1E1B19] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-2xl"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <div className="mb-4 flex items-center justify-between">
-                            <div>
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-[#FFB4A3]">
-                                    SARANWAK CMS
-                                </p>
-                                <h3 className="text-base font-bold text-[#E9E1DD]">
-                                    Menu &amp; Akun Admin
-                                </h3>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => setIsProfileSheetOpen(false)}
-                                aria-label="Tutup menu"
-                                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2D2927] text-[#C4C7C8]"
-                            >
-                                <X className="h-4 w-4" />
-                            </button>
-                        </div>
-
-                        <div className="space-y-2.5">
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setIsProfileSheetOpen(false);
-                                    loadMeta();
-                                }}
-                                className="flex w-full items-center gap-3 rounded-xl border border-[#444748]/40 bg-[#221F1D] px-4 py-3 text-left text-sm font-semibold text-[#E9E1DD]"
-                            >
-                                <RefreshCw className="h-4 w-4 text-[#45DFA4]" />
-                                <span>Refresh Data Database</span>
-                            </button>
-
-                            <a
-                                href="/"
-                                className="flex w-full items-center gap-3 rounded-xl border border-[#444748]/40 bg-[#221F1D] px-4 py-3 text-sm font-semibold text-[#E9E1DD]"
-                            >
-                                <ExternalLink className="h-4 w-4 text-[#FFB4A3]" />
-                                <span>Lihat Website Saranwak.com</span>
-                            </a>
-
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setIsProfileSheetOpen(false);
-                                    handleLogout();
-                                }}
-                                className="flex w-full items-center gap-3 rounded-xl border border-[#FFB4AB]/40 bg-[#93000A]/25 px-4 py-3 text-left text-sm font-semibold text-[#FFB4AB]"
-                            >
-                                <LogOut className="h-4 w-4" />
-                                <span>Logout dari CMS</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            ) : null}
-
             {/* Mobile Fixed 3-Tab Bottom Navigation matching Stitch HTML */}
-            {!loadingMeta && mobileSection === "list" ? (
+            {!loadingMeta && (mobileSection === "list" || mobileSection === "profile") ? (
                 <nav
                     aria-label="Admin Mobile Navigation"
-                    className="fixed bottom-0 left-0 right-0 z-40 mx-auto max-w-md border-t border-[#444748]/30 bg-[#1E1B19] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] xl:hidden"
+                    className="fixed inset-x-0 bottom-0 z-40 border-t border-[#444748]/30 bg-[#1E1B19] pb-[env(safe-area-inset-bottom,0px)] xl:hidden"
                 >
-                    <div className="grid grid-cols-3 gap-1">
+                    <div className="mx-auto grid h-16 max-w-md grid-cols-3">
                         <button
                             type="button"
-                            onClick={() => setMobileSection("list")}
-                            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#2D2927] py-1.5 text-[10px] font-bold tracking-wider text-white transition-colors"
+                            onClick={() => {
+                                setMobileSection("list");
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className={`flex flex-col items-center justify-center gap-1 transition-all duration-150 hover:bg-[#2D2927] active:scale-95 ${
+                                mobileSection === "list"
+                                    ? "font-bold text-white"
+                                    : "text-[#C4C7C8]"
+                            }`}
                         >
-                            <List className="h-5 w-5" />
-                            <span>Daftar</span>
+                            <Store className="h-[22px] w-[22px]" />
+                            <span className="text-xs font-semibold">Daftar</span>
                         </button>
 
                         <button
                             type="button"
                             onClick={handleCreateNewMobile}
-                            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold tracking-wider text-[#C4C7C8] transition-colors hover:text-[#E9E1DD]"
+                            className="flex flex-col items-center justify-center gap-1 text-[#C4C7C8] transition-all duration-150 hover:bg-[#2D2927] active:scale-95"
                         >
-                            <PlusCircle className="h-5 w-5" />
-                            <span>Tambah</span>
+                            <PlusCircle className="h-[22px] w-[22px]" />
+                            <span className="text-xs font-semibold">Tambah</span>
                         </button>
 
                         <button
                             type="button"
-                            onClick={() => setIsProfileSheetOpen(true)}
-                            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold tracking-wider text-[#C4C7C8] transition-colors hover:text-[#FFB4AB]"
+                            onClick={() => {
+                                setMobileSection("profile");
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className={`flex flex-col items-center justify-center gap-1 transition-all duration-150 hover:bg-[#2D2927] active:scale-95 ${
+                                mobileSection === "profile"
+                                    ? "font-bold text-white"
+                                    : "text-[#C4C7C8]"
+                            }`}
                         >
-                            <User className="h-5 w-5" />
-                            <span>Profil</span>
+                            <User className="h-[22px] w-[22px]" />
+                            <span className="text-xs font-semibold">Profil</span>
                         </button>
                     </div>
                 </nav>
