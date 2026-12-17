@@ -41,6 +41,10 @@ export function HomePromoBento() {
                             <p className="text-[11.5px] text-white/90 mt-0.5 leading-snug max-w-[220px]">
                                 Tampilkan diskon nugas, workshop, atau cupping session kedaimu di etalase Saranwak.
                             </p>
+                            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#003825]/50 px-2.5 py-0.5 text-[10px] font-bold text-[#68FCBF]">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
+                                <span>1.800+ pengunjung • 3.500+ views/bulan</span>
+                            </div>
                         </div>
 
                         <div className="shrink-0 relative flex flex-col items-center justify-center">
@@ -82,13 +86,18 @@ export function HomePromoBento() {
 
             {/* Desktop 2-Column Bento Grid */}
             <div className="hidden sm:block">
-                <div className="mb-4 flex items-center justify-between">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                         <span className="text-xs font-black uppercase tracking-wider text-[#FF5C35]">
                             PROMO &amp; PENAWARAN SPESIAL
                         </span>
                         <span>✨</span>
                     </div>
+
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#EBE5DC] bg-white px-3.5 py-1 text-xs font-bold text-[#19120D] shadow-2xs">
+                        <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
+                        <span>1.800+ Pengunjung • 3.500+ Views / Bulan</span>
+                    </span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
