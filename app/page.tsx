@@ -54,6 +54,7 @@ const homeJsonLd = {
       "alternateName": ["Saran Wak", "Saranwak Padang"],
       "url": "https://saranwak.com",
       "logo": "https://saranwak.com/icon-512.png",
+      "sameAs": ["https://instagram.com/saranwak"],
       "description":
         "Panduan lokal terkurasi untuk menemukan coffee shop, cafe, dan tempat nongkrong di Padang sesuai mood dan kebutuhan.",
       "disambiguatingDescription":

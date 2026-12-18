@@ -65,6 +65,7 @@ const aboutJsonLd = {
         "alternateName": ["Saran Wak", "Saranwak Padang"],
         "url": "https://saranwak.com",
         "logo": "https://saranwak.com/favicon.png",
+        "sameAs": ["https://instagram.com/saranwak"],
         "disambiguatingDescription":
             "Saranwak adalah platform teknologi dan panduan kurasi spot ngopi serta ruang kerja kreatif lokal di Padang, Sumatera Barat.",
         "areaServed": "Padang, Sumatera Barat",

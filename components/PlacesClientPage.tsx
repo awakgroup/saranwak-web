@@ -509,6 +509,8 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                             href={buildFilterHref(effectiveParams, {
                                                 openNow: active ? undefined : "true",
                                             })}
+                                            rel="nofollow"
+                                            prefetch={false}
                                             scroll={false}
                                             className={`chip-filter shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[12px] transition-all font-semibold shadow-xs inline-flex items-center gap-1.5 ${
                                                 active
@@ -878,6 +880,8 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                             href={buildFilterHref(effectiveParams, {
                                 openNow: effectiveParams.openNow === "true" ? undefined : "true",
                             })}
+                            rel="nofollow"
+                            prefetch={false}
                             scroll={false}
                             className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold shadow-xs transition active:scale-95 ${
                                 effectiveParams.openNow === "true"
@@ -1268,6 +1272,8 @@ function FilterContent({
                         href={buildFilterHref(params, {
                             openNow: undefined,
                         })}
+                        rel="nofollow"
+                        prefetch={false}
                         scroll={false}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition duration-150 ${
                             !isOpenNow
@@ -1282,6 +1288,8 @@ function FilterContent({
                         href={buildFilterHref(params, {
                             openNow: isOpenNow ? undefined : "true",
                         })}
+                        rel="nofollow"
+                        prefetch={false}
                         scroll={false}
                         className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition duration-150 ${
                             isOpenNow
@@ -1319,6 +1327,8 @@ function FilterContent({
                                 href={buildFilterHref(params, {
                                     area: item.value || undefined,
                                 })}
+                                rel="nofollow"
+                                prefetch={false}
                                 scroll={false}
                                 className={`rounded-full px-3 py-1.5 text-xs font-bold transition duration-150 inline-flex items-center gap-1 ${
                                     active
@@ -1350,6 +1360,8 @@ function FilterContent({
                                 href={buildFilterHref(params, {
                                     price: option.value,
                                 })}
+                                rel="nofollow"
+                                prefetch={false}
                                 scroll={false}
                                 className={`flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-xs font-bold transition duration-200 ${
                                     active
