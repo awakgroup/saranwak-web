@@ -1388,9 +1388,16 @@ function getPlaceTags(place: PlaceDetail) {
     );
 }
 
+function normalizeTagGroupType(rawType?: string | null) {
+    const type = (rawType || "other").toLowerCase();
+    if (type === "mood") return "activity";
+    if (type === "ambience") return "vibe";
+    return type;
+}
+
 function groupTagsByType(tags: Tag[]) {
     return tags.reduce<Record<string, Tag[]>>((result, tag) => {
-        const type = tag.type || "other";
+        const type = normalizeTagGroupType(tag.type);
 
         if (!result[type]) {
             result[type] = [];
