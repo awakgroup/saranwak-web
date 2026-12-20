@@ -259,7 +259,7 @@ function PlaceListItem({
     onEdit: () => void;
     onDelete: () => void;
 }) {
-    const thumbUrl = getSafePlaceImageUrl(place.image_url);
+    const thumbUrl = getSafePlaceImageUrl(place.image_url, { width: 160 });
 
     return (
         <article

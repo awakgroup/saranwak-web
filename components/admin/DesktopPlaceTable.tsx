@@ -313,7 +313,7 @@ export function DesktopPlaceTable({
                                 </tr>
                             ) : (
                                 paginatedPlaces.map((place) => {
-                                    const thumbUrl = getSafePlaceImageUrl(place.image_url);
+                                    const thumbUrl = getSafePlaceImageUrl(place.image_url, { width: 160 });
                                     const isSelected = selectedPlaceId === place.id;
                                     const isDeleting = loadingDeleteId === place.id;
 

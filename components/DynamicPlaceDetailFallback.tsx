@@ -145,7 +145,7 @@ export function DynamicPlaceDetailFallback() {
             caption: g.alt_text ?? null,
             sort_order: g.sort_order ?? 0,
         }));
-        const mainImageUrl = getSafePlaceImageUrl(detail.image_url, { width: 1200 });
+        const mainImageUrl = getSafePlaceImageUrl(detail.image_url, { width: 800 });
         const detailUrl = `https://saranwak.com/places/${detail.slug}`;
         const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(
             `Eh, nongkrong di *${detail.name}* yuk! ☕\nCek foto, jam buka & lokasinya di sini:\n${detailUrl}`

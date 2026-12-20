@@ -357,7 +357,7 @@ export function RandomPlaceModal({
                             <div className="overflow-hidden rounded-2xl border border-[#EBE5DC] bg-white shadow-sm">
                                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#19120D]">
                                     <Image
-                                        src={getSafePlaceImageUrl(pickedPlace.image_url || pickedPlace.main_image_url)}
+                                        src={getSafePlaceImageUrl(pickedPlace.image_url || pickedPlace.main_image_url, { width: 480 })}
                                         alt={pickedPlace.name}
                                         fill
                                         sizes="(max-width: 640px) 100vw, 500px"

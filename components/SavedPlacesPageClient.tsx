@@ -216,7 +216,7 @@ export function SavedPlacesPageClient() {
                 {isLoaded && filteredPlaces.length > 0 && (
                     <div className="flex flex-col gap-4 sm:grid sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {filteredPlaces.map((place) => {
-                            const imageUrl = getSafePlaceImageUrl(place.image_url);
+                            const imageUrl = getSafePlaceImageUrl(place.image_url, { width: 480 });
                             const displayPrice = place.price_range || "Rp 20k";
                             const tags = getSavedPlaceTags(place);
 

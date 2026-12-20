@@ -210,9 +210,11 @@ export function ImageLightboxModal({
                                     }`}
                                 >
                                     <Image
-                                        src={getSafePlaceImageUrl(photo.image_url)}
+                                        src={getSafePlaceImageUrl(photo.image_url, { width: 160 })}
                                         alt={photo.caption || `Thumbnail ${idx + 1}`}
                                         fill
+                                        loading="lazy"
+                                        decoding="async"
                                         sizes="56px"
                                         className="object-cover"
                                     />

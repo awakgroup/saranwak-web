@@ -46,15 +46,15 @@ async function encodeScaledCanvas(
 
 export async function compressImageToWebp(
     file: File,
-    maxWidth = 1080,
-    quality = 0.78
+    maxWidth = 960,
+    quality = 0.75
 ): Promise<File> {
     if (typeof window === "undefined") return file;
 
-    // Skip already compact WebP/AVIF files (<= 150 KB)
+    // Skip already compact WebP/AVIF files (<= 120 KB)
     if (
         (file.type === "image/webp" || file.type === "image/avif") &&
-        file.size <= 150 * 1024
+        file.size <= 120 * 1024
     ) {
         return file;
     }
@@ -67,9 +67,9 @@ export async function compressImageToWebp(
             try {
                 let encoded = await encodeScaledCanvas(img, maxWidth, quality);
 
-                // Second pass if still heavy (> 350 KB)
-                if (encoded && encoded.blob.size > 350 * 1024) {
-                    const tighter = await encodeScaledCanvas(img, 900, 0.72);
+                // Second pass if still heavy (> 180 KB)
+                if (encoded && encoded.blob.size > 180 * 1024) {
+                    const tighter = await encodeScaledCanvas(img, 760, 0.68);
                     if (tighter && tighter.blob.size < encoded.blob.size) {
                         encoded = tighter;
                     }

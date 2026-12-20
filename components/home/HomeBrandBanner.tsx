@@ -6,9 +6,11 @@ export function HomeBrandBanner() {
             {/* Background Landscape Photo */}
             <div className="absolute inset-0">
                 <Image
-                    src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=80"
+                    src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1080&q=75&fm=webp"
                     alt="Scenic atmospheric landscape"
                     fill
+                    loading="lazy"
+                    decoding="async"
                     sizes="(max-width: 1280px) 100vw, 1280px"
                     className="object-cover object-center opacity-45 brightness-75"
                 />
