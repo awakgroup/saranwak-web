@@ -59,7 +59,7 @@ export const placeFilterOptions = placeFilterGroups.flatMap(
     (group) => group.options
 );
 
-export type PriceFilterValue = "all" | "under-20k" | "20k-40k" | "above-40k";
+export type PriceFilterValue = "all" | "under-20k" | "20k-25k" | "above-25k";
 
 export type PriceFilterOption = {
     label: string;
@@ -72,20 +72,21 @@ export const priceFilterOptions: PriceFilterOption[] = [
         value: "all",
     },
     {
-        label: "Dibawah 20k",
+        label: "Mulai < Rp 20rb",
         value: "under-20k",
     },
     {
-        label: "20k - 40k",
-        value: "20k-40k",
+        label: "Mulai Rp 20–25rb",
+        value: "20k-25k",
     },
     {
-        label: "Diatas 40k",
-        value: "above-40k",
+        label: "Mulai > Rp 25rb",
+        value: "above-25k",
     },
 ];
 
 type PriceSource = {
+    price_start?: number | null;
     price_min?: number | null;
     price_max?: number | null;
     price_range?: string | null;
@@ -111,7 +112,7 @@ export function getPlacePriceBounds(place: PriceSource): {
     max: number;
 } {
     const parsed = parsePriceRangeNumbers(place.price_range);
-    const rawMin = Number(place.price_min ?? 0);
+    const rawMin = Number(place.price_start ?? place.price_min ?? 0);
     const rawMax = Number(place.price_max ?? 0);
 
     const min = rawMin > 0 ? rawMin : (parsed[0] ?? 0);
@@ -121,6 +122,44 @@ export function getPlacePriceBounds(place: PriceSource): {
         min,
         max: max >= min ? max : min,
     };
+}
+
+export function matchStartingPrice(
+    place: PriceSource,
+    selectedPrice: PriceFilterValue
+): boolean {
+    if (selectedPrice === "all") return true;
+
+    const { min } = getPlacePriceBounds(place);
+    if (!min || min <= 0) return false;
+
+    if (selectedPrice === "under-20k") {
+        return min < 20000;
+    }
+
+    if (selectedPrice === "20k-25k") {
+        return min >= 20000 && min <= 25000;
+    }
+
+    if (selectedPrice === "above-25k") {
+        return min > 25000;
+    }
+
+    return false;
+}
+
+export function getAvailablePriceFilterOptions(
+    places: PriceSource[]
+): Array<PriceFilterOption & { count: number }> {
+    return priceFilterOptions
+        .map((option) => ({
+            ...option,
+            count:
+                option.value === "all"
+                    ? places.length
+                    : places.filter((p) => matchStartingPrice(p, option.value)).length,
+        }))
+        .filter((option) => option.value === "all" || option.count > 0);
 }
 
 export function getStartingPriceLabel(place: PriceSource): string {

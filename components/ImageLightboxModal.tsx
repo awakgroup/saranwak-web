@@ -157,7 +157,7 @@ export function ImageLightboxModal({
                         src={safeUrl}
                         alt={currentPhoto.caption || `${placeName} - Foto ${currentIndex + 1}`}
                         fill
-                        priority
+                        decoding="async"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
                         className="object-contain transition-transform duration-300"
                     />

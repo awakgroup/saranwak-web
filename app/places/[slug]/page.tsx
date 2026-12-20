@@ -129,7 +129,7 @@ export async function generateMetadata({
 
     if (!place) {
         return {
-            title: "Tempat tidak ditemukan | Saranwak",
+            title: "Tempat tidak ditemukan",
             description: "Tempat yang kamu cari tidak ditemukan di Saranwak.",
         };
     }
@@ -142,7 +142,7 @@ export async function generateMetadata({
 
     return {
         title: `${place.name} - ${category?.name || "Coffee Shop"
-            } di ${place.area || place.city || "Padang"} | Saranwak`,
+            } di ${place.area || place.city || "Padang"}`,
         description: seoDescription,
         alternates: {
             canonical: canonicalUrl,
@@ -237,6 +237,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                     <nav className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#756A63]">
                         <Link
                             href="/"
+                            prefetch={false}
                             className="transition hover:text-[#19120D]"
                         >
                             Home
@@ -244,6 +245,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                         <span>/</span>
                         <Link
                             href="/places?category=coffee-shop"
+                            prefetch={false}
                             className="transition hover:text-[#19120D]"
                         >
                             Explore
@@ -253,6 +255,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                                 <span>/</span>
                                 <Link
                                     href={`/places?category=coffee-shop&area=${encodeURIComponent(place.area)}`}
+                                    prefetch={false}
                                     className="transition hover:text-[#19120D]"
                                 >
                                     {place.area}
@@ -975,6 +978,7 @@ function RelatedPlacesSection({ places }: { places: Place[] }) {
 
                 <Link
                     href="/places?category=coffee-shop"
+                    prefetch={false}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5C35] transition-colors hover:text-[#D8431F] sm:text-sm"
                 >
                     <span>Lihat Semua Tempat</span>

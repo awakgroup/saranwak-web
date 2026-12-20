@@ -346,7 +346,7 @@ export function SavedPlacesPageClient() {
                         Kurasi independen kopi &amp; spot WFC Kota Padang. Dibuat dengan kecintaan pada seduhan jujur.
                     </p>
                     <span className="text-[10px] text-[#80756f] leading-tight">
-                        © 2025 Saranwak Padang. Seluruh hak cipta dilindungi.
+                        © {new Date().getFullYear()} Saranwak Padang. Seluruh hak cipta dilindungi.
                     </span>
                 </div>
             </div>

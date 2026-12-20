@@ -1,12 +1,61 @@
+function canvasToBlob(
+    canvas: HTMLCanvasElement,
+    mimeType: string,
+    quality: number
+): Promise<Blob | null> {
+    return new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob), mimeType, quality);
+    });
+}
+
+async function encodeScaledCanvas(
+    img: HTMLImageElement,
+    maxWidth: number,
+    quality: number
+): Promise<{ blob: Blob; mimeType: string; ext: string } | null> {
+    let targetWidth = img.naturalWidth || img.width;
+    let targetHeight = img.naturalHeight || img.height;
+
+    if (targetWidth > maxWidth) {
+        targetHeight = Math.round((targetHeight * maxWidth) / targetWidth);
+        targetWidth = maxWidth;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+    const webpBlob = await canvasToBlob(canvas, "image/webp", quality);
+    if (webpBlob && webpBlob.size > 0 && webpBlob.type === "image/webp") {
+        return { blob: webpBlob, mimeType: "image/webp", ext: "webp" };
+    }
+
+    // Fallback to JPEG when browser (e.g. older Safari) falls back to PNG for WebP
+    const jpegBlob = await canvasToBlob(canvas, "image/jpeg", quality);
+    if (jpegBlob && jpegBlob.size > 0) {
+        return { blob: jpegBlob, mimeType: "image/jpeg", ext: "jpg" };
+    }
+
+    return null;
+}
+
 export async function compressImageToWebp(
     file: File,
-    maxWidth = 1200,
-    quality = 0.82
+    maxWidth = 1080,
+    quality = 0.78
 ): Promise<File> {
     if (typeof window === "undefined") return file;
 
-    // Skip non-raster or already tiny WebP files (< 180 KB)
-    if (file.type === "image/webp" && file.size <= 180 * 1024) {
+    // Skip already compact WebP/AVIF files (<= 150 KB)
+    if (
+        (file.type === "image/webp" || file.type === "image/avif") &&
+        file.size <= 150 * 1024
+    ) {
         return file;
     }
 
@@ -14,49 +63,33 @@ export async function compressImageToWebp(
         const objectUrl = URL.createObjectURL(file);
         const img = new Image();
 
-        img.onload = () => {
+        img.onload = async () => {
             try {
-                let targetWidth = img.naturalWidth || img.width;
-                let targetHeight = img.naturalHeight || img.height;
+                let encoded = await encodeScaledCanvas(img, maxWidth, quality);
 
-                if (targetWidth > maxWidth) {
-                    targetHeight = Math.round((targetHeight * maxWidth) / targetWidth);
-                    targetWidth = maxWidth;
+                // Second pass if still heavy (> 350 KB)
+                if (encoded && encoded.blob.size > 350 * 1024) {
+                    const tighter = await encodeScaledCanvas(img, 900, 0.72);
+                    if (tighter && tighter.blob.size < encoded.blob.size) {
+                        encoded = tighter;
+                    }
                 }
 
-                const canvas = document.createElement("canvas");
-                canvas.width = targetWidth;
-                canvas.height = targetHeight;
+                URL.revokeObjectURL(objectUrl);
 
-                const ctx = canvas.getContext("2d");
-                if (!ctx) {
-                    URL.revokeObjectURL(objectUrl);
+                if (!encoded) {
                     resolve(file);
                     return;
                 }
 
-                ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+                const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
+                const compressed = new File([encoded.blob], `${baseName}.${encoded.ext}`, {
+                    type: encoded.mimeType,
+                    lastModified: Date.now(),
+                });
 
-                canvas.toBlob(
-                    (blob) => {
-                        URL.revokeObjectURL(objectUrl);
-                        if (!blob || blob.size === 0) {
-                            resolve(file);
-                            return;
-                        }
-
-                        const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
-                        const compressed = new File([blob], `${baseName}.webp`, {
-                            type: "image/webp",
-                            lastModified: Date.now(),
-                        });
-
-                        // Only use compressed file if it's actually smaller than original
-                        resolve(compressed.size < file.size ? compressed : file);
-                    },
-                    "image/webp",
-                    quality
-                );
+                // Only use compressed file if it's actually smaller than original
+                resolve(compressed.size < file.size ? compressed : file);
             } catch {
                 URL.revokeObjectURL(objectUrl);
                 resolve(file);

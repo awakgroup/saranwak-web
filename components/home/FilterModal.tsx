@@ -69,11 +69,10 @@ const FILTER_CATEGORIES: FilterCategory[] = [
         ],
     },
     {
-        title: "Kisaran Budget",
+        title: "Harga Mulai",
         items: [
-            { id: "under-20k", label: "< Rp 20.000", type: "price" },
-            { id: "20k-40k", label: "Rp 20.000 – Rp 40.000", type: "price" },
-            { id: "above-40k", label: "> Rp 40.000", type: "price" },
+            { id: "under-20k", label: "Mulai < Rp 20.000", type: "price" },
+            { id: "20k-25k", label: "Mulai Rp 20.000 – Rp 25.000", type: "price" },
         ],
     },
 ];

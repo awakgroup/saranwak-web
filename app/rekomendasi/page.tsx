@@ -134,19 +134,19 @@ const facilityFilters = [
 
 const budgetFilters = [
     {
-        label: "Di bawah 20k / Ramah Kantong",
+        label: "Mulai di bawah 20k / Ramah Kantong",
         tag: "< 20k",
+        href: "/places/?category=coffee-shop&price=under-20k",
+    },
+    {
+        label: "Mulai 20k – 25k / Standar Kafe",
+        tag: "20k–25k",
+        href: "/places/?category=coffee-shop&price=20k-25k",
+    },
+    {
+        label: "Koleksi Hemat (< 25k)",
+        tag: "< 25k",
         href: "/rekomendasi/murah/",
-    },
-    {
-        label: "20k – 40k / Standar Kafe",
-        tag: "20k-40k",
-        href: "/places/?category=coffee-shop&price=20k-40k",
-    },
-    {
-        label: "Di atas 40k / Specialty Premium",
-        tag: "> 40k",
-        href: "/places/?category=coffee-shop&price=above-40k",
     },
 ];
 
@@ -211,7 +211,7 @@ function HeroSection() {
             {/* Background Image */}
             <div className="absolute inset-0">
                 <Image
-                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85"
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=75&fm=webp"
                     alt="Curated coffee recommendations in Padang"
                     fill
                     priority

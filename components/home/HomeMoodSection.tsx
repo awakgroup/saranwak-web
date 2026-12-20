@@ -68,6 +68,7 @@ export function HomeMoodSection() {
                 </div>
                 <Link
                     href="/rekomendasi"
+                    prefetch={false}
                     className="inline-flex shrink-0 items-center gap-1 text-[11px] sm:text-xs font-bold text-[#ac3311] hover:text-[#651400] transition-colors"
                 >
                     <span>Lihat Koleksi</span>
@@ -83,6 +84,7 @@ export function HomeMoodSection() {
                         <Link
                             key={mood.label}
                             href={mood.href}
+                            prefetch={false}
                             className="group flex min-w-[132px] shrink-0 items-center gap-2.5 rounded-2xl border border-[#EBE5DC] bg-white p-3 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#FF5C35]/50 hover:shadow-sm sm:min-w-0 sm:flex-col sm:items-start sm:p-4"
                         >
                             <div

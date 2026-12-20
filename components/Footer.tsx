@@ -146,7 +146,7 @@ export function Footer() {
 
                 {/* Copyright Sub-Footer */}
                 <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#80756F] sm:flex-row">
-                    <p>© 2026 Saranwak. Built from Padang with passion. All rights reserved.</p>
+                    <p>© {new Date().getFullYear()} Saranwak. Built from Padang with passion. All rights reserved.</p>
                     <div className="flex flex-wrap items-center gap-6">
                         <Link href="/about" className="transition-colors hover:text-white">
                             Kebijakan Privasi

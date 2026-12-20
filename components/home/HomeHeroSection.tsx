@@ -28,10 +28,9 @@ const AREA_OPTIONS = [
 ];
 
 const BUDGET_OPTIONS = [
-    { label: "Semua Range Harga", value: "" },
-    { label: "< Rp 20.000 (Hemat)", value: "under-20k" },
-    { label: "Rp 20.000 – Rp 40.000 (Reguler)", value: "20k-40k" },
-    { label: "> Rp 40.000 (Specialty)", value: "above-40k" },
+    { label: "Semua Harga Mulai", value: "" },
+    { label: "Mulai < Rp 20.000 (Hemat)", value: "under-20k" },
+    { label: "Mulai Rp 20.000 – Rp 25.000", value: "20k-25k" },
 ];
 
 const MOBILE_QUICK_CHIPS = [
@@ -146,29 +145,22 @@ export function HomeHeroSection() {
                         Kurasi ruang ngopi &amp; spot WFC terbaik di Ranah Minang, dibuat khusus untuk fokus dan santai tanpa zonk.
                     </p>
 
-                    {/* Search Bar Capsule */}
-                    <form
-                        onSubmit={handleMobileSearch}
-                        className="w-full bg-white shadow-sm border border-[#e4e2de]/80 rounded-full h-11 px-3.5 flex items-center justify-between transition-all focus-within:ring-2 focus-within:ring-[#ac3311]/30"
+                    {/* Search Bar Capsule -> Direct to Explore */}
+                    <Link
+                        href="/places?category=coffee-shop"
+                        aria-label="Jelajahi spot ngopi di Explore"
+                        className="w-full bg-white shadow-sm border border-[#e4e2de]/80 rounded-full h-11 px-3.5 flex items-center justify-between transition-all hover:border-[#ac3311]/40 active:scale-[0.99]"
                     >
-                        <div className="flex items-center gap-2 flex-1 min-w-0 mr-1.5">
+                        <span className="flex items-center gap-2 flex-1 min-w-0 mr-1.5">
                             <Search className="h-4 w-4 text-[#80756f] shrink-0" />
-                            <input
-                                type="text"
-                                value={mobileSearchQuery}
-                                onChange={(e) => setMobileSearchQuery(e.target.value)}
-                                placeholder="Cari spot ngopi, area, vibe..."
-                                className="w-full bg-transparent text-[#0d0401] placeholder-[#80756f]/70 text-[12px] font-medium outline-none"
-                            />
-                        </div>
-                        <button
-                            type="submit"
-                            aria-label="Cari"
-                            className="w-8 h-8 rounded-full bg-[#ac3311] hover:bg-[#881f00] text-white flex items-center justify-center shadow-xs transition-transform active:scale-95 shrink-0 cursor-pointer"
-                        >
+                            <span className="truncate text-[#80756f]/80 text-[12px] font-medium">
+                                Cari spot ngopi, area, vibe...
+                            </span>
+                        </span>
+                        <span className="w-8 h-8 rounded-full bg-[#ac3311] text-white flex items-center justify-center shadow-xs shrink-0">
                             <Search className="h-3.5 w-3.5" />
-                        </button>
-                    </form>
+                        </span>
+                    </Link>
                 </div>
 
                 {/* 4 Circular Category Quick Icons */}

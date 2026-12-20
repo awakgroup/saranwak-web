@@ -1,4 +1,4 @@
-const CACHE_NAME = "saranwak-pwa-v5";
+const CACHE_NAME = "saranwak-pwa-v6";
 
 const PRECACHE_ASSETS = [
   "/",
@@ -76,6 +76,29 @@ self.addEventListener("fetch", (event) => {
             })
           );
         })
+    );
+    return;
+  }
+
+  // Public API (/api/places*) & Next.js RSC payloads: Stale-While-Revalidate for instant PWA transitions
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith("/api/places") || url.searchParams.has("_rsc"))
+  ) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cachedResponse = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+              cache.put(request, networkResponse.clone());
+            }
+            return networkResponse;
+          })
+          .catch(() => cachedResponse);
+
+        return cachedResponse || networkPromise;
+      })
     );
     return;
   }

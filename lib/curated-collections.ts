@@ -1,5 +1,6 @@
 import type { Place } from "@/types/database";
 import { getPlacePriceBounds, getStartingPriceLabel } from "@/lib/place-filters";
+import { getFreshnessInfo } from "@/lib/freshness";
 
 export function extractPlaceTagSlugs(place: Place): Set<string> {
     const tagSlugs = new Set<string>();
@@ -350,4 +351,104 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
 
 export function getCuratedCollection(slug: string): CuratedCollection | undefined {
     return CURATED_COLLECTIONS.find((c) => c.slug === slug);
+}
+
+export function getBrandKey(name?: string | null): string {
+    const clean = (name || "")
+        .toLowerCase()
+        .replace(/\(.*?\)/g, "")
+        .replace(/\b(coffee|kopi|roastery|eatery|cafe|bistro|space|house|lab|id|padang)\b/gi, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    const firstWord = clean.split(" ").filter(Boolean)[0];
+    return firstWord || (name || "").toLowerCase().trim();
+}
+
+export function getCollectionTradeOff(
+    place: Place,
+    collection: CuratedCollection
+): string {
+    const tags = extractPlaceTagSlugs(place);
+    const { min } = getPlacePriceBounds(place);
+    const freshness = getFreshnessInfo(place);
+
+    if (freshness.status === "aging") {
+        return `Data dicek ${freshness.formattedDate}; cek jam buka sebelum berangkat.`;
+    }
+    if (collection.slug === "nugas-wfc" && tags.has("rame")) {
+        return "Cenderung lebih ramai di jam sore–malam; lebih nyaman datang pagi/siang.";
+    }
+    if (collection.slug === "outdoor" && !tags.has("ac")) {
+        return "Area terbuka bergantung cuaca; cek opsi duduk teduh jika siang atau hujan.";
+    }
+    if (min > 0 && min >= 23000 && collection.slug !== "murah") {
+        return `Harga mulai ${getStartingPriceLabel(place)}, sedikit di atas rata-rata hemat.`;
+    }
+    if (!tags.has("colokan") && collection.slug !== "outdoor") {
+        return "Colokan terbatas; lebih pas untuk nongkrong atau kerja singkat.";
+    }
+    if (!tags.has("parkir-mobil") && !tags.has("indoor")) {
+        return "Kapasitas parkir & meja terbatas saat jam sibuk akhir pekan.";
+    }
+    return `Area ${place.area || "Padang"} bisa lebih padat saat akhir pekan malam.`;
+}
+
+export function getCollectionExploreHref(collection: CuratedCollection): string {
+    const params = new URLSearchParams();
+    params.set("category", "coffee-shop");
+    if (collection.slug === "murah") {
+        params.set("price", "under-20k");
+    } else if (collection.filterTags.length > 0) {
+        params.set("tags", collection.filterTags.join(","));
+    }
+    return `/places/?${params.toString()}`;
+}
+
+export function selectCollectionPlaces(
+    collection: CuratedCollection,
+    matchedPlaces: Place[]
+): {
+    top5: Place[];
+    alternatives: Place[];
+    totalMatched: number;
+} {
+    const brandCountsTotal = new Map<string, number>();
+    const top5: Place[] = [];
+    const selectedIds = new Set<string | number>();
+
+    // Top 5: maksimal 2 cabang per brand, dan tidak boleh data >180 hari (stale)
+    for (const place of matchedPlaces) {
+        if (top5.length >= 5) break;
+        const freshness = getFreshnessInfo(place);
+        if (freshness.status === "stale") continue;
+
+        const brand = getBrandKey(place.name);
+        const count = brandCountsTotal.get(brand) ?? 0;
+        if (count >= 2) continue;
+
+        top5.push(place);
+        selectedIds.add(place.id);
+        brandCountsTotal.set(brand, count + 1);
+    }
+
+    // Alternatif: maksimal 7 tempat, dan maksimal 3 cabang per brand di seluruh daftar terlihat
+    const alternatives: Place[] = [];
+    for (const place of matchedPlaces) {
+        if (alternatives.length >= 7) break;
+        if (selectedIds.has(place.id)) continue;
+
+        const brand = getBrandKey(place.name);
+        const count = brandCountsTotal.get(brand) ?? 0;
+        if (count >= 3) continue;
+
+        alternatives.push(place);
+        selectedIds.add(place.id);
+        brandCountsTotal.set(brand, count + 1);
+    }
+
+    return {
+        top5,
+        alternatives,
+        totalMatched: matchedPlaces.length,
+    };
 }

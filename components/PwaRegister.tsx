@@ -21,15 +21,46 @@ export function PwaRegister() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // 1. Register Service Worker
+    // 1. Register Service Worker & auto-update installed PWA
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let isRefreshing = false;
+
+      const handleControllerChange = () => {
+        if (!hadController || isRefreshing) return;
+        isRefreshing = true;
+        window.location.reload();
+      };
+
+      navigator.serviceWorker.addEventListener("controllerchange", handleControllerChange);
+
+      let registrationRef: ServiceWorkerRegistration | null = null;
+
+      const registerSw = () => {
         navigator.serviceWorker
-          .register("/sw.js")
+          .register("/sw.js", { updateViaCache: "none" })
+          .then((registration) => {
+            registrationRef = registration;
+            registration.update().catch(() => {});
+          })
           .catch((err) => {
             console.warn("Saranwak SW registration failed:", err);
           });
-      });
+      };
+
+      if (document.readyState === "complete") {
+        registerSw();
+      } else {
+        window.addEventListener("load", registerSw, { once: true });
+      }
+
+      const handleVisibilityChange = () => {
+        if (document.visibilityState === "visible" && registrationRef) {
+          registrationRef.update().catch(() => {});
+        }
+      };
+
+      document.addEventListener("visibilitychange", handleVisibilityChange);
     }
 
     // 2. Check if already installed as standalone PWA

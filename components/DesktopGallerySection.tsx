@@ -54,9 +54,12 @@ export function DesktopGallerySection({
                         >
                             <div className="relative h-48 sm:h-60 w-full overflow-hidden bg-[#EAE4DC]">
                                 <Image
-                                    src={getSafePlaceImageUrl(photo.image_url)}
+                                    src={getSafePlaceImageUrl(photo.image_url, { width: 640 })}
                                     alt={photo.caption || `${placeName} ${index + 1}`}
                                     fill
+                                    loading="lazy"
+                                    decoding="async"
+                                    fetchPriority="low"
                                     sizes="(max-width: 640px) 100vw, 50vw"
                                     className="object-cover transition duration-500 group-hover:scale-105"
                                 />

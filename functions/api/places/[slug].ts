@@ -505,6 +505,22 @@ async function ensureHqSitebaSlug(db: D1Database) {
     hasEnsuredHqSitebaSlug = true;
 }
 
+function getPublicCacheHeaders() {
+    return {
+        "Cache-Control":
+            "public, max-age=60, s-maxage=300, stale-while-revalidate=86400",
+        "CDN-Cache-Control": "public, max-age=300",
+        "Cloudflare-CDN-Cache-Control": "public, max-age=300",
+    };
+}
+
+export const onRequestHead: PagesFunction<Env> = async () => {
+    return new Response(null, {
+        status: 200,
+        headers: getPublicCacheHeaders(),
+    });
+};
+
 export const onRequestGet: PagesFunction<Env> = async (context) => {
     try {
         const slug = context.params.slug;
@@ -517,6 +533,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                 },
                 { status: 400 }
             );
+        }
+
+        const edgeCache = (caches as unknown as { default?: Cache }).default;
+        const cacheKey = new Request(context.request.url, { method: "GET" });
+
+        if (edgeCache) {
+            const cached = await edgeCache.match(cacheKey);
+            if (cached) {
+                return cached;
+            }
         }
 
         await ensureCharacteristicsColumn(context.env.DB);
@@ -587,9 +613,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             }
         }
 
-        const tags = await context.env.DB
-            .prepare(
-                `
+        const [tags, galleries] = await Promise.all([
+            context.env.DB
+                .prepare(
+                    `
         SELECT 
           t.id,
           t.name,
@@ -600,13 +627,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         WHERE pt.place_id = ?
         ORDER BY t.type ASC, t.name ASC
       `
-            )
-            .bind(place.id)
-            .all<TagRow>();
-
-        const galleries = await context.env.DB
-            .prepare(
-                `
+                )
+                .bind(place.id)
+                .all<TagRow>(),
+            context.env.DB
+                .prepare(
+                    `
         SELECT 
           id,
           image_url,
@@ -616,19 +642,32 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         WHERE place_id = ?
         ORDER BY sort_order ASC, created_at ASC
       `
-            )
-            .bind(place.id)
-            .all<GalleryRow>();
+                )
+                .bind(place.id)
+                .all<GalleryRow>(),
+        ]);
 
-        return Response.json({
-            success: true,
-            data: {
-                ...place,
-                characteristics,
-                tags: tags.results ?? [],
-                galleries: galleries.results ?? [],
+        const response = Response.json(
+            {
+                success: true,
+                data: {
+                    ...place,
+                    characteristics,
+                    tags: tags.results ?? [],
+                    galleries: galleries.results ?? [],
+                },
             },
-        });
+            {
+                status: 200,
+                headers: getPublicCacheHeaders(),
+            }
+        );
+
+        if (edgeCache) {
+            context.waitUntil(edgeCache.put(cacheKey, response.clone()));
+        }
+
+        return response;
     } catch (error) {
         console.error("GET /api/places/[slug] error:", error);
 

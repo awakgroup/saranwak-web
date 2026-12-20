@@ -24,6 +24,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         return new Response("Invalid media path", { status: 400 });
     }
 
+    const edgeCache = (caches as unknown as { default?: Cache }).default;
+    const cacheKey = new Request(context.request.url, { method: "GET" });
+
+    if (edgeCache) {
+        const cached = await edgeCache.match(cacheKey);
+        if (cached) {
+            return cached;
+        }
+    }
+
     const object = await context.env.MEDIA_BUCKET.get(key);
     if (!object) {
         return new Response("Media not found", { status: 404 });
@@ -36,11 +46,18 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         headers.set("content-type", "image/webp");
     }
     headers.set("cache-control", "public, max-age=31536000, immutable");
+    headers.set("cdn-cache-control", "public, max-age=31536000, immutable");
 
-    return new Response(object.body, {
+    const response = new Response(object.body, {
         status: 200,
         headers,
     });
+
+    if (edgeCache) {
+        context.waitUntil(edgeCache.put(cacheKey, response.clone()));
+    }
+
+    return response;
 };
 
 export const onRequestHead: PagesFunction<Env> = async (context) => {

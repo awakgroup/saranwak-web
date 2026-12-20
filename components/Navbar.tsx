@@ -138,7 +138,6 @@ export function Navbar() {
                                     alt="Saranwak Logo"
                                     fill
                                     sizes="(max-width: 640px) 32px, 44px"
-                                    priority
                                     className="object-cover"
                                 />
                             </div>

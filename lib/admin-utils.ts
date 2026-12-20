@@ -517,3 +517,53 @@ export function getInvalidGalleryImageUrls(photoUrls: string[]) {
         .filter(Boolean)
         .filter((url) => !isValidImageUrl(url));
 }
+
+export function validatePlaceP0(
+    form: {
+        address?: string;
+        area?: string;
+        image_url?: string;
+        tag_ids?: string[];
+        is_24_hours?: boolean;
+        open_time?: string;
+        close_time?: string;
+        opening_hours?: string;
+    },
+    allTags: Tag[],
+    isPublished: boolean
+): string | null {
+    const selectedSlugs = new Set(
+        (form.tag_ids || [])
+            .map((id) => allTags.find((t) => String(t.id) === String(id))?.slug?.toLowerCase())
+            .filter(Boolean) as string[]
+    );
+
+    if (selectedSlugs.has("wfc") && (!selectedSlugs.has("wifi") || !selectedSlugs.has("colokan"))) {
+        return "Tag WFC wajib menyertakan tag WiFi dan Colokan terverifikasi (aturan data P0).";
+    }
+
+    if (form.area?.trim() && form.address?.trim()) {
+        const kecMatch = form.address.match(/Kec\.?\s*([a-zA-Z\s]+?)(?:,|$)/i);
+        if (kecMatch?.[1]) {
+            const addrArea = kecMatch[1].trim().toLowerCase();
+            const selectedArea = form.area.trim().toLowerCase();
+            if (addrArea && selectedArea && !addrArea.includes(selectedArea) && !selectedArea.includes(addrArea)) {
+                return `Area "${form.area}" tidak cocok dengan kecamatan pada alamat ("Kec. ${kecMatch[1].trim()}").`;
+            }
+        }
+    }
+
+    if (isPublished) {
+        if (!form.image_url?.trim()) {
+            return "Foto utama wajib diisi sebelum tempat dipublikasikan.";
+        }
+        if (!form.area?.trim()) {
+            return "Area/kecamatan wajib diisi sebelum tempat dipublikasikan.";
+        }
+        if (!form.is_24_hours && !form.opening_hours?.trim() && (!form.open_time?.trim() || !form.close_time?.trim())) {
+            return "Jam buka & jam tutup wajib diisi sebelum tempat dipublikasikan.";
+        }
+    }
+
+    return null;
+}

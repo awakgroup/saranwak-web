@@ -68,7 +68,7 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
     return (
         <article
             onClick={() => router.push(detailHref)}
-            className="group relative flex min-h-[260px] sm:min-h-[380px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0d0401] p-4 sm:p-5 text-white shadow-xs sm:shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-[#ac3311]/50 hover:shadow-xl active:scale-[0.99]"
+            className="group relative flex h-[270px] sm:h-[380px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0d0401] p-4 sm:p-5 text-white shadow-xs sm:shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-[#ac3311]/50 hover:shadow-xl active:scale-[0.99]"
         >
             {/* Full Card Clickable Link */}
             <Link
@@ -83,7 +83,8 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
                 src={imageUrl}
                 alt={place.name}
                 fill
-                priority={position === 0}
+                loading={position !== undefined && position <= 2 ? "eager" : "lazy"}
+                decoding="async"
                 onError={() => setImgError(true)}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="pointer-events-none object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
@@ -135,9 +136,11 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
                         <h2 className="font-bold text-[18px] sm:text-[20px] leading-tight text-white tracking-tight truncate group-hover:text-[#ffddb8] transition-colors">
                             {place.name}
                         </h2>
-                        <p className="text-[12px] text-white/90 mt-0.5 truncate">
-                            {subtitle}
-                        </p>
+                        {subtitle ? (
+                            <p className="text-[12px] text-white/90 mt-0.5 truncate">
+                                {subtitle}
+                            </p>
+                        ) : null}
                     </div>
 
                     <div className="shrink-0 text-right">
@@ -364,18 +367,31 @@ function getPlaceArea(place: Place): string {
 }
 
 function getPlaceSubtitle(place: Place): string {
-    if (place.short_description?.trim()) {
-        return place.short_description.trim();
+    const cleanSubtitle = (text?: string | null) => {
+        const trimmed = text?.trim() || "";
+        if (!trimmed || /^spot kopi kurasi di\b/i.test(trimmed)) {
+            return "";
+        }
+        return trimmed;
+    };
+
+    const shortDesc = cleanSubtitle(place.short_description);
+    if (shortDesc) {
+        return shortDesc;
     }
-    const charTitle = (place as unknown as { characteristics?: Array<{ title?: string }> | null }).characteristics?.[0]?.title?.trim();
+    const charTitle = cleanSubtitle(
+        (place as unknown as { characteristics?: Array<{ title?: string }> | null }).characteristics?.[0]?.title
+    );
     if (charTitle) {
         return charTitle;
     }
-    if (place.vibe?.trim()) {
-        return place.vibe.trim();
+    const vibe = cleanSubtitle(place.vibe);
+    if (vibe) {
+        return vibe;
     }
-    if (place.description?.trim()) {
-        const firstSentence = place.description.trim().split(/[.!?]/)[0]?.trim() || "";
+    const desc = cleanSubtitle(place.description);
+    if (desc) {
+        const firstSentence = desc.split(/[.!?]/)[0]?.trim() || "";
         if (firstSentence.length <= 68) {
             return firstSentence;
         }
@@ -383,5 +399,5 @@ function getPlaceSubtitle(place: Place): string {
         const lastSpace = words.lastIndexOf(" ");
         return `${(lastSpace > 20 ? words.slice(0, lastSpace) : words).trim()}…`;
     }
-    return `Spot kopi kurasi di ${getPlaceArea(place)}`;
+    return "";
 }

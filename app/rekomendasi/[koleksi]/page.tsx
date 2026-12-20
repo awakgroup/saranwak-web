@@ -9,9 +9,13 @@ import { PlaceCard } from "@/components/PlaceCard";
 import {
     CURATED_COLLECTIONS,
     extractPlaceTagSlugs,
+    getCollectionExploreHref,
+    getCollectionTradeOff,
     getCuratedCollection,
+    selectCollectionPlaces,
     type CuratedCollection,
 } from "@/lib/curated-collections";
+import { getFreshnessInfo } from "@/lib/freshness";
 import { getStartingPriceLabel } from "@/lib/place-filters";
 import {
     getPlaces as getPlacesFromApi,
@@ -37,7 +41,7 @@ export async function generateMetadata({
 
     if (!collection) {
         return {
-            title: "Koleksi Rekomendasi Tidak Ditemukan | Saranwak",
+            title: "Koleksi Rekomendasi Tidak Ditemukan",
         };
     }
 
@@ -124,6 +128,12 @@ export default async function CuratedCollectionPage({
 
     const allPlaces = await getAllPlaces();
     const matchedPlaces = filterPlacesByCollection(allPlaces, collection);
+    const { top5, alternatives, totalMatched } = selectCollectionPlaces(
+        collection,
+        matchedPlaces
+    );
+    const visiblePlaces = [...top5, ...alternatives];
+    const exploreHref = getCollectionExploreHref(collection);
 
     const otherCollections = CURATED_COLLECTIONS.filter((c) => c.slug !== collection.slug);
 
@@ -160,8 +170,8 @@ export default async function CuratedCollectionPage({
                 "@id": `https://saranwak.com/rekomendasi/${collection.slug}/#itemlist`,
                 "name": collection.title,
                 "description": collection.metaDescription,
-                "numberOfItems": matchedPlaces.length,
-                "itemListElement": matchedPlaces.map((place, idx) => ({
+                "numberOfItems": visiblePlaces.length,
+                "itemListElement": visiblePlaces.map((place, idx) => ({
                     "@type": "ListItem",
                     "position": idx + 1,
                     "name": place.name,
@@ -230,10 +240,10 @@ export default async function CuratedCollectionPage({
 
                         <div className="mt-6 flex flex-wrap items-center gap-3">
                             <span className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">
-                                📍 {matchedPlaces.length} Tempat Terkurasi di Padang
+                                📍 Top {top5.length}{alternatives.length > 0 ? ` + ${alternatives.length} Alternatif` : ""} ({totalMatched} total cocok)
                             </span>
                             <span className="rounded-full bg-[#C8784A]/30 px-3.5 py-1.5 text-xs font-bold text-[#F2C38B]">
-                                ✨ Diperbarui Berkala
+                                ✨ Maks. 2 cabang/brand di Top 5 · Data ≤180 hari
                             </span>
                         </div>
                     </div>
@@ -294,29 +304,31 @@ export default async function CuratedCollectionPage({
                     </div>
                 </section>
 
-                {/* Top 5 Editor Picks with Reasons */}
-                {matchedPlaces.length > 0 ? (
+                {/* Top 5 Editor Picks with Reasons & Trade-offs */}
+                {top5.length > 0 ? (
                     <section className="mt-8 rounded-[28px] border border-[#E7D8C8] bg-[#FFFDF8] p-6 shadow-[0_12px_40px_rgba(47,35,25,0.05)] sm:p-7">
                         <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                             <div>
                                 <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#FF5C35]">
-                                    TOP {Math.min(5, matchedPlaces.length)} PILIHAN SARANWAK
+                                    TOP {top5.length} PILIHAN SARANWAK
                                 </p>
                                 <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight text-[#201813]">
                                     Paling Direkomendasikan untuk {collection.shortTitle}
                                 </h2>
                             </div>
                             <span className="text-xs font-semibold text-[#756A60]">
-                                Diurutkan berdasarkan kecocokan fasilitas &amp; suasana
+                                Alasan spesifik, trade-off jujur &amp; tanggal cek
                             </span>
                         </div>
 
                         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-                            {matchedPlaces.slice(0, 5).map((place, idx) => {
+                            {top5.map((place, idx) => {
                                 const reason =
                                     collection.getReason?.(place) ||
                                     `Cocok untuk ${collection.shortTitle}`;
+                                const tradeOff = getCollectionTradeOff(place, collection);
                                 const price = getStartingPriceLabel(place);
+                                const freshness = getFreshnessInfo(place);
 
                                 return (
                                     <Link
@@ -330,7 +342,7 @@ export default async function CuratedCollectionPage({
                                                     #{idx + 1}
                                                 </span>
                                                 <span className="text-xs font-extrabold text-[#C8784A]">
-                                                    {price}
+                                                    Mulai {price}
                                                 </span>
                                             </div>
 
@@ -342,9 +354,17 @@ export default async function CuratedCollectionPage({
                                             </p>
                                         </div>
 
-                                        <p className="mt-3 rounded-xl bg-[#FAF6F0] px-2.5 py-2 text-[11px] font-semibold leading-snug text-[#4B4038]">
-                                            {reason}
-                                        </p>
+                                        <div className="mt-3 space-y-1.5">
+                                            <p className="rounded-xl bg-[#FAF6F0] px-2.5 py-2 text-[11px] font-semibold leading-snug text-[#4B4038]">
+                                                {reason}
+                                            </p>
+                                            <p className="px-1 text-[10px] font-medium leading-snug text-[#756A60]">
+                                                Trade-off: {tradeOff}
+                                            </p>
+                                            <p className="px-1 text-[10px] font-bold text-[#1F5A4A]">
+                                                ✓ {freshness.shortLabel}
+                                            </p>
+                                        </div>
                                     </Link>
                                 );
                             })}
@@ -352,26 +372,28 @@ export default async function CuratedCollectionPage({
                     </section>
                 ) : null}
 
-                {/* Places Grid */}
+                {/* Alternatives Grid (Max 7) */}
                 <section className="mt-8">
                     <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#C8784A]">
-                                Daftar Pilihan
+                                Alternatif Terkurasi
                             </p>
                             <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight text-[#201813] sm:text-3xl">
-                                Rekomendasi Tempat ({matchedPlaces.length})
+                                {alternatives.length > 0
+                                    ? `Alternatif Lainnya (${alternatives.length})`
+                                    : `Daftar Pilihan (${top5.length})`}
                             </h2>
                         </div>
                         <Link
-                            href="/places"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#756A60] hover:text-[#C8784A] transition"
+                            href={exploreHref}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#E7D8C8] bg-white px-4 py-2 text-xs font-bold text-[#201813] hover:border-[#C8784A] hover:text-[#C8784A] transition"
                         >
-                            Filter Tempat Lainnya →
+                            Lihat semua {totalMatched} yang cocok di Explore →
                         </Link>
                     </div>
 
-                    {matchedPlaces.length === 0 ? (
+                    {visiblePlaces.length === 0 ? (
                         <div className="rounded-[28px] border border-dashed border-[#E7D8C8] bg-white p-10 text-center">
                             <p className="text-base font-bold text-[#201813]">
                                 Belum ada tempat yang cocok untuk kategori ini saat ini.
@@ -383,18 +405,18 @@ export default async function CuratedCollectionPage({
                                 Jelajahi Semua Tempat
                             </Link>
                         </div>
-                    ) : (
+                    ) : alternatives.length > 0 ? (
                         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                            {matchedPlaces.map((place, idx) => (
+                            {alternatives.map((place, idx) => (
                                 <PlaceCard
                                     key={place.id}
                                     place={place}
                                     source="places_list"
-                                    position={idx + 1}
+                                    position={idx + 6}
                                 />
                             ))}
                         </div>
-                    )}
+                    ) : null}
                 </section>
 
                 {/* FAQ Section */}

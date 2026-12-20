@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { promises as fs } from "fs";
 import path from "path";
 import { getPlaces as getPlacesFromApi } from "@/lib/api/places";
+import { MobileFoundersGrid } from "@/components/about/MobileFoundersGrid";
 import {
     Coffee,
     MapPin,
@@ -78,21 +79,21 @@ const TEAM_MEMBERS = [
         role: "Fullstack Tech",
         badge: "Tech & UX",
         desc: "Merancang arsitektur sistem, platform website, dan antarmuka responsif yang seamless di semua perangkat agar pengguna menemukan spot kafe dalam hitungan detik.",
-        image: "/images/founders/viky-fandreano.jpg",
+        image: "/images/founders/viky-fandreano.jpg?v=wc2",
     },
     {
         name: "Gozi Yuzakki Adli",
         role: "Bisnis Development",
         badge: "Partnership",
         desc: "Menjalin kemitraan dengan pemilik kedai kopi lokal Padang dan merumuskan ekosistem pertumbuhan Saranwak agar UMKM kopi Minang bertumbuh sehat bersama.",
-        image: "/images/founders/gozi-yuzakki-adli.jpg",
+        image: "/images/founders/gozi-yuzakki-adli.jpg?v=wc2",
     },
     {
         name: "Randika Junivan Putra",
         role: "Marketing & Partnership",
         badge: "Brand & Social",
         desc: "Mengelola narasi visual, identitas brand, liputan on-ground kedai kopi, dan engagement media sosial agar rekomendasi Saranwak selalu dekat dengan generasi muda Padang.",
-        image: "/images/founder-placeholder.png",
+        image: "/images/founders/randika-junivan-putra.jpg?v=wc2",
     },
 ];
 
@@ -102,21 +103,21 @@ const MOBILE_FOUNDERS = [
         role: "Fullstack Tech",
         badge: "Tech & UX",
         desc: "Merancang arsitektur sistem, platform website, dan antarmuka responsif yang seamless di semua perangkat.",
-        image: "/images/founders/viky-fandreano.jpg",
+        image: "/images/founders/viky-fandreano.jpg?v=wc2",
     },
     {
         name: "Gozi Yuzakki Adli",
         role: "Bisnis Development",
         badge: "Partnership",
         desc: "Menjalin kemitraan dengan pemilik kedai kopi lokal Padang dan merumuskan ekosistem pertumbuhan Saranwak.",
-        image: "/images/founders/gozi-yuzakki-adli.jpg",
+        image: "/images/founders/gozi-yuzakki-adli.jpg?v=wc2",
     },
     {
         name: "Randika Junivan Putra",
         role: "Marketing & Partnership",
         badge: "Brand & Social",
         desc: "Mengelola narasi visual, identitas brand, liputan on-ground kedai kopi, dan engagement skena kopi muda Padang.",
-        image: "/images/founder-placeholder.png",
+        image: "/images/founders/randika-junivan-putra.jpg?v=wc2",
     },
 ];
 
@@ -292,32 +293,7 @@ export default async function AboutPage() {
                     <p className="text-[12px] text-[#4e4540] mb-4">
                         Anak muda Minang yang memadukan kecintaan pada kopi, teknologi, dan eksplorasi sudut kota.
                     </p>
-                    <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-5 px-5 scrollbar-none">
-                        {MOBILE_FOUNDERS.map((founder) => (
-                            <div
-                                key={founder.name}
-                                className="w-[230px] shrink-0 snap-start flex flex-col justify-between bg-white p-3 rounded-2xl border border-[#E7E0D5] shadow-xs"
-                            >
-                                <div>
-                                    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#F4EFEB] mb-3">
-                                        <Image
-                                            src={founder.image}
-                                            alt={founder.name}
-                                            fill
-                                            className="object-cover object-top"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-70" />
-                                        <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[#19120D] backdrop-blur-md">
-                                            {founder.role}
-                                        </span>
-                                    </div>
-                                    <h3 className="text-[14px] text-[#0d0401] font-bold tracking-tight">{founder.name}</h3>
-                                    <p className="text-[11px] text-[#ac3311] font-semibold mt-0.5">{founder.badge}</p>
-                                    <p className="text-[11px] text-[#5c524b] mt-1.5 line-clamp-3 leading-relaxed">{founder.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <MobileFoundersGrid founders={MOBILE_FOUNDERS} />
                 </section>
 
                 {/* Kartu Ajakan & Mitra (Bento Banner Kolaborasi) */}
@@ -389,7 +365,7 @@ export default async function AboutPage() {
                         Kurasi independen kopi &amp; spot WFC Kota Padang. Dibuat dengan kecintaan pada seduhan jujur.
                     </p>
                     <span className="text-[10px] text-[#80756f] leading-tight">
-                        &copy; 2025 Saranwak Padang. Seluruh hak cipta dilindungi.
+                        &copy; {new Date().getFullYear()} Saranwak Padang. Seluruh hak cipta dilindungi.
                     </span>
                 </div>
             </div>

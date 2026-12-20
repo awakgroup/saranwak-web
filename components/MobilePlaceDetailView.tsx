@@ -155,7 +155,7 @@ export function MobilePlaceDetailView({
     return (
         <div className="flex flex-col min-h-screen bg-[#fbf9f5] text-[#1b1c1a] font-sans pb-28">
             {/* Top Fixed App Bar (Identical to Stitch 9618eb0c068645cdb436c263d4ef2a0b) */}
-            <header className="sticky top-0 w-full z-40 pt-safe bg-[#fbf9f5]/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(41,28,20,0.04)] border-b border-[#e4e2de]/60">
+            <header className="sticky top-0 w-full z-40 pt-safe bg-[#fbf9f5]/95 shadow-[0_1px_8px_rgba(41,28,20,0.04)] border-b border-[#e4e2de]/60">
                 <div className="h-14 px-3 flex items-center justify-between">
                     <button
                         type="button"
@@ -226,22 +226,24 @@ export function MobilePlaceDetailView({
                             onClick={(e) => e.stopPropagation()}
                             className="absolute bottom-3 left-4 right-4 flex items-center gap-2"
                         >
-                            {allPhotos.slice(0, 3).map((photo, i) => (
+                            {/* Reuse already-loaded hero cover as preview thumbnail so above-the-fold doesn't fetch extra 2MB+ gallery files */}
+                            {allPhotos[0] && (
                                 <button
-                                    key={i}
                                     type="button"
-                                    onClick={() => setSelectedPhotoIndex(i)}
+                                    onClick={() => setSelectedPhotoIndex(0)}
+                                    aria-label={`Lihat foto utama ${place.name}`}
                                     className="w-12 h-12 rounded-lg overflow-hidden ring-2 ring-white/80 shrink-0 relative active:scale-95 transition-transform cursor-pointer"
                                 >
                                     <Image
-                                        src={getSafePlaceImageUrl(photo.image_url)}
-                                        alt={photo.caption || place.name}
+                                        src={mainImageUrl}
+                                        alt={allPhotos[0].caption || place.name}
                                         fill
+                                        decoding="async"
                                         sizes="48px"
                                         className="object-cover"
                                     />
                                 </button>
-                            ))}
+                            )}
 
                             <button
                                 type="button"
@@ -250,10 +252,10 @@ export function MobilePlaceDetailView({
                                     if (el) el.scrollIntoView({ behavior: "smooth" });
                                     else setSelectedPhotoIndex(0);
                                 }}
-                                className="flex-1 h-12 rounded-lg bg-white/90 backdrop-blur-md px-2 flex items-center justify-center gap-1.5 text-[#0d0401] font-bold text-[12px] shadow-sm active:scale-95 transition-transform cursor-pointer"
+                                className="flex-1 h-12 rounded-lg bg-white/95 px-3 flex items-center justify-center gap-1.5 text-[#0d0401] font-bold text-[12px] shadow-sm active:scale-95 transition-transform cursor-pointer"
                             >
                                 <ImageIcon className="h-4 w-4 text-[#ac3311]" />
-                                <span>+{Math.max(1, allPhotos.length)} Foto Ruang</span>
+                                <span>Lihat {Math.max(1, allPhotos.length)} Foto Ruang</span>
                             </button>
                         </div>
                     </div>
@@ -426,9 +428,12 @@ export function MobilePlaceDetailView({
                                 className="col-span-2 relative aspect-[16/9] rounded-xl overflow-hidden bg-[#eae8e4] shadow-xs cursor-pointer active:scale-[0.99] transition-transform"
                             >
                                 <Image
-                                    src={getSafePlaceImageUrl(allPhotos[0].image_url)}
+                                    src={getSafePlaceImageUrl(allPhotos[0].image_url, { width: 640 })}
                                     alt={allPhotos[0].caption || place.name}
                                     fill
+                                    loading="lazy"
+                                    decoding="async"
+                                    fetchPriority="low"
                                     sizes="100vw"
                                     className="object-cover"
                                 />
@@ -448,9 +453,12 @@ export function MobilePlaceDetailView({
                                 className="relative aspect-square rounded-xl overflow-hidden bg-[#eae8e4] shadow-xs cursor-pointer active:scale-[0.99] transition-transform"
                             >
                                 <Image
-                                    src={getSafePlaceImageUrl(photo.image_url)}
+                                    src={getSafePlaceImageUrl(photo.image_url, { width: 320 })}
                                     alt={photo.caption || place.name}
                                     fill
+                                    loading="lazy"
+                                    decoding="async"
+                                    fetchPriority="low"
                                     sizes="50vw"
                                     className="object-cover"
                                 />
@@ -473,9 +481,12 @@ export function MobilePlaceDetailView({
                     {/* Mini Map Card */}
                     <div className="relative w-full h-44 rounded-xl overflow-hidden shadow-xs mb-3 bg-[#eae8e4]">
                         <Image
-                            src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80"
+                            src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=75&fm=webp"
                             alt="Map location preview"
                             fill
+                            loading="lazy"
+                            decoding="async"
+                            sizes="100vw"
                             className="object-cover opacity-80"
                         />
                         <div className="absolute inset-0 bg-[#0d0401]/10 pointer-events-none" />
@@ -573,7 +584,7 @@ export function MobilePlaceDetailView({
 
                         <div className="flex gap-3 overflow-x-auto px-4 snap-x snap-mandatory no-scrollbar pb-2">
                             {relatedPlaces.map((relPlace) => {
-                                const relImageUrl = getSafePlaceImageUrl(relPlace.image_url || relPlace.main_image_url);
+                                const relImageUrl = getSafePlaceImageUrl(relPlace.image_url || relPlace.main_image_url, { width: 320 });
                                 const relPrice = relPlace.price_range?.includes("15k")
                                     ? "Rp 15k"
                                     : relPlace.price_range?.includes("18k")
@@ -588,12 +599,15 @@ export function MobilePlaceDetailView({
                                     <Link
                                         key={relPlace.id}
                                         href={`/places/${relPlace.slug}`}
+                                        prefetch={false}
                                         className="snap-start shrink-0 w-[155px] h-[215px] rounded-2xl overflow-hidden relative shadow-xs flex flex-col justify-between p-3 group border border-white/10"
                                     >
                                         <Image
                                             src={relImageUrl}
                                             alt={relPlace.name}
                                             fill
+                                            loading="lazy"
+                                            decoding="async"
                                             sizes="160px"
                                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                                         />
@@ -628,26 +642,24 @@ export function MobilePlaceDetailView({
                 )}
             </main>
 
-            {/* Bottom Sticky Action Bar (Identical to Stitch 9618eb0c068645cdb436c263d4ef2a0b) */}
-            <aside className="fixed bottom-0 inset-x-0 z-40 bg-[#fbf9f5]/95 backdrop-blur-xl border-t border-[#e4e2de] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] pt-2 shadow-[0_-4px_24px_rgba(41,28,20,0.06)] md:hidden">
-                <div className="h-16 px-4 flex items-center gap-2.5 max-w-md mx-auto">
-                    {/* Bookmark Square Button */}
-                    <div className="h-12 w-12 flex items-center justify-center rounded-xl bg-white border border-[#e4e2de] shadow-xs shrink-0">
-                        <BookmarkButton
-                            place={place as unknown as Place}
-                            className="!h-10 !w-10 !bg-transparent !border-none !text-[#ac3311]"
-                        />
-                    </div>
+            {/* Bottom Sticky Action Bar */}
+            <aside className="fixed bottom-0 inset-x-0 z-40 bg-[#fbf9f5]/95 backdrop-blur-xl border-t border-[#e4e2de] pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] pt-2.5 shadow-[0_-6px_24px_rgba(41,28,20,0.06)] md:hidden">
+                <div className="px-4 flex items-center gap-2.5 max-w-md mx-auto">
+                    {/* Bookmark Button */}
+                    <BookmarkButton
+                        place={place as unknown as Place}
+                        className="!h-12 !w-12 !rounded-xl !bg-white !border !border-[#E4DDD3] !text-[#ac3311] !shadow-xs !backdrop-blur-none hover:!bg-[#FAF4ED] shrink-0"
+                    />
 
                     {/* Tombol Ajak Teman via WA */}
                     <a
                         href={whatsappShareUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="h-12 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-[#25D366] text-white font-bold text-[12px] shadow-xs transition-transform active:scale-95 shrink-0"
+                        className="h-12 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl bg-white border border-[#E4DDD3] text-[#19120D] hover:bg-[#FAF4ED] font-semibold text-[13px] shadow-xs transition-all active:scale-95 shrink-0"
                         title="Ajak Teman via WhatsApp"
                     >
-                        <Share2 className="h-4 w-4" />
+                        <Share2 className="h-4 w-4 text-[#1F5A4A] shrink-0" />
                         <span>Ajak Teman</span>
                     </a>
 
@@ -660,7 +672,7 @@ export function MobilePlaceDetailView({
                             placeName={place.name}
                             placeSlug={place.slug}
                             source="detail_page_mobile_sticky"
-                            className="flex-1 min-w-0 h-12 flex items-center justify-center gap-1.5 px-3 rounded-xl bg-[#ac3311] hover:bg-[#881f00] text-white font-bold text-[13px] transition-transform active:scale-[0.98] shadow-[0_4px_16px_rgba(172,51,17,0.25)]"
+                            className="flex-1 min-w-0 h-12 flex items-center justify-center gap-1.5 px-4 rounded-xl bg-[#ac3311] hover:bg-[#881f00] text-white font-bold text-[13px] transition-all active:scale-[0.98] shadow-[0_6px_18px_rgba(172,51,17,0.24)]"
                         >
                             <Navigation className="h-4 w-4 shrink-0" />
                             <span className="truncate">Petunjuk Arah</span>

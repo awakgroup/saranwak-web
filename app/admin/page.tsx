@@ -55,6 +55,7 @@ import {
     isValidGoogleMapsUrl,
     isValidImageUrl,
     isValidInstagramUrl,
+    validatePlaceP0,
     normalizeCharacteristics,
     parseOpeningHours,
     parsePriceRange,
@@ -622,6 +623,14 @@ export default function AdminPage() {
             return;
         }
 
+        const effectivePublished =
+            typeof publishOverride === "boolean" ? publishOverride : form.is_published;
+        const p0Error = validatePlaceP0(form, tags, effectivePublished);
+        if (p0Error) {
+            setErrorMessage(p0Error);
+            return;
+        }
+
         const invalidGalleryUrls = getInvalidGalleryImageUrls(form.photo_urls);
 
         if (invalidGalleryUrls.length > 0) {
@@ -754,7 +763,7 @@ export default function AdminPage() {
     }
 
     return (
-        <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#161311] text-[#E9E1DD] xl:flex">
+        <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#161311] text-[#E9E1DD] xl:flex">
             {/* Desktop Persistent Left Rail (SideNavBar) matching Stitch Desktop HTML */}
             <aside className="fixed top-0 left-0 z-40 hidden h-screen w-60 flex-col justify-between border-r border-[#444748] bg-[#1E1B19] p-4 xl:flex">
                 <div className="flex flex-col gap-6">

@@ -339,6 +339,16 @@ async function ensureHqSiteba(db: D1Database) {
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
     try {
+        const edgeCache = (caches as unknown as { default?: Cache }).default;
+        const cacheKey = new Request(context.request.url, { method: "GET" });
+
+        if (edgeCache) {
+            const cached = await edgeCache.match(cacheKey);
+            if (cached) {
+                return cached;
+            }
+        }
+
         await ensureBatAndArrow(context.env.DB);
         await ensureKamtumi(context.env.DB);
         await ensureKubik(context.env.DB);
@@ -462,10 +472,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             };
         });
 
-        return publicJson({
+        const response = publicJson({
             success: true,
             data,
         });
+
+        if (edgeCache) {
+            context.waitUntil(edgeCache.put(cacheKey, response.clone()));
+        }
+
+        return response;
     } catch (error) {
         console.error("GET /api/places error:", error);
 

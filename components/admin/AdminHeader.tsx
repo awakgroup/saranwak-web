@@ -34,7 +34,7 @@ export function AdminHeader({
             : "Pantau performa website, tempat paling banyak dilihat, dan klik penting untuk kebutuhan marketing.";
 
     return (
-        <header className="sticky top-0 z-30 w-full border-b border-[#444748]/30 bg-[#1E1B19] px-4 py-3 sm:px-5 xl:hidden">
+        <header className="sticky top-0 z-30 w-full border-b border-[#444748]/40 bg-[#1E1B19]/95 px-4 py-3 backdrop-blur-md sm:px-5 xl:hidden">
             <div className="flex min-w-0 items-center gap-3">
                 {showMobileBack && onMobileBack ? (
                     <button

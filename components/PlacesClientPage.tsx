@@ -50,7 +50,8 @@ import {
     getPlaceCoordinates,
 } from "@/lib/place-coordinates";
 import {
-    getPlacePriceBounds,
+    getAvailablePriceFilterOptions,
+    matchStartingPrice,
     placeFilterGroups,
     priceFilterOptions,
     type PriceFilterValue,
@@ -488,6 +489,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                         <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-1 overscroll-x-contain">
                             <Link
                                 href="/places/?category=coffee-shop"
+                                prefetch={false}
                                 scroll={false}
                                 className={`chip-filter shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-[12px] transition-all font-semibold shadow-xs ${
                                     selectedTags.length === 0 &&
@@ -532,6 +534,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                     <Link
                                         key={chip.tag}
                                         href={buildTagHref(effectiveParams, chip.tag)}
+                                        prefetch={false}
                                         scroll={false}
                                         className={`chip-filter shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[12px] transition-all font-semibold shadow-xs inline-flex items-center gap-1.5 ${
                                             active
@@ -637,10 +640,11 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                     {/* Background Cover Image with Atmospheric Soft Overlay */}
                     <div className="pointer-events-none absolute inset-0">
                         <Image
-                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2000&q=85"
+                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=75&fm=webp"
                             alt="Explore coffee shops in Padang"
                             fill
-                            priority
+                            loading="lazy"
+                            decoding="async"
                             sizes="(max-width: 1280px) 100vw, 1280px"
                             className="object-cover object-center brightness-[0.65] contrast-105"
                         />
@@ -827,9 +831,13 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                                 className="w-full cursor-pointer appearance-none border-none bg-transparent p-0 pr-5 text-xs font-bold text-[#19120D] outline-none focus:ring-0 sm:text-sm"
                                             >
                                                 <option value="all">Semua Harga</option>
-                                                <option value="under-20k">&lt; Rp 20k (Hemat)</option>
-                                                <option value="20k-40k">Rp 20k – 40k (Mid)</option>
-                                                <option value="above-40k">&gt; Rp 40k (Specialty)</option>
+                                                {getAvailablePriceFilterOptions(livePlacesData)
+                                                    .filter((opt) => opt.value !== "all")
+                                                    .map((opt) => (
+                                                        <option key={opt.value} value={opt.value}>
+                                                            {opt.label} ({opt.count})
+                                                        </option>
+                                                    ))}
                                             </select>
                                             <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#756A63]" />
                                         </div>
@@ -1049,6 +1057,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
 
                                         <div className="flex-1 overflow-y-auto px-5 py-4">
                                             <FilterContent
+                                                places={livePlacesData}
                                                 params={effectiveParams}
                                                 selectedTags={selectedTags}
                                                 selectedPrice={selectedPrice}
@@ -1099,6 +1108,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                 </div>
 
                                 <FilterContent
+                                    places={livePlacesData}
                                     params={effectiveParams}
                                     selectedTags={selectedTags}
                                     selectedPrice={selectedPrice}
@@ -1218,7 +1228,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                             Kurasi independen kopi &amp; spot WFC Kota Padang. Dibuat dengan kecintaan pada seduhan jujur.
                                         </p>
                                         <span className="text-[10px] text-[#80756f] leading-tight">
-                                            © 2025 Saranwak Padang. Seluruh hak cipta dilindungi.
+                                            © {new Date().getFullYear()} Saranwak Padang. Seluruh hak cipta dilindungi.
                                         </span>
                                     </div>
                                 </div>
@@ -1247,11 +1257,13 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
     );
 }
 function FilterContent({
+    places,
     params,
     selectedTags,
     selectedPrice,
     hasFilter,
 }: {
+    places: Place[];
     params: PageParams;
     selectedTags: string[];
     selectedPrice: PriceFilterValue;
@@ -1344,14 +1356,14 @@ function FilterContent({
                 </div>
             </div>
 
-            {/* Budget Section */}
+            {/* Harga Mulai Section */}
             <div className="border-t border-[#EBE5DC]/80 pt-5">
                 <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-[#FF5C35]">
-                    Range Budget
+                    Harga Mulai
                 </p>
 
                 <div className="grid gap-2">
-                    {priceFilterOptions.map((option) => {
+                    {getAvailablePriceFilterOptions(places).map((option) => {
                         const active = selectedPrice === option.value;
 
                         return (
@@ -1370,9 +1382,16 @@ function FilterContent({
                                 }`}
                             >
                                 <span>{option.label}</span>
-                                {active ? (
-                                    <Check className="h-3.5 w-3.5 shrink-0 text-[#FF5C35]" />
-                                ) : null}
+                                <span className="flex items-center gap-1.5">
+                                    {option.value !== "all" ? (
+                                        <span className={`text-[10px] font-semibold ${active ? "text-white/75" : "text-[#756A63]"}`}>
+                                            {option.count}
+                                        </span>
+                                    ) : null}
+                                    {active ? (
+                                        <Check className="h-3.5 w-3.5 shrink-0 text-[#FF5C35]" />
+                                    ) : null}
+                                </span>
                             </Link>
                         );
                     })}
@@ -1752,34 +1771,7 @@ function getPlaceTagKeys(place: Place) {
 }
 
 function matchPrice(place: Place, selectedPrice: PriceFilterValue) {
-    if (selectedPrice === "all") return true;
-
-    const { min: placeMin, max: placeMax } = getPlacePriceBounds(place);
-
-    if (!placeMin && !placeMax) return false;
-
-    if (selectedPrice === "under-20k") {
-        return placeMin > 0 && placeMin < 20000;
-    }
-
-    if (selectedPrice === "20k-40k") {
-        return rangeOverlaps(placeMin, placeMax, 20000, 40000);
-    }
-
-    if (selectedPrice === "above-40k") {
-        return placeMax > 40000;
-    }
-
-    return true;
-}
-
-function rangeOverlaps(
-    placeMin: number,
-    placeMax: number,
-    filterMin: number,
-    filterMax: number
-) {
-    return placeMin <= filterMax && placeMax >= filterMin;
+    return matchStartingPrice(place, selectedPrice);
 }
 
 function getPlaceTags(place: Place): TagItem[] {

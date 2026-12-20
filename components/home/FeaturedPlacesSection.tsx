@@ -134,6 +134,7 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                             {/* Accessible Link overlay for crawlers & keyboard navigation */}
                             <Link
                                 href={`/places/${place.slug}`}
+                                prefetch={false}
                                 className="absolute inset-0 z-10"
                                 aria-label={`Buka detail ${place.name}`}
                             />
@@ -143,7 +144,8 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                                 src={imageUrl}
                                 alt={place.name}
                                 fill
-                                priority={index === 0}
+                                loading="lazy"
+                                decoding="async"
                                 onError={() =>
                                     setFailedIds((prev) => ({ ...prev, [place.id]: true }))
                                 }
