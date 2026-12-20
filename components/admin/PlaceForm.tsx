@@ -88,6 +88,7 @@ export function PlaceForm({
 }: PlaceFormProps) {
     const [uploadingMain, setUploadingMain] = useState(false);
     const [uploadingGallery, setUploadingGallery] = useState(false);
+    const [galleryProgress, setGalleryProgress] = useState("");
     const [uploadError, setUploadError] = useState("");
     const [isCharacteristicsOpen, setIsCharacteristicsOpen] = useState(false);
     const mainFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -96,11 +97,11 @@ export function PlaceForm({
     const previewPhotoUrls = getPreviewUrls(form.photo_urls);
 
     const mainImagePreviewUrl = form.image_url.trim()
-        ? getSafePlaceImageUrl(form.image_url)
+        ? getSafePlaceImageUrl(form.image_url, { width: 480 })
         : "";
 
     const galleryPreviewUrls = previewPhotoUrls.map((url) =>
-        getSafePlaceImageUrl(url)
+        getSafePlaceImageUrl(url, { width: 320 })
     );
 
     async function handleMainFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -139,21 +140,23 @@ export function PlaceForm({
             }
 
             const targetFiles = files.slice(0, availableSlots);
-            const uploadedUrls: string[] = [];
+            let runningUrls = [...currentUrls];
 
-            for (const file of targetFiles) {
-                const url = await uploadAdminPhoto(file, form.slug || form.name);
-                uploadedUrls.push(url);
+            for (let i = 0; i < targetFiles.length; i += 1) {
+                setGalleryProgress(`${i + 1}/${targetFiles.length}`);
+                // Yield a frame so browser UI stays responsive between heavy files
+                await new Promise((resolve) => setTimeout(resolve, 0));
+                const url = await uploadAdminPhoto(targetFiles[i], form.slug || form.name);
+                runningUrls = [...runningUrls, url].slice(0, 6);
+                updateField("photo_urls", runningUrls.length > 0 ? runningUrls : [""]);
             }
-
-            const merged = [...currentUrls, ...uploadedUrls].slice(0, 6);
-            updateField("photo_urls", merged.length > 0 ? merged : [""]);
         } catch (err) {
             setUploadError(
                 err instanceof Error ? err.message : "Gagal mengunggah foto galeri."
             );
         } finally {
             setUploadingGallery(false);
+            setGalleryProgress("");
         }
     }
 
@@ -591,6 +594,8 @@ export function PlaceForm({
                             <img
                                 src={mainImagePreviewUrl}
                                 alt="Preview image utama"
+                                loading="lazy"
+                                decoding="async"
                                 className="h-48 w-full object-cover"
                                 referrerPolicy="no-referrer"
                             />
@@ -642,7 +647,7 @@ export function PlaceForm({
                                 {uploadingGallery ? (
                                     <>
                                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                        <span>Mengunggah...</span>
+                                        <span>Mengunggah{galleryProgress ? ` ${galleryProgress}` : "..."}</span>
                                     </>
                                 ) : (
                                     <>
@@ -715,6 +720,8 @@ export function PlaceForm({
                                         <img
                                             src={url}
                                             alt={`Preview gallery ${index + 1}`}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="h-32 w-full object-cover"
                                             referrerPolicy="no-referrer"
                                         />
