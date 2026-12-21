@@ -16,6 +16,7 @@ import {
     Download,
     Search,
     Dices,
+    X,
 } from "lucide-react";
 import { useSavedPlaces } from "@/lib/saved-places";
 
@@ -48,6 +49,7 @@ export function Navbar() {
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isRandomOpen, setIsRandomOpen] = useState(false);
     const [isStandalone, setIsStandalone] = useState(false);
+    const [installPillDismissed, setInstallPillDismissed] = useState(false);
 
     // Global keyboard shortcut: Cmd+K / Ctrl+K untuk membuka Quick Search
     useEffect(() => {
@@ -74,6 +76,9 @@ export function Navbar() {
                 window.matchMedia("(display-mode: standalone)").matches ||
                 (window.navigator as unknown as { standalone?: boolean }).standalone === true;
             setIsStandalone(Boolean(standalone));
+            setInstallPillDismissed(
+                localStorage.getItem("saranwak_install_pill_dismissed") === "1"
+            );
 
             window.addEventListener("popstate", checkMap);
             return () => window.removeEventListener("popstate", checkMap);
@@ -295,9 +300,9 @@ export function Navbar() {
             </header>
 
             {/* Floating Install App Pill */}
-            {!isPlaceDetailPage && !isStandalone && (
+            {!isPlaceDetailPage && !isStandalone && !installPillDismissed && (
                 <div
-                    className="fixed right-3.5 z-40 block md:hidden transition-all duration-300"
+                    className="fixed right-3.5 z-40 flex items-center gap-1 rounded-full bg-[#291c14] text-[#ffdbd1] shadow-[0_8px_20px_rgba(41,28,20,0.25)] border border-[#ffdbd1]/30 py-1.5 pl-3 pr-1.5 md:hidden transition-all duration-300"
                     style={{ bottom: "calc(4.25rem + env(safe-area-inset-bottom, 0px))" }}
                 >
                     <button
@@ -308,13 +313,27 @@ export function Navbar() {
                             }
                         }}
                         aria-label="Pasang Aplikasi Saranwak"
-                        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#291c14] hover:bg-[#0d0401] text-[#ffdbd1] shadow-[0_8px_20px_rgba(41,28,20,0.25)] border border-[#ffdbd1]/30 transition-all duration-200 active:scale-95 group cursor-pointer backdrop-blur-md"
+                        className="inline-flex items-center gap-1.5 active:scale-95 group cursor-pointer"
                     >
                         <Download className="h-3.5 w-3.5 text-[#ffdbd1] group-hover:scale-110 transition-transform" />
                         <span className="text-[11px] font-semibold text-[#ffdbd1] tracking-wide whitespace-nowrap">
                             Install App
                         </span>
-                        <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#ac3311] border-2 border-[#FAF7F2] animate-pulse" />
+                    </button>
+                    <button
+                        type="button"
+                        aria-label="Tutup tombol Install App"
+                        onClick={() => {
+                            setInstallPillDismissed(true);
+                            try {
+                                localStorage.setItem("saranwak_install_pill_dismissed", "1");
+                            } catch {
+                                // Ignore storage errors
+                            }
+                        }}
+                        className="ml-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white/10 text-[#ffdbd1]/80 hover:bg-white/20 hover:text-white cursor-pointer"
+                    >
+                        <X className="h-3 w-3" />
                     </button>
                 </div>
             )}
@@ -352,11 +371,14 @@ export function Navbar() {
                         <Link
                             href="/map"
                             aria-label="Peta Spot Ngopi Padang"
-                            className="relative -top-2.5 px-1 group transition-transform active:scale-95 flex items-center justify-center"
+                            className={`relative -top-1.5 px-1 group transition-transform active:scale-95 flex flex-col items-center justify-center ${
+                                isMapView ? "text-[#ac3311] font-bold" : "text-[#756A63]"
+                            }`}
                         >
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ac3311] text-white ring-4 ring-[#FAF7F2] shadow-md transition-all group-hover:scale-105">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ac3311] text-white ring-4 ring-[#FAF7F2] shadow-md transition-all group-hover:scale-105">
                                 <MapPin className="h-5 w-5 text-white" strokeWidth={2.5} />
                             </div>
+                            <span className="text-[10px] mt-0.5 font-semibold">Peta</span>
                         </Link>
 
                         {/* 4. Tersimpan */}

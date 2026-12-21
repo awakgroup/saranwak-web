@@ -160,7 +160,13 @@ export function MobilePlaceDetailView({
                     <button
                         type="button"
                         aria-label="Kembali"
-                        onClick={() => router.back()}
+                        onClick={() => {
+                            if (typeof window !== "undefined" && window.history.length > 1) {
+                                router.back();
+                            } else {
+                                router.push("/places?category=coffee-shop");
+                            }
+                        }}
                         className="w-10 h-10 flex items-center justify-center rounded-full text-[#1b1c1a] hover:bg-[#eae8e4] transition-colors active:scale-95 shrink-0 cursor-pointer"
                     >
                         <ArrowLeft className="h-5 w-5" />
@@ -172,23 +178,14 @@ export function MobilePlaceDetailView({
                         </h1>
                     </div>
 
-                    <div className="flex items-center gap-1 shrink-0">
-                        <button
-                            type="button"
-                            aria-label="Bagikan"
-                            onClick={handleShare}
-                            className="w-10 h-10 flex items-center justify-center rounded-full text-[#4e4540] hover:text-[#0d0401] hover:bg-[#eae8e4] transition-colors active:scale-95 cursor-pointer"
-                        >
-                            <Share2 className="h-5 w-5" />
-                        </button>
-
-                        <div className="w-10 h-10 flex items-center justify-center">
-                            <BookmarkButton
-                                place={place as unknown as Place}
-                                className="!h-9 !w-9 !bg-transparent !border-none !text-[#4e4540] hover:!text-[#ac3311]"
-                            />
-                        </div>
-                    </div>
+                    <button
+                        type="button"
+                        aria-label="Bagikan"
+                        onClick={handleShare}
+                        className="w-10 h-10 flex items-center justify-center rounded-full text-[#4e4540] hover:text-[#0d0401] hover:bg-[#eae8e4] transition-colors active:scale-95 shrink-0 cursor-pointer"
+                    >
+                        <Share2 className="h-5 w-5" />
+                    </button>
                 </div>
             </header>
 
