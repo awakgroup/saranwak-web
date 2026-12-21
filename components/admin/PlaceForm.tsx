@@ -2,8 +2,11 @@
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import {
+    ArrowDown,
+    ArrowUp,
     Check,
     ChevronDown,
+    ExternalLink,
     FileEdit,
     ImagePlus,
     Info,
@@ -11,6 +14,7 @@ import {
     MapPin,
     SlidersHorizontal,
     Sparkles,
+    Star,
     Store,
     Upload,
 } from "lucide-react";
@@ -104,6 +108,20 @@ export function PlaceForm({
         getSafePlaceImageUrl(url, { width: 320 })
     );
 
+    function handleMoveGalleryPhoto(index: number, direction: -1 | 1) {
+        const targetIndex = index + direction;
+        if (targetIndex < 0 || targetIndex >= previewPhotoUrls.length) return;
+        const reordered = [...previewPhotoUrls];
+        const [moved] = reordered.splice(index, 1);
+        reordered.splice(targetIndex, 0, moved);
+        updateField("photo_urls", reordered.length > 0 ? reordered : [""]);
+    }
+
+    function handleSetAsCover(url: string) {
+        if (!url.trim()) return;
+        updateField("image_url", url.trim());
+    }
+
     async function handleMainFileChange(event: ChangeEvent<HTMLInputElement>) {
         const file = event.target.files?.[0];
         event.target.value = "";
@@ -187,12 +205,25 @@ export function PlaceForm({
             ) : null}
 
             {isEditMode ? (
-                <div className="flex items-center justify-between rounded-xl border border-[#FFB4A3]/30 bg-[#B52701]/20 px-3.5 py-2.5 text-xs font-semibold text-[#FFB4A3] xl:hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FFB4A3]/30 bg-[#B52701]/20 px-3.5 py-2.5 text-xs font-semibold text-[#FFB4A3]">
                     <div className="flex min-w-0 items-center gap-2">
                         <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#FFB4A3]" />
                         <span className="truncate">Mode edit: {form.name}</span>
                     </div>
-                    <FileEdit className="h-4 w-4 shrink-0 text-[#FFB4A3]" />
+                    <div className="flex items-center gap-2 shrink-0">
+                        {form.slug.trim() ? (
+                            <a
+                                href={`/places/${form.slug.trim()}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 rounded-full border border-[#FFB4A3]/40 bg-[#161311]/70 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-white hover:text-[#161311]"
+                            >
+                                <span>Lihat di Web</span>
+                                <ExternalLink className="h-3 w-3" />
+                            </a>
+                        ) : null}
+                        <FileEdit className="h-4 w-4 shrink-0 text-[#FFB4A3] xl:hidden" />
+                    </div>
                 </div>
             ) : (
                 <div className="flex items-center xl:hidden">
@@ -712,27 +743,67 @@ export function PlaceForm({
 
                         {galleryPreviewUrls.length > 0 ? (
                             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                                {galleryPreviewUrls.map((url, index) => (
-                                    <div
-                                        key={`${previewPhotoUrls[index]}-${index}`}
-                                        className="overflow-hidden rounded-2xl border border-white/10 bg-neutral-900"
-                                    >
-                                        <img
-                                            src={url}
-                                            alt={`Preview gallery ${index + 1}`}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="h-32 w-full object-cover"
-                                            referrerPolicy="no-referrer"
-                                        />
+                                {galleryPreviewUrls.map((url, index) => {
+                                    const rawUrl = previewPhotoUrls[index];
+                                    const isCurrentCover = form.image_url.trim() === rawUrl;
 
-                                        <div className="px-3 py-2">
-                                            <p className="truncate text-xs font-bold text-neutral-400">
-                                                Foto {index + 1}
-                                            </p>
+                                    return (
+                                        <div
+                                            key={`${rawUrl}-${index}`}
+                                            className="overflow-hidden rounded-2xl border border-white/10 bg-neutral-900"
+                                        >
+                                            <img
+                                                src={url}
+                                                alt={`Preview gallery ${index + 1}`}
+                                                loading="lazy"
+                                                decoding="async"
+                                                className="h-32 w-full object-cover"
+                                                referrerPolicy="no-referrer"
+                                            />
+
+                                            <div className="flex items-center justify-between gap-2 px-3 py-2">
+                                                <p className="truncate text-xs font-bold text-neutral-400">
+                                                    Foto {index + 1}
+                                                </p>
+
+                                                <div className="flex items-center gap-1 shrink-0">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleMoveGalleryPhoto(index, -1)}
+                                                        disabled={index === 0}
+                                                        aria-label={`Geser Foto ${index + 1} ke atas`}
+                                                        className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/5 text-neutral-300 transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                                                    >
+                                                        <ArrowUp className="h-3 w-3" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleMoveGalleryPhoto(index, 1)}
+                                                        disabled={index === previewPhotoUrls.length - 1}
+                                                        aria-label={`Geser Foto ${index + 1} ke bawah`}
+                                                        className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/5 text-neutral-300 transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                                                    >
+                                                        <ArrowDown className="h-3 w-3" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleSetAsCover(rawUrl)}
+                                                        disabled={isCurrentCover}
+                                                        title={isCurrentCover ? "Sudah jadi cover utama" : "Jadikan foto cover utama"}
+                                                        className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold transition ${
+                                                            isCurrentCover
+                                                                ? "bg-emerald-500/20 text-emerald-300 cursor-default"
+                                                                : "border border-white/15 bg-white/10 text-white hover:bg-white hover:text-black cursor-pointer"
+                                                        }`}
+                                                    >
+                                                        <Star className={`h-2.5 w-2.5 ${isCurrentCover ? "fill-current" : ""}`} />
+                                                        <span>{isCurrentCover ? "Cover" : "Jadikan Cover"}</span>
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                ))}
+                                    );
+                                })}
                             </div>
                         ) : (
                             <div className="flex h-32 items-center justify-center rounded-2xl border border-dashed border-white/10 px-5 text-center text-sm font-bold text-neutral-500">

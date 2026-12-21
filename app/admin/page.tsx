@@ -790,9 +790,21 @@ export default function AdminPage() {
                 throw new Error(result.message || "Gagal menyimpan tempat.");
             }
 
+            const savedSlug = (form.slug || generateSlug(form.name)).trim();
             const successMsg = result.message || "Data berhasil disimpan.";
             setMessage(successMsg);
-            toast.success(successMsg);
+            toast.success(
+                successMsg,
+                savedSlug
+                    ? {
+                          action: {
+                              label: "Lihat di Web",
+                              onClick: () =>
+                                  window.open(`/places/${savedSlug}`, "_blank", "noopener,noreferrer"),
+                          },
+                      }
+                    : undefined
+            );
 
             if (typeof window !== "undefined") {
                 localStorage.removeItem(ADMIN_DRAFT_STORAGE_KEY);
@@ -804,6 +816,10 @@ export default function AdminPage() {
             }));
 
             setIsSlugManuallyEdited(false);
+            setMobileSection("list");
+            if (typeof window !== "undefined") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
 
             await loadMeta();
             router.refresh();
