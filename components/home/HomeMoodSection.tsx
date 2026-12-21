@@ -64,9 +64,6 @@ export function HomeMoodSection() {
         <section className="px-4 pt-3 pb-2 sm:px-0 sm:pt-0 sm:pb-0">
             <div className="flex items-end justify-between gap-3 mb-3 sm:mb-4">
                 <div>
-                    <span className="block text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-[#C8784A]">
-                        PINTU MOOD &amp; PENOLONG KEPUTUSAN
-                    </span>
                     <h2 className="font-sans text-[17px] sm:text-2xl font-extrabold tracking-tight text-[#19120D]">
                         Mau ngapain hari ini?
                     </h2>
@@ -90,7 +87,7 @@ export function HomeMoodSection() {
                             key={mood.label}
                             href={mood.href}
                             prefetch={false}
-                            className="group flex min-w-[132px] shrink-0 items-center gap-2.5 rounded-2xl border border-[#EBE5DC] bg-white p-3 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#FF5C35]/50 hover:shadow-sm sm:min-w-0 sm:flex-col sm:items-start sm:p-4"
+                            className="group flex min-w-[132px] shrink-0 items-center gap-2.5 rounded-2xl border border-[#EBE5DC] bg-white p-3 shadow-2xs transition-[transform,border-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:border-[#FF5C35]/50 hover:shadow-sm sm:min-w-0 sm:flex-col sm:items-start sm:p-4"
                         >
                             <div
                                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-105 sm:h-10 sm:w-10 ${mood.accent}`}

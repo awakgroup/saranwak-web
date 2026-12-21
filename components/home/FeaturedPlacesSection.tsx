@@ -82,18 +82,11 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
             {/* Header matching Stitch Landing Page & Mobile */}
             <div className="px-4 sm:px-0 mb-3 flex items-center justify-between sm:mb-8 sm:items-end">
                 <div>
-                    <div className="mb-1 flex items-center gap-1.5 sm:gap-2">
-                        <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FF5C35]">
-                            POPULAR DESTINATIONS
-                        </span>
-                        <span className="text-xs">☕</span>
-                    </div>
-
                     <h2 className="font-sans text-[20px] sm:text-3xl font-extrabold tracking-tight text-[#0d0401] sm:text-[#19120D]">
                         Rekomendasi
                     </h2>
                     <p className="mt-0.5 hidden sm:block text-xs text-[#756A63] sm:text-sm">
-                        Handpicked coffee shops di Padang dengan suasana kondusif dan rasa teruji.
+                        Pilihan coffee shop di Padang dengan suasana kondusif dan rasa teruji.
                     </p>
                 </div>
 
@@ -126,7 +119,7 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                     return (
                         <article
                             key={place.id}
-                            className="group relative flex h-[215px] w-[155px] shrink-0 snap-start cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0d0401] p-3 text-white shadow-sm transition-all duration-300 hover:border-[#FF5C35]/50 active:scale-[0.98] sm:h-96 sm:w-auto sm:rounded-3xl sm:p-5 sm:shadow-bento"
+                            className="group relative flex h-[215px] w-[155px] shrink-0 snap-start cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0d0401] p-3 text-white shadow-sm transition-[transform,border-color] duration-150 ease-out hover:border-[#FF5C35]/50 active:scale-[0.98] sm:h-96 sm:w-auto sm:rounded-3xl sm:p-5 sm:shadow-bento"
                         >
                             {/* Accessible Link overlay for crawlers & keyboard navigation */}
                             <Link

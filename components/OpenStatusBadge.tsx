@@ -56,7 +56,7 @@ export function OpenStatusBadge({
                         className,
                     ].join(" ")}
                 >
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
                     <span>Buka</span>
                 </span>
             );

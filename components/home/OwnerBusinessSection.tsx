@@ -1,4 +1,4 @@
-import { Megaphone, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const WHATSAPP_NUMBER = "6281932097214";
 const registerCafeUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -14,11 +14,6 @@ export function OwnerBusinessSection() {
                 <div className="pointer-events-none absolute -bottom-28 -right-20 h-64 w-64 rounded-full bg-[#FDBA74]/15 blur-3xl" />
 
                 <div className="relative z-10 max-w-xl text-center md:text-left">
-                    <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#FF5C35]/40 bg-[#FF5C35]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FDBA74] sm:text-xs">
-                        <Megaphone className="h-3 w-3 text-[#FF5C35]" />
-                        <span>KHUSUS PEMILIK KAFE</span>
-                    </div>
-
                     <h2 className="font-sans text-base sm:text-3xl font-extrabold leading-tight text-white">
                         Punya Coffee Shop di Padang? Daftarkan Spot Kamu.
                     </h2>
@@ -34,7 +29,7 @@ export function OwnerBusinessSection() {
                         href={registerCafeUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex w-full md:w-auto justify-center items-center gap-2 rounded-xl sm:rounded-2xl bg-[#FF5C35] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#D8431F] active:scale-95 sm:px-7 sm:py-3.5 sm:text-sm"
+                        className="inline-flex w-full md:w-auto justify-center items-center gap-2 rounded-xl sm:rounded-2xl bg-[#FF5C35] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-[transform,background-color] duration-150 ease-out hover:bg-[#D8431F] active:scale-[0.97] sm:px-7 sm:py-3.5 sm:text-sm"
                     >
                         <span>Daftarkan Sekarang</span>
                         <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />

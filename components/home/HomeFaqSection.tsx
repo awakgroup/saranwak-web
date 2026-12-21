@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { HOME_FAQS, type FaqItem } from "@/lib/faq-data";
 
 export type { FaqItem };
@@ -25,14 +25,9 @@ export function HomeFaqSection() {
 
             <div className="relative">
                 <div className="max-w-2xl">
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E7D8C8] bg-white/80 px-3 py-1 text-[9.5px] font-black uppercase tracking-[0.15em] text-[#C8784A] shadow-xs sm:px-4 sm:py-2 sm:text-xs">
-                        <HelpCircle className="h-3 w-3 text-[#C8784A] sm:h-3.5 sm:w-3.5" />
-                        Pertanyaan Umum
-                    </div>
-
                     <h2
                         id="faq-heading"
-                        className="mt-2.5 font-serif text-xl font-bold leading-tight tracking-[-0.02em] text-[#201813] sm:mt-4 sm:text-4xl lg:text-[42px]"
+                        className="font-serif text-xl font-bold leading-tight tracking-[-0.02em] text-[#201813] sm:text-4xl lg:text-[42px]"
                     >
                         Tanya Jawab Seputar Saranwak
                     </h2>
