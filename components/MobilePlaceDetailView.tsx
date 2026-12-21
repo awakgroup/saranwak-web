@@ -354,7 +354,7 @@ export function MobilePlaceDetailView({
                             Kesiapan Kerja (WFC)
                         </h2>
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold">
-                            Terverifikasi 100%
+                            Catatan Fasilitas
                         </span>
                     </div>
 
@@ -725,43 +725,76 @@ function getWfcChecklist(
     tags: Tag[],
     characteristics: Characteristic[]
 ) {
+    const tagSlugs = new Set(tags.map((t) => t.slug.toLowerCase()));
     const text = [
         place.name,
         place.short_description || "",
         place.description || "",
         ...characteristics.map((c) => `${c.title} ${c.description}`),
         ...tags.map((t) => t.name),
-    ].join(" ").toLowerCase();
+    ]
+        .join(" ")
+        .toLowerCase();
+
+    const hasWifi = tagSlugs.has("wifi") || text.includes("wifi");
+    const hasColokan = tagSlugs.has("colokan") || text.includes("colokan");
+    const isTenang = tagSlugs.has("tenang");
+    const isRame = tagSlugs.has("rame");
+    const hasOutdoor = tagSlugs.has("outdoor");
+    const hasIndoorSmoking = tagSlugs.has("indoor-smoking");
+    const hasSmokingArea = tagSlugs.has("smoking-area");
+    const hasMusholla =
+        tagSlugs.has("musholla") ||
+        text.includes("musholla") ||
+        text.includes("musala");
+    const hasParkir =
+        tagSlugs.has("parkir-mobil") || text.includes("parkir");
 
     return [
         {
-            title: "Wi-Fi Cepat",
-            subtitle: text.includes("wifi") ? "Tersedia akses Wi-Fi stabil untuk kerja & nugas" : "Akses internet terverifikasi lancar",
+            title: "Wi-Fi",
+            subtitle: hasWifi
+                ? "Tersedia akses Wi-Fi di area kedai"
+                : "Belum ada catatan Wi-Fi di data kedai",
             icon: <Wifi className="h-5 w-5" />,
         },
         {
-            title: "Stopkontak & Port USB",
-            subtitle: text.includes("colokan") ? "Tersedia di meja indoor & semi-outdoor" : "Colokan mudah dijangkau pengunjung",
+            title: "Stopkontak",
+            subtitle: hasColokan
+                ? "Tersedia colokan listrik untuk laptop & HP"
+                : "Belum ada catatan ketersediaan colokan",
             icon: <Zap className="h-5 w-5" />,
         },
         {
-            title: "Suasana Fokus & Akustik",
-            subtitle: text.includes("tenang") ? "Kondusif, musik ambient low-tempo" : "Kondusif untuk konsentrasi & meeting",
+            title: "Suasana & Kebisingan",
+            subtitle: isTenang
+                ? "Cenderung tenang dan kondusif buat fokus"
+                : isRame
+                ? "Suasana cenderung hidup dan ramai, pas buat ngobrol"
+                : "Suasana standar kedai kopi lokal",
             icon: <Volume2 className="h-5 w-5" />,
         },
         {
             title: "Zonasi Merokok",
-            subtitle: text.includes("outdoor") ? "Terpisah (Smoking Indoor AC & Garden)" : "Zonasi nyaman untuk perokok & non-perokok",
+            subtitle: hasIndoorSmoking
+                ? "Ada area indoor smoking terpisah"
+                : hasOutdoor || hasSmokingArea
+                ? "Area merokok tersedia di bagian outdoor / smoking area"
+                : "Belum ada catatan zonasi merokok",
             icon: <Cigarette className="h-5 w-5" />,
         },
         {
-            title: "Musholla Nyaman",
-            subtitle: text.includes("musholla") ? "Tersedia, bersih & wudhu terpisah" : "Fasilitas ibadah lengkap & terawat",
+            title: "Musholla",
+            subtitle: hasMusholla
+                ? "Tersedia fasilitas musholla di area kedai"
+                : "Belum tersedia / belum tercatat di data kedai",
             icon: <Building2 className="h-5 w-5" />,
         },
         {
-            title: "Kapasitas Parkir",
-            subtitle: text.includes("parkir") ? "Luas (Mobil & Motor aman berkanopi)" : "Area parkir motor & mobil memadai",
+            title: "Parkir",
+            subtitle: hasParkir
+                ? "Area parkir tersedia di sekitar kedai"
+                : "Info kapasitas parkir belum tercatat",
             icon: <Car className="h-5 w-5" />,
         },
     ];
