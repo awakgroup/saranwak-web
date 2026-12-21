@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
     Laptop,
     Heart,
@@ -12,7 +13,11 @@ import {
     Sparkles,
     ArrowRight,
 } from "lucide-react";
-import { RandomPlaceModal } from "@/components/RandomPlaceModal";
+
+const RandomPlaceModal = dynamic(
+    () => import("@/components/RandomPlaceModal").then((mod) => mod.RandomPlaceModal),
+    { ssr: false }
+);
 
 const MOOD_DOORS = [
     {
@@ -149,10 +154,12 @@ export function HomeMoodSection() {
                 </Link>
             </div>
 
-            <RandomPlaceModal
-                isOpen={isRandomOpen}
-                onClose={() => setIsRandomOpen(false)}
-            />
+            {isRandomOpen && (
+                <RandomPlaceModal
+                    isOpen={isRandomOpen}
+                    onClose={() => setIsRandomOpen(false)}
+                />
+            )}
         </section>
     );
 }

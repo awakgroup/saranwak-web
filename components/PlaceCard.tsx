@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import {
     Bookmark,
     Star,
@@ -51,7 +50,6 @@ type HighlightItem = {
 };
 
 export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
-    const router = useRouter();
     const { isPlaceSaved } = useSavedPlaces();
     const isSaved = isPlaceSaved(place.slug);
     const [imgError, setImgError] = useState(false);
@@ -67,7 +65,6 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
 
     return (
         <article
-            onClick={() => router.push(detailHref)}
             className="group relative flex h-[270px] sm:h-[380px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0d0401] p-4 sm:p-5 text-white shadow-xs sm:shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-[#ac3311]/50 hover:shadow-xl active:scale-[0.99]"
         >
             {/* Full Card Clickable Link */}

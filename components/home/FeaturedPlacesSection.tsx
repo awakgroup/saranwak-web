@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, Bookmark, Star } from "lucide-react";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
 import { getStartingPriceLabel } from "@/lib/place-filters";
@@ -17,7 +16,6 @@ type FeaturedPlacesSectionProps = {
 };
 
 export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
-    const router = useRouter();
     const { isPlaceSaved } = useSavedPlaces();
     const [displayPlaces, setDisplayPlaces] = useState<Place[]>(() => places.slice(0, 4));
     const [activeSlide, setActiveSlide] = useState(0);
@@ -128,7 +126,6 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                     return (
                         <article
                             key={place.id}
-                            onClick={() => router.push(`/places/${place.slug}`)}
                             className="group relative flex h-[215px] w-[155px] shrink-0 snap-start cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0d0401] p-3 text-white shadow-sm transition-all duration-300 hover:border-[#FF5C35]/50 active:scale-[0.98] sm:h-96 sm:w-auto sm:rounded-3xl sm:p-5 sm:shadow-bento"
                         >
                             {/* Accessible Link overlay for crawlers & keyboard navigation */}
