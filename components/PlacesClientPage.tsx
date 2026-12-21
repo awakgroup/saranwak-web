@@ -1035,7 +1035,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                         <div className="flex items-center justify-between border-b border-[#E7D8C8] px-5 py-4">
                                             <div>
                                                 <DialogTitle className="text-base font-extrabold text-[#201813]">
-                                                    Filter Kurasi
+                                                    Filter Tempat
                                                 </DialogTitle>
                                                 <DialogDescription>
                                                     Sesuaikan kawasan, budget, dan fasilitas

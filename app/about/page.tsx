@@ -569,7 +569,7 @@ export default async function AboutPage() {
                                 </h3>
                                 <p className="text-xs leading-relaxed text-[#756A63] sm:text-[13px]">
                                     Verifikasi langsung ketersediaan mushola bersih untuk ibadah, stopkontak memadai
-                                    di setiap meja, Wi-Fi kencang, serta pemisahan area smoking dan indoor ber-AC.
+                                    di setiap meja, akses Wi-Fi, serta pemisahan area smoking dan indoor ber-AC.
                                 </p>
                             </div>
                             <div className="mt-4 flex items-center gap-1.5 border-t border-[#F0EAE1] pt-3 text-xs font-bold uppercase tracking-wider text-[#FF5C35] sm:mt-5 sm:pt-4">

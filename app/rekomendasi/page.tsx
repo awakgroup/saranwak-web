@@ -64,7 +64,7 @@ const quickFilters = [
     {
         emoji: "💻",
         label: "Nugas & WFC Produktif",
-        description: "Wi-Fi kencang, stopkontak melimpah, dan meja kerja ergonomis.",
+        description: "Tersedia Wi-Fi, colokan listrik, dan meja yang nyaman buat buka laptop.",
         tagBadge: "Work From Cafe",
         href: "/rekomendasi/nugas-wfc/",
     },

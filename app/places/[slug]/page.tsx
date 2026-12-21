@@ -1569,10 +1569,7 @@ function makeSeoDescription(place: PlaceDetail, tags: Tag[] = []) {
 }
 
 function makeQuickSummary(place: PlaceDetail, tags: Tag[]) {
-    const activityTags = getActivityTagNames(tags);
-    const facilityTags = getTagNamesByType(tags, "facility");
     const areaText = place.area || place.city || "Padang";
-    const hours = (place.opening_hours || "").trim();
 
     let firstCharDesc = "";
     if (Array.isArray(place.characteristics) && place.characteristics.length > 0) {
@@ -1583,27 +1580,20 @@ function makeQuickSummary(place: PlaceDetail, tags: Tag[]) {
                 : firstChar?.description?.trim() || "";
     }
 
-    const coreNote =
-        place.short_description?.trim() ||
-        firstCharDesc ||
-        `${place.name} di kawasan ${areaText} cocok buat kamu yang lagi cari suasana baru di Padang.`;
-
-    // Pick one contextual tip without repeating the same 4-slot tail on every place
-    let tip = "";
-    if (/0[1-4]\.00|0[1-4]:00|24\s*jam/i.test(hours)) {
-        tip = `Enaknya, di sini buka sampai larut (${hours}), jadi aman kalau butuh spot begadang atau ngobrol malam.`;
-    } else if (facilityTags.includes("WiFi") && facilityTags.includes("Colokan")) {
-        tip =
-            activityTags.length > 0
-                ? `Sudah ada Wi-Fi dan colokan, paling masuk akal buat ${activityTags.slice(0, 2).join(" atau ")}.`
-                : `Sudah ada Wi-Fi dan colokan untuk kerja atau nugas santai.`;
-    } else if (activityTags.length > 0) {
-        tip = `Biasanya ramai dicari buat ${activityTags.slice(0, 2).join(" dan ")}.`;
-    } else if (place.price_range?.trim()) {
-        tip = `Siapkan budget sekitar ${place.price_range.trim()} untuk pesan di sini.`;
+    if (place.short_description?.trim()) {
+        return place.short_description.trim();
     }
 
-    return tip ? `${coreNote} ${tip}` : coreNote;
+    if (firstCharDesc) {
+        return firstCharDesc;
+    }
+
+    const activityTags = getActivityTagNames(tags);
+    if (activityTags.length > 0) {
+        return `${place.name} di ${areaText} biasanya dipilih buat ${activityTags.slice(0, 2).join(" dan ")}.`;
+    }
+
+    return `${place.name} di kawasan ${areaText} masuk dalam daftar kedai kopi pilihan Wak di Padang.`;
 }
 
 function makeWhatsappShareUrl(place: PlaceDetail) {

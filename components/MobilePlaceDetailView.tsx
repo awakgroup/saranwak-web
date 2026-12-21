@@ -217,7 +217,7 @@ export function MobilePlaceDetailView({
 
                             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#ac3311] text-white text-[11.5px] font-bold shadow-md">
                                 <CheckCircle2 className="h-3.5 w-3.5" />
-                                <span>Kurasi Teruji</span>
+                                <span>Pilihan Wak</span>
                             </span>
                         </div>
 

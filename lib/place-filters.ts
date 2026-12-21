@@ -80,7 +80,7 @@ export const priceFilterOptions: PriceFilterOption[] = [
         value: "20k-25k",
     },
     {
-        label: "Mulai ≥ Rp 25rb / Premium",
+        label: "Mulai ≥ Rp 25rb",
         value: "above-25k",
     },
 ];
@@ -142,7 +142,7 @@ export function matchStartingPrice(
     }
 
     if (selectedPrice === "above-25k") {
-        return min >= 25000 || max >= 50000;
+        return min >= 25000;
     }
 
     return false;

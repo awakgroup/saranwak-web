@@ -3,8 +3,8 @@ import { CheckCircle2, Wifi, Sparkles, Navigation } from "lucide-react";
 const PILLARS = [
     {
         icon: CheckCircle2,
-        title: "Kurasi Teruji",
-        description: "Diverifikasi langsung ke kedai.",
+        title: "Catatan Wak",
+        description: "Info suasana & fasilitas yang jujur.",
         bgClass: "bg-[#FFEAE5] text-[#FF5C35]",
     },
     {

@@ -138,13 +138,16 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         },
         getReason: (place: Place) => {
             const tags = extractPlaceTagSlugs(place);
+            const area = place.area ? `di ${place.area}` : null;
             const points = [
-                "WiFi + Colokan siap",
-                tags.has("tenang") ? "suasana tenang" : null,
-                tags.has("ac") ? "indoor ber-AC" : null,
+                tags.has("tenang") ? "Suasana tenang" : "Spot WFC",
+                area,
+                tags.has("musholla") ? "ada musholla" : null,
                 tags.has("meeting") ? "ramah meeting" : null,
+                tags.has("ac") && !tags.has("musholla") ? "indoor AC" : null,
+                tags.has("outdoor") ? "opsi outdoor" : null,
             ].filter(Boolean);
-            return points.join(" · ");
+            return points.slice(0, 3).join(" · ");
         },
         tips: [
             "Datang di siang hari antara pukul 11.00 - 15.00 WIB untuk mendapatkan spot dekat colokan dan suasana yang lebih tenang sebelum ramai di sore hari.",
@@ -377,11 +380,11 @@ function buildTradeOffCandidates(
 
     if (/0[1-4]\.00|0[1-4]:00|24\s*jam/.test(hours)) {
         candidates.push(
-            `Buka sampai larut (${place.opening_hours}); makin malam makin ramai buat ngobrol.`
+            `Jam malam (${place.opening_hours}) di ${place.name} biasanya lebih ramai untuk nongkrong.`
         );
     } else if (/1[4-7]\.00|1[4-7]:00/.test(hours.split("-")[0] || "")) {
         candidates.push(
-            `Baru buka siang/sore (${place.opening_hours}); kurang cocok buat ngopi pagi.`
+            `Baru buka siang/sore (${place.opening_hours}); kurang pas buat ngopi pagi.`
         );
     }
 
@@ -395,9 +398,19 @@ function buildTradeOffCandidates(
             `Dominan area terbuka di ${area}; siapkan opsi pindah ke bagian beratap kalau hujan.`
         );
     }
+    if (!tags.has("musholla")) {
+        candidates.push(
+            `Belum ada musholla di dalam area ${place.name}.`
+        );
+    }
+    if (!tags.has("parkir-mobil")) {
+        candidates.push(
+            `Parkir mobil di sekitar ${area} agak terbatas saat jam sibuk.`
+        );
+    }
     if (max >= 50000 || (min > 0 && min >= 23000 && collection.slug !== "murah")) {
         candidates.push(
-            `Range harga ${place.price_range || `mulai ${getStartingPriceLabel(place)}`}, agak di atas rata-rata kafe hemat.`
+            `Kisaran ${place.price_range || `mulai ${getStartingPriceLabel(place)}`}; siapkan budget sedikit ekstra.`
         );
     }
     if (!tags.has("colokan") && collection.slug !== "outdoor") {
@@ -410,19 +423,9 @@ function buildTradeOffCandidates(
             `Info Wi-Fi belum terkonfirmasi stabil; siapkan tethering HP sebagai cadangan.`
         );
     }
-    if (!tags.has("musholla")) {
-        candidates.push(
-            `Belum ada catatan musholla khusus di dalam area kedai.`
-        );
-    }
-    if (!tags.has("parkir-mobil")) {
-        candidates.push(
-            `Akses parkir mobil di sekitar ${area} agak terbatas saat jam ramai.`
-        );
-    }
     if (freshness.status === "aging" || freshness.status === "stale") {
         candidates.push(
-            `Data terakhir dicek ${freshness.formattedDate}; cek IG resminya kalau datang mepet jam tutup.`
+            `Data terakhir dicek ${freshness.formattedDate}; cek IG resminya sebelum datang mepet tutup.`
         );
     }
 

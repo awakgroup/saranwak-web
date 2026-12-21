@@ -1,4 +1,4 @@
-const CACHE_NAME = "saranwak-pwa-v6";
+const CACHE_NAME = "saranwak-pwa-v7";
 
 const PRECACHE_ASSETS = [
   "/",
