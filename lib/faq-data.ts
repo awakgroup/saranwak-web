@@ -5,28 +5,28 @@ export interface FaqItem {
 
 export const HOME_FAQS: FaqItem[] = [
     {
-        question: "Apa itu Saranwak?",
+        question: "Saranwak ini apa sih sebenarnya?",
         answer:
-            "Saranwak (saranwak.com) adalah platform direktori dan panduan lokal terkurasi untuk menemukan coffee shop, cafe, tempat nugas (WFC), dan tempat nongkrong di Kota Padang, Sumatera Barat. Kami membantu kamu menemukan spot yang tepat sesuai mood, aktivitas, budget, fasilitas, dan vibes.",
+            "Saranwak adalah panduan lokal buat kamu yang bingung mau ngopi atau nugas di mana di Padang. Wak kumpulin info jujur soal suasana, colokan, Wi-Fi, kisaran harga, sampai jam buka biar kamu nggak zonk pas sudah sampai.",
     },
     {
-        question: "Bagaimana cara mencari cafe di Padang lewat Saranwak?",
+        question: "Gimana cara cari kafe yang pas lewat Saranwak?",
         answer:
-            "Kamu bisa menggunakan fitur pencarian berdasarkan mood (Nugas, Nongkrong, Meeting, First Date), filter fasilitas (WiFi kencang, banyak colokan, outdoor, musholla), rentang harga menu, area kecamatan di Padang, atau fitur 'Kocok Tempat' jika butuh rekomendasi acak instan.",
+            "Tinggal pilih mood kamu di beranda (Nugas, Nge-date, Me-time, Meeting, atau Live Musik), atau buka halaman Explore buat saring berdasarkan area di Padang, budget, dan fasilitas. Kalau masih bingung juga, klik saja Kocok Tempat biar Wak pilihkan.",
     },
     {
-        question: "Apakah informasi jam buka dan fasilitas cafe selalu akurat?",
+        question: "Jam buka dan info fasilitasnya bisa dipercaya?",
         answer:
-            "Ya. Tim Saranwak secara berkala memperbarui data operasional coffee shop di Padang, mencakup jam buka harian, rentang harga makanan dan minuman, fasilitas utama, tautan rute Google Maps, hingga akun Instagram resmi cafe terkait.",
+            "Setiap tempat punya tanggal terakhir dicek yang ditampilkan di halaman detail dan koleksi. Kalau ada tempat yang jam bukanya berubah atau baru tutup lebih cepat, kamu bisa lapor lewat tombol koreksi atau cek langsung link Instagram resminya.",
     },
     {
-        question: "Bagaimana cara mendaftarkan coffee shop atau bekerja sama dengan Saranwak?",
+        question: "Kalau punya kedai kopi di Padang, bisa didaftarkan?",
         answer:
-            "Pemilik coffee shop, resto, atau ruang kreatif di Padang dapat mengajukan tempat atau bekerja sama dengan tim Saranwak melalui tombol 'Kerja Sama' di footer atau via WhatsApp resmi di nomor +62 819-3209-7214.",
+            "Bisa banget. Pemilik kedai bisa hubungi Wak lewat tombol Kerja Sama atau WhatsApp di +62 819-3209-7214 untuk memasukkan data kedai, foto ruang, atau promo terbaru.",
     },
     {
-        question: "Apakah Saranwak menyediakan panduan selain di Kota Padang?",
+        question: "Apakah baru ada di Kota Padang saja?",
         answer:
-            "Saat ini fokus utama Saranwak adalah Kota Padang agar kurasi data tetap mendalam, rapi, dan relevan bagi warga lokal maupun wisatawan. Ke depan, Saranwak akan terus berkembang menjangkau area lain di Sumatera Barat.",
+            "Iya, sementara Wak fokus dulu di Kota Padang supaya catatannya tetap detail dan benar-benar relevan sama kondisi lapangan sebelum merambah kota lain di Sumatera Barat.",
     },
 ];

@@ -914,7 +914,7 @@ export function PlacesMapView({
                             Punya Coffee Shop di Padang? Daftarkan Spot Kamu.
                         </h2>
                         <p className="text-xs leading-relaxed text-[#D4C9C3] sm:text-sm">
-                            Jangkau ribuan mahasiswa, pegiat remote work, dan pecinta kopi di Sumatera Barat. Publikasikan menu unggulan Anda bersama kami.
+                            Jangkau ribuan mahasiswa, pegiat remote work, dan pecinta kopi di Sumatera Barat. Publikasikan menu unggulanmu bersama kami.
                         </p>
                     </div>
 

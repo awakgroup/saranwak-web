@@ -211,7 +211,7 @@ function HeroSection() {
             {/* Background Image */}
             <div className="absolute inset-0">
                 <Image
-                    src="/api/media/places/tjuna-kopi/cover-opt.jpg"
+                    src="https://lh3.googleusercontent.com/d/1HriYF7IUZ6UxnOUBrdrpc39rdU5mdceU=w1000-rw"
                     alt="Curated coffee recommendations in Padang"
                     fill
                     priority
@@ -377,7 +377,7 @@ function FeaturedSection({ places }: { places: Place[] }) {
                         Rekomendasi Terfavorit
                     </h2>
                     <p className="mt-1 text-xs font-semibold text-[#756A60] sm:text-sm">
-                        Deretan coffee shop pilihan dengan fasilitas lengkap dan ulasan terbaik di Padang.
+                        Deretan coffee shop pilihan Wak dengan catatan fasilitas dan suasana yang jujur di Padang.
                     </p>
                 </div>
 

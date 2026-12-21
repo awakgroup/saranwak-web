@@ -17,7 +17,7 @@ export function OwnerBusinessSection() {
 
                     <p className="mt-1 text-[11px] leading-relaxed text-[#D4C9C3] sm:mt-2 sm:text-sm">
                         Jangkau ribuan mahasiswa, pegiat remote work, dan penikmat kopi di Sumatera Barat.
-                        Publikasikan menu unggulan, fasilitas, dan suasana kedai Anda bersama direktori Saranwak.
+                        Publikasikan menu unggulan, fasilitas, dan suasana kedaimu bersama direktori Saranwak.
                     </p>
                 </div>
 

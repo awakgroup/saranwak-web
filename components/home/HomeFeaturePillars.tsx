@@ -9,8 +9,8 @@ const PILLARS = [
     },
     {
         icon: Wifi,
-        title: "Wi-Fi & Colokan Pasti",
-        description: "Kecepatan riil & stopkontak siap.",
+        title: "Info Wi-Fi & Colokan",
+        description: "Cek ketersediaan Wi-Fi & colokan sebelum datang.",
         bgClass: "bg-[#E8F8F0] text-[#10B981]",
     },
     {

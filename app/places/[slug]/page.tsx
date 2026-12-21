@@ -584,13 +584,13 @@ function QuickSummarySection({ summary }: { summary: string }) {
     return (
         <section className="relative overflow-hidden rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-xs sm:p-7">
             <div className="relative z-10">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF5C35]">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#FF5C35]">
                     <Sparkles className="h-4 w-4 text-[#FF5C35]" />
-                    <span>Ringkasan Cepat</span>
+                    <span>Kata Wak</span>
                 </div>
 
                 <h2 className="mt-2 font-sans text-lg font-extrabold text-[#19120D] sm:text-2xl">
-                    Cocok Buat Apa?
+                    Saran Wak Buat Kamu
                 </h2>
 
                 <div className="mt-3 rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 text-xs leading-relaxed text-[#19120D] sm:p-5 sm:text-base">
@@ -1571,33 +1571,31 @@ function makeSeoDescription(place: PlaceDetail, tags: Tag[] = []) {
 function makeQuickSummary(place: PlaceDetail, tags: Tag[]) {
     const activityTags = getActivityTagNames(tags);
     const facilityTags = getTagNamesByType(tags, "facility");
-    const vibeTags = getVibeTagNames(tags);
+    const areaText = place.area || place.city || "Padang";
 
-    const locationText = [place.area, place.city || "Padang"]
-        .filter(Boolean)
-        .join(", ");
+    const leadNote =
+        place.short_description?.trim() ||
+        `Buat kamu yang lagi cari spot di kawasan ${areaText}, ${place.name} layak masuk daftar.`;
 
-    const priceText = place.price_range
-        ? `dengan range harga ${place.price_range}`
-        : "dengan informasi harga yang bisa kamu cek langsung dari tempatnya";
+    const parts: string[] = [`Saran Wak: ${leadNote}`];
 
-    const activityText =
-        activityTags.length > 0
-            ? `cocok untuk ${activityTags.slice(0, 3).join(", ")}`
-            : "cocok untuk kamu yang ingin mencari suasana baru";
+    if (place.opening_hours?.trim()) {
+        parts.push(`Jam bukanya ${place.opening_hours.trim()}.`);
+    }
 
-    const facilityText =
-        facilityTags.length > 0
-            ? `Fasilitas yang menonjol: ${facilityTags.slice(0, 4).join(", ")}.`
-            : "";
+    if (place.price_range?.trim()) {
+        parts.push(`Kisaran harga ${place.price_range.trim()}.`);
+    }
 
-    const vibeText =
-        vibeTags.length > 0
-            ? `Vibes-nya cenderung ${vibeTags.slice(0, 3).join(", ")}.`
-            : "";
+    if (activityTags.length > 0) {
+        parts.push(`Paling pas buat ${activityTags.slice(0, 3).join(", ")}.`);
+    }
 
-    return `${place.name} berada di ${locationText || "Padang"
-        }, ${priceText}, dan ${activityText}. ${facilityText} ${vibeText}`.trim();
+    if (facilityTags.length > 0) {
+        parts.push(`Yang tersedia di sini: ${facilityTags.slice(0, 4).join(", ")}.`);
+    }
+
+    return parts.join(" ");
 }
 
 function makeWhatsappShareUrl(place: PlaceDetail) {

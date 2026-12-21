@@ -48,7 +48,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         slug: "outdoor",
         title: "Rekomendasi Cafe Outdoor Terbaik di Padang — Suasana Sejuk & Asri",
         shortTitle: "Cafe Outdoor",
-        metaTitle: "Rekomendasi Cafe Outdoor Terbaik di Padang | Saranwak",
+        metaTitle: "Rekomendasi Cafe Outdoor Terbaik di Padang",
         metaDescription:
             "Daftar coffee shop outdoor terbaik di Padang dengan area terbuka yang luas, suasana asri, dan pemandangan senja yang cocok untuk nongkrong sore hingga malam.",
         emoji: "🌿",
@@ -104,7 +104,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         slug: "nugas-wfc",
         title: "Rekomendasi Cafe Nugas & WFC di Padang — WiFi Kencang & Colokan Banyak",
         shortTitle: "Cafe Nugas & WFC",
-        metaTitle: "Rekomendasi Cafe Nugas & WFC di Padang (WiFi & Colokan) | Saranwak",
+        metaTitle: "Rekomendasi Cafe Nugas & WFC di Padang (WiFi & Colokan)",
         metaDescription:
             "Kumpulan coffee shop ternyaman untuk nugas skripsi, kerja remote (WFC), dan laptopan di Padang dengan WiFi stabil, stopkontak memadai, dan ruangan AC tenang.",
         emoji: "💻",
@@ -167,7 +167,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         slug: "nongkrong",
         title: "Tempat Nongkrong Santai di Padang — Cafe Asik & Seru Bareng Teman",
         shortTitle: "Tempat Nongkrong",
-        metaTitle: "Tempat Nongkrong Santai & Asik di Padang | Saranwak",
+        metaTitle: "Tempat Nongkrong Santai & Asik di Padang",
         metaDescription:
             "Temukan tempat nongkrong terfavorit di Padang untuk kumpul santai bareng teman, obrolan seru, hingga hangout akhir pekan dengan suasana nyaman.",
         emoji: "💬",
@@ -222,7 +222,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         slug: "first-date",
         title: "Rekomendasi Cafe First Date di Padang — Suasana Hangat, Tenang & Aesthetic",
         shortTitle: "Cafe First Date",
-        metaTitle: "Rekomendasi Cafe First Date & Romantis di Padang | Saranwak",
+        metaTitle: "Rekomendasi Cafe First Date & Romantis di Padang",
         metaDescription:
             "Spot cafe pilihan di Padang yang paling cocok untuk first date atau ngobrol berdua dengan vibes hangat, pencahayaan estetik, dan musik yang tidak bising.",
         emoji: "💕",
@@ -276,7 +276,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         slug: "murah",
         title: "Rekomendasi Cafe Murah di Padang — Hemat & Ramah Kantong Mahasiswa",
         shortTitle: "Cafe Murah & Hemat",
-        metaTitle: "Rekomendasi Cafe Murah & Hemat di Padang (<25k) | Saranwak",
+        metaTitle: "Rekomendasi Cafe Murah & Hemat di Padang (<25k)",
         metaDescription:
             "Daftar coffee shop terjangkau di Padang dengan harga menu di bawah Rp25.000, cocok untuk mahasiswa yang ingin ngopi dan nugas tanpa bikin kantong jebol.",
         emoji: "🏷️",
@@ -325,7 +325,7 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
         slug: "board-game",
         title: "Rekomendasi Cafe Board Game di Padang — Seru Main Bareng Teman",
         shortTitle: "Cafe Board Game",
-        metaTitle: "Cafe Board Game di Padang — Tempat Seru Main Bareng | Saranwak",
+        metaTitle: "Cafe Board Game di Padang — Tempat Seru Main Bareng",
         metaDescription:
             "Pilihan coffee shop di Padang yang menyediakan berbagai permainan board game seru seperti Uno, Catan, Werewolf, dan kartu untuk nongkrong rame-rame.",
         emoji: "🎲",
@@ -371,26 +371,66 @@ export function getCollectionTradeOff(
     const tags = extractPlaceTagSlugs(place);
     const { min } = getPlacePriceBounds(place);
     const freshness = getFreshnessInfo(place);
+    const hours = (place.opening_hours || "").toLowerCase();
+    const area = place.area || "Padang";
+    const candidates: string[] = [];
 
-    if (freshness.status === "aging") {
-        return `Data dicek ${freshness.formattedDate}; cek jam buka sebelum berangkat.`;
+    if (/0[1-4]\.00|0[1-4]:00|24\s*jam/.test(hours)) {
+        candidates.push(
+            "Buka sampai larut/dini hari; makin malam biasanya makin ramai buat ngobrol."
+        );
+    } else if (/1[4-7]\.00|1[4-7]:00/.test(hours.split("-")[0] || "")) {
+        candidates.push(
+            `Baru buka siang/sore (${place.opening_hours}); kurang cocok kalau kamu cari kopi pagi.`
+        );
     }
+
     if (collection.slug === "nugas-wfc" && tags.has("rame")) {
-        return "Cenderung lebih ramai di jam sore–malam; lebih nyaman datang pagi/siang.";
+        candidates.push(
+            "Jam sore ke malam cenderung ramai; paling tenang datang pagi atau sebelum jam 3 sore."
+        );
     }
     if (collection.slug === "outdoor" && !tags.has("ac")) {
-        return "Area terbuka bergantung cuaca; cek opsi duduk teduh jika siang atau hujan.";
+        candidates.push(
+            "Area terbuka bergantung cuaca Padang; siapkan opsi duduk beratap saat siang terik atau hujan."
+        );
     }
     if (min > 0 && min >= 23000 && collection.slug !== "murah") {
-        return `Harga mulai ${getStartingPriceLabel(place)}, sedikit di atas rata-rata hemat.`;
+        candidates.push(
+            `Menu mulai ${getStartingPriceLabel(place)}, sedikit di atas rata-rata kafe hemat mahasiswa.`
+        );
     }
     if (!tags.has("colokan") && collection.slug !== "outdoor") {
-        return "Colokan terbatas; lebih pas untuk nongkrong atau kerja singkat.";
+        candidates.push(
+            "Colokan tidak merata di semua meja; pastikan baterai laptop cukup aman."
+        );
+    }
+    if (!tags.has("wifi") && collection.slug !== "outdoor") {
+        candidates.push(
+            "Sebaiknya siap tethering HP sebagai cadangan kalau Wi-Fi lagi penuh."
+        );
     }
     if (!tags.has("parkir-mobil") && !tags.has("indoor")) {
-        return "Kapasitas parkir & meja terbatas saat jam sibuk akhir pekan.";
+        candidates.push(
+            `Parkir & meja di sekitar ${area} agak padat saat malam minggu.`
+        );
     }
-    return `Area ${place.area || "Padang"} bisa lebih padat saat akhir pekan malam.`;
+    if (freshness.status === "aging" || freshness.status === "stale") {
+        candidates.push(
+            `Terakhir dicek ${freshness.formattedDate}; cek IG resminya kalau mau datang mepet jam tutup.`
+        );
+    }
+
+    if (candidates.length === 0) {
+        return `Kawasan ${area} cukup ramai saat jam pulang kerja dan akhir pekan.`;
+    }
+
+    // Pick deterministically by slug so adjacent cards get distinct trade-offs
+    const hash = Array.from(place.slug || place.name).reduce(
+        (acc, ch) => acc + ch.charCodeAt(0),
+        0
+    );
+    return candidates[hash % candidates.length];
 }
 
 export function getCollectionExploreHref(collection: CuratedCollection): string {
@@ -416,12 +456,14 @@ export function selectCollectionPlaces(
     const top5: Place[] = [];
     const selectedIds = new Set<string | number>();
 
-    // Top 5: maksimal 2 cabang per brand, dan tidak boleh data >180 hari (stale)
-    for (const place of matchedPlaces) {
-        if (top5.length >= 5) break;
-        const freshness = getFreshnessInfo(place);
-        if (freshness.status === "stale") continue;
+    // Pass 1: prioritaskan tempat dengan data lebih baru (non-stale), maksimal 2 cabang/brand
+    const orderedCandidates = [
+        ...matchedPlaces.filter((p) => getFreshnessInfo(p).status !== "stale"),
+        ...matchedPlaces.filter((p) => getFreshnessInfo(p).status === "stale"),
+    ];
 
+    for (const place of orderedCandidates) {
+        if (top5.length >= 5) break;
         const brand = getBrandKey(place.name);
         const count = brandCountsTotal.get(brand) ?? 0;
         if (count >= 2) continue;

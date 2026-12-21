@@ -301,7 +301,7 @@ export default async function AboutPage() {
                     <div className="relative rounded-2xl overflow-hidden bg-[#291c14] p-5 text-[#fbf9f5] shadow-[0_12px_32px_-4px_rgba(41,28,20,0.2)] border border-[#e4e2de]/20 flex flex-col justify-between group">
                         <div
                             className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-overlay"
-                            style={{ backgroundImage: `url('/api/media/places/tjuna-kopi/cover-opt.jpg')` }}
+                            style={{ backgroundImage: `url('https://lh3.googleusercontent.com/d/107fx1KQ3EusFiJ7hPdDgmQX6R7crKlqr=w800-rw')` }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0401] via-[#0d0401]/90 to-[#0d0401]/50" />
 
@@ -424,7 +424,7 @@ export default async function AboutPage() {
                         {/* Large Focus Image Card */}
                         <div className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-6 shadow-md transition-all md:col-span-7 md:min-h-[460px] md:p-8">
                             <Image
-                                src="/api/media/places/tjuna-kopi/cover-opt.jpg"
+                                src="https://lh3.googleusercontent.com/d/107fx1KQ3EusFiJ7hPdDgmQX6R7crKlqr=w800-rw"
                                 alt="WFC Kondusif & Stopkontak di Padang"
                                 fill
                                 loading="lazy"
@@ -479,7 +479,7 @@ export default async function AboutPage() {
                             {/* Bottom Card: Area Non-Smoking */}
                             <div className="group relative flex h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-5 shadow-sm transition-all md:h-[222px] md:p-6">
                                 <Image
-                                    src="/api/media/places/tjuna-kopi/cover-opt.jpg"
+                                    src="https://lh3.googleusercontent.com/d/1WIGtteX3a2UVWmfi-jzU9nHq6ucVZoBR=w640-rw"
                                     alt="Area Smoking & Non-Smoking Terpisah"
                                     fill
                                     loading="lazy"
@@ -549,8 +549,8 @@ export default async function AboutPage() {
                             </h2>
                         </div>
                         <p className="max-w-md text-xs leading-relaxed text-[#756A63] sm:text-sm">
-                            Setiap rekomendasi yang Anda temukan di Saranwak telah melewati kualifikasi ketat
-                            tanpa kompromi demi pengalaman ngopi terbaik Anda.
+                            Setiap tempat yang kamu temukan di Saranwak sudah Wak cek langsung
+                            suasana dan fasilitasnya biar pengalaman ngopimu makin tenang.
                         </p>
                     </div>
 
@@ -637,8 +637,8 @@ export default async function AboutPage() {
                                     Transparansi Harga &amp; Menu Riil
                                 </h3>
                                 <p className="text-xs leading-relaxed text-[#756A63] sm:text-[13px]">
-                                    Rentang harga kopi dan makanan yang transparan, tanpa kejutan kasir,
-                                    sehingga Anda bisa merencanakan nongkrong atau kerja dengan tenang.
+                                    Rentang harga kopi dan makanan yang transparan, tanpa kejutan di kasir,
+                                    sehingga kamu bisa merencanakan nongkrong atau kerja dengan tenang.
                                 </p>
                             </div>
                             <div className="mt-4 flex items-center gap-1.5 border-t border-[#F0EAE1] pt-3 text-xs font-bold uppercase tracking-wider text-[#FF5C35] sm:mt-5 sm:pt-4">
@@ -782,8 +782,8 @@ export default async function AboutPage() {
                                 Punya Coffee Shop atau Usaha Kedai Kopi di Padang? Daftarkan Spot Kamu Secara Terbuka.
                             </h2>
                             <p className="text-xs leading-relaxed text-[#D4C9C3] sm:text-sm">
-                                Bantu mahasiswa, pegiat remote work, dan wisatawan menemukan tempat Anda.
-                                Publikasikan menu unggulan, fasilitas, dan suasana kedai Anda di Saranwak.
+                                Bantu mahasiswa, pegiat remote work, dan wisatawan menemukan tempatmu.
+                                Publikasikan menu unggulan, fasilitas, dan suasana kedaimu di Saranwak.
                             </p>
                         </div>
 

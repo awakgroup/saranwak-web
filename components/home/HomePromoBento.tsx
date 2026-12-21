@@ -36,7 +36,7 @@ export function HomePromoBento() {
                         </p>
                         <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#45DFA4]/30 bg-[#003825]/50 px-2.5 py-0.5 text-[10px] font-bold text-[#68FCBF]">
                             <span className="h-1.5 w-1.5 rounded-full bg-[#45DFA4]" />
-                            <span>1.800+ pengunjung • 3.500+ views/bulan</span>
+                            <span>Kurasi Independen Spot Kopi Padang</span>
                         </div>
                     </div>
 
@@ -69,7 +69,7 @@ export function HomePromoBento() {
 
                     <span className="inline-flex items-center gap-2 rounded-full border border-[#EBE5DC] bg-white px-3.5 py-1 text-xs font-bold text-[#19120D] shadow-2xs">
                         <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
-                        <span>1.800+ Pengunjung · 3.500+ Views / Bulan</span>
+                        <span>Kurasi Independen · Kota Padang</span>
                     </span>
                 </div>
 
@@ -78,9 +78,9 @@ export function HomePromoBento() {
                     <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#3B2618] bg-[#1E130B] p-6 text-white shadow-md transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#FF5C35] hover:shadow-xl sm:p-7">
 
                         <div className="relative z-10 mb-4 flex items-start justify-between gap-4">
-                            <span className="flex items-center gap-1.5 rounded-full border border-[#FF5C35]/40 bg-[#FF5C35]/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FDBA74]">
+                            <span className="flex items-center gap-1.5 rounded-full border border-[#FF5C35]/40 bg-[#FF5C35]/20 px-3 py-1 text-xs font-semibold text-[#FDBA74]">
                                 <Compass className="h-3.5 w-3.5 text-[#FDBA74]" />
-                                <span>EDISI KURASI PILIHAN</span>
+                                <span>Pilihan Wak</span>
                             </span>
                             <span className="rounded-md bg-white/10 px-2 py-0.5 text-xs font-semibold text-white/80">
                                 Top 5 Padang
@@ -92,8 +92,8 @@ export function HomePromoBento() {
                                 Panduan Top 5 Coffee Shop untuk Nugas &amp; Nongkrong
                             </h3>
                             <p className="mt-2 text-xs leading-relaxed text-[#D4C9C3] sm:text-sm">
-                                Bingung memilih di antara puluhan kedai? Lihat daftar Top 5 kurasi ketat lengkap dengan
-                                alasan kenapa tiap tempat layak dikunjungi.
+                                Bingung milih di antara puluhan kedai? Lihat daftar Top 5 saran Wak lengkap dengan
+                                alasan spesifik dan trade-off jujurnya.
                             </p>
                         </div>
 
@@ -105,7 +105,7 @@ export function HomePromoBento() {
 
                             <Link
                                 href="/rekomendasi/nugas-wfc/"
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF5C35] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-[#D8431F] hover:shadow-lg active:scale-95"
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF5C35] px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#D8431F] active:scale-[0.97]"
                             >
                                 <span>Lihat Top 5 Kurasi</span>
                                 <ArrowRight className="h-3.5 w-3.5" />

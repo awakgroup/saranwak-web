@@ -3,7 +3,7 @@ import { DynamicPlaceDetailFallback } from "@/components/DynamicPlaceDetailFallb
 
 export const metadata: Metadata = {
     title: "Halaman Tidak Ditemukan",
-    description: "Halaman yang Anda cari tidak ditemukan di Saranwak.",
+    description: "Halaman yang kamu cari tidak ditemukan di Saranwak.",
     robots: {
         index: false,
         follow: true,

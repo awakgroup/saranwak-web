@@ -143,8 +143,11 @@ export function MobilePlaceDetailView({
     const displayPriceRange = place.price_range || (place.price_min ? `Rp ${Number(place.price_min).toLocaleString("id-ID")} - Rp ${Number(place.price_max || 45000).toLocaleString("id-ID")}` : "Rp 20.000 - Rp 45.000");
     const budgetCategory = getBudgetCategory(place.price_range, place.price_min);
 
-    // Curator note fallback
-    const curatorNote = place.description || place.short_description || "Tempat tenang dengan koneksi stabil dan sajian kopi pilihan, sangat kondusif untuk fokus nugas dan santai sore di Padang.";
+    // Curator note fallback in Wak's first-person voice
+    const curatorNote =
+        place.description ||
+        place.short_description ||
+        `Kata Wak, ${place.name} di ${place.area || "Padang"} cocok buat kamu yang cari suasana baru untuk ngopi atau fokus sebentar.`;
 
     // Checklist WFC items
     const wfcChecklist = getWfcChecklist(place, tags, characteristics);
@@ -434,11 +437,13 @@ export function MobilePlaceDetailView({
                                     sizes="100vw"
                                     className="object-cover"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0401]/80 via-transparent to-transparent flex items-end p-3">
-                                    <span className="text-[12px] text-white font-medium drop-shadow">
-                                        {allPhotos[0].caption || "Area WFC & Meja Komunal"}
-                                    </span>
-                                </div>
+                                {allPhotos[0].caption && !/^(photo|foto)\s*\d+$/i.test(allPhotos[0].caption.trim()) ? (
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#0d0401]/80 via-transparent to-transparent flex items-end p-3">
+                                        <span className="text-[12px] text-white font-medium drop-shadow">
+                                            {allPhotos[0].caption}
+                                        </span>
+                                    </div>
+                                ) : null}
                             </div>
                         )}
 
@@ -459,11 +464,13 @@ export function MobilePlaceDetailView({
                                     sizes="50vw"
                                     className="object-cover"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0401]/75 via-transparent to-transparent flex items-end p-2.5">
-                                    <span className="text-[10.5px] text-white font-medium drop-shadow truncate">
-                                        {photo.caption || `Spot ${i + 1}`}
-                                    </span>
-                                </div>
+                                {photo.caption && !/^(photo|foto)\s*\d+$/i.test(photo.caption.trim()) ? (
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#0d0401]/75 via-transparent to-transparent flex items-end p-2.5">
+                                        <span className="text-[10.5px] text-white font-medium drop-shadow truncate">
+                                            {photo.caption}
+                                        </span>
+                                    </div>
+                                ) : null}
                             </div>
                         ))}
                     </div>
@@ -528,7 +535,7 @@ export function MobilePlaceDetailView({
                                     </span>
                                 </div>
                                 <p className="text-[11.5px] text-[#4e4540] mt-0.5">
-                                    {place.opening_hours || "08:00 - 23:00 WIB"}
+                                    {place.opening_hours || "Jam buka belum tercatat"}
                                 </p>
                             </div>
                         </div>

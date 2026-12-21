@@ -118,7 +118,7 @@ export function Footer() {
                             Untuk Pemilik Kafe
                         </span>
                         <p className="text-xs leading-relaxed text-[#BDB2AB] sm:text-sm">
-                            Punya coffee shop, workspace, atau program promosi di Kota Padang? Kurasi kedai Anda bersama Saranwak.
+                            Punya coffee shop, workspace, atau program promosi di Kota Padang? Kurasi kedaimu bersama Saranwak.
                         </p>
 
                         <div className="flex flex-col gap-2 pt-2">

@@ -241,7 +241,7 @@ export default async function CuratedCollectionPage({
                                 📍 Top {top5.length}{alternatives.length > 0 ? ` + ${alternatives.length} Alternatif` : ""} ({totalMatched} total cocok)
                             </span>
                             <span className="rounded-full bg-[#C8784A]/30 px-3.5 py-1.5 text-xs font-bold text-[#F2C38B]">
-                                ✨ Maks. 2 cabang/brand di Top 5 · Data ≤180 hari
+                                Maks. 2 cabang/brand di Top 5 · Prioritas data terbaru
                             </span>
                         </div>
                     </div>
@@ -250,9 +250,9 @@ export default async function CuratedCollectionPage({
                 {/* Editorial Context & Tips */}
                 <section className="mt-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
                     <div className="rounded-[28px] border border-[#E7D8C8] bg-[#FFFDF8] p-6 sm:p-7 shadow-[0_12px_40px_rgba(47,35,25,0.04)]">
-                        <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-[#C8784A]">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C8784A]">
                             <Sparkles className="h-3.5 w-3.5" />
-                            Kurasi Lokal Padang
+                            <span>Saran Wak</span>
                         </div>
                         <h2 className="mt-2 font-serif text-2xl font-bold text-[#201813]">
                             Tentang Spot {collection.shortTitle}
@@ -307,8 +307,8 @@ export default async function CuratedCollectionPage({
                     <section className="mt-8 rounded-[28px] border border-[#E7D8C8] bg-[#FFFDF8] p-6 shadow-[0_12px_40px_rgba(47,35,25,0.05)] sm:p-7">
                         <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                             <div>
-                                <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#FF5C35]">
-                                    TOP {top5.length} PILIHAN SARANWAK
+                                <p className="text-xs font-bold text-[#FF5C35]">
+                                    Top {top5.length} Pilihan Wak
                                 </p>
                                 <h2 className="mt-1 font-serif text-2xl font-bold tracking-tight text-[#201813]">
                                     Paling Direkomendasikan untuk {collection.shortTitle}

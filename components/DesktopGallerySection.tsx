@@ -72,7 +72,7 @@ export function DesktopGallerySection({
                                 </div>
                             </div>
 
-                            {photo.caption ? (
+                            {photo.caption && !/^(photo|foto)\s*\d+$/i.test(photo.caption.trim()) ? (
                                 <figcaption className="flex items-center justify-between px-3.5 py-2 text-xs font-medium text-[#756A63] sm:px-4 sm:py-2.5">
                                     <span className="truncate">{photo.caption}</span>
                                     <span className="text-[10px] font-bold text-[#FF5C35] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2">
