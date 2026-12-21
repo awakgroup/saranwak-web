@@ -390,6 +390,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
         await replacePlaceTags(context.env.DB, id, payload.tag_ids ?? []);
         await replaceGalleries(context.env.DB, id, payload.photo_urls ?? [], name);
+        purgePublicPlacesCache(context, slug);
 
         return json({
             success: true,
@@ -560,6 +561,7 @@ export const onRequestPatch: PagesFunction<Env> = async (context) => {
 
         await replacePlaceTags(context.env.DB, id, payload.tag_ids ?? []);
         await replaceGalleries(context.env.DB, id, payload.photo_urls ?? [], name);
+        purgePublicPlacesCache(context, slug);
 
         return json({
             success: true,
@@ -599,9 +601,9 @@ export const onRequestDelete: PagesFunction<Env> = async (context) => {
         }
 
         const existing = await context.env.DB
-            .prepare("SELECT id FROM places WHERE id = ?")
+            .prepare("SELECT id, slug FROM places WHERE id = ?")
             .bind(id)
-            .first<{ id: string }>();
+            .first<{ id: string; slug: string }>();
 
         if (!existing) {
             return json(
@@ -622,6 +624,8 @@ export const onRequestDelete: PagesFunction<Env> = async (context) => {
         )
             .bind(new Date().toISOString(), id)
             .run();
+
+        purgePublicPlacesCache(context, existing.slug);
 
         return json({
             success: true,
@@ -772,6 +776,33 @@ function validatePayload(payload: PlacePayload) {
     }
 
     return "";
+}
+
+function purgePublicPlacesCache(
+    context: EventContext<Env, string, unknown>,
+    slug?: string | null
+) {
+    const edgeCache = (caches as unknown as { default?: Cache }).default;
+    if (!edgeCache) return;
+
+    const origin = new URL(context.request.url).origin;
+    const urls = [
+        `${origin}/api/places`,
+        `${origin}/api/places?limit=100`,
+        `${origin}/api/places?limit=150`,
+        `${origin}/api/places?featured=1&limit=4`,
+        `${origin}/api/places?featured=1&limit=10`,
+    ];
+
+    if (slug?.trim()) {
+        urls.push(`${origin}/api/places/${encodeURIComponent(slug.trim())}`);
+    }
+
+    context.waitUntil(
+        Promise.allSettled(
+            urls.map((url) => edgeCache.delete(new Request(url, { method: "GET" })))
+        )
+    );
 }
 
 function unauthorizedResponse() {

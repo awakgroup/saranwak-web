@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Toaster, toast } from "sonner";
 import {
@@ -28,13 +29,37 @@ import {
     User,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
-import { DesktopPlaceTable } from "@/components/admin/DesktopPlaceTable";
-import { PlaceForm } from "@/components/admin/PlaceForm";
 import {
     PlaceListPanel,
     type PlaceSortOption,
     type PlaceStatusFilter,
 } from "@/components/admin/PlaceListPanel";
+
+const DesktopPlaceTable = dynamic(
+    () => import("@/components/admin/DesktopPlaceTable").then((mod) => mod.DesktopPlaceTable),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-6 text-sm text-[#9C948E]">
+                Memuat tabel tempat...
+            </div>
+        ),
+    }
+);
+
+const PlaceForm = dynamic(
+    () => import("@/components/admin/PlaceForm").then((mod) => mod.PlaceForm),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="rounded-2xl border border-[#444748]/40 bg-[#1E1B19] p-6 text-sm text-[#9C948E]">
+                Memuat form editor...
+            </div>
+        ),
+    }
+);
+
+const ADMIN_DRAFT_STORAGE_KEY = "saranwak_admin_new_draft_v1";
 import type {
     AdminPlace,
     AdminTab,
@@ -128,6 +153,72 @@ export default function AdminPage() {
 
     const isEditMode = Boolean(form.id);
     const cleanCharacteristics = getCleanCharacteristics(form.characteristics);
+    const draftRestoredRef = useRef(false);
+
+    // Restore unsaved new-place draft from localStorage on mount
+    useEffect(() => {
+        if (draftRestoredRef.current || typeof window === "undefined") return;
+        draftRestoredRef.current = true;
+        try {
+            const raw = localStorage.getItem(ADMIN_DRAFT_STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw) as Partial<FormState> | null;
+            if (
+                parsed &&
+                !parsed.id &&
+                (parsed.name?.trim() || parsed.description?.trim() || parsed.image_url?.trim())
+            ) {
+                setForm((prev) => ({ ...prev, ...parsed }));
+                toast.info("Draft form terakhir dipulihkan.");
+            }
+        } catch {
+            // Ignore malformed draft
+        }
+    }, []);
+
+    // Autosave new-place draft to localStorage
+    useEffect(() => {
+        if (typeof window === "undefined" || isEditMode) return;
+        const hasContent = Boolean(
+            form.name.trim() ||
+                form.description.trim() ||
+                form.image_url.trim() ||
+                form.address.trim()
+        );
+        if (!hasContent) return;
+
+        const timer = setTimeout(() => {
+            try {
+                localStorage.setItem(ADMIN_DRAFT_STORAGE_KEY, JSON.stringify(form));
+            } catch {
+                // Ignore storage quota errors
+            }
+        }, 400);
+
+        return () => clearTimeout(timer);
+    }, [form, isEditMode]);
+
+    // Warn before accidental page reload/close while form has unsaved content
+    useEffect(() => {
+        if (typeof window === "undefined" || mobileSection !== "form") return;
+        const hasUnsaved =
+            isEditMode ||
+            Boolean(
+                form.name.trim() ||
+                    form.description.trim() ||
+                    form.image_url.trim() ||
+                    form.address.trim()
+            );
+        if (!hasUnsaved) return;
+
+        const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+            event.preventDefault();
+            event.returnValue = "";
+        };
+
+        window.addEventListener("beforeunload", handleBeforeUnload);
+        return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+    }, [mobileSection, isEditMode, form.name, form.description, form.image_url, form.address]);
 
     const groupedTags = useMemo(() => {
         return tags.reduce<Record<string, Tag[]>>((result, tag) => {
@@ -552,6 +643,10 @@ export default function AdminPage() {
             category_id: categories[0]?.id ?? "",
         });
 
+        if (typeof window !== "undefined") {
+            localStorage.removeItem(ADMIN_DRAFT_STORAGE_KEY);
+        }
+
         setIsSlugManuallyEdited(false);
         setMessage("");
         setErrorMessage("");
@@ -698,6 +793,10 @@ export default function AdminPage() {
             const successMsg = result.message || "Data berhasil disimpan.";
             setMessage(successMsg);
             toast.success(successMsg);
+
+            if (typeof window !== "undefined") {
+                localStorage.removeItem(ADMIN_DRAFT_STORAGE_KEY);
+            }
 
             setForm((prev) => ({
                 ...initialAdminForm,
