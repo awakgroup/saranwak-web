@@ -288,16 +288,11 @@ function ActivitySection() {
                         className="group relative flex flex-col justify-between rounded-[24px] border border-[#E7D8C8] bg-[#FAF4ED]/60 p-5 transition-[border-color,background-color,box-shadow] duration-150 ease-out hover:border-[#1F5A4A]/40 hover:bg-white hover:shadow-[0_16px_36px_rgba(31,90,74,0.12)] active:scale-[0.99]"
                     >
                         <div>
-                            <div className="flex items-center justify-between">
-                                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-2xl shadow-xs transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-6deg]">
-                                    {item.emoji}
-                                </div>
-                                <span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#1F5A4A] shadow-2xs border border-[#E7D8C8]">
-                                    {item.tagBadge}
-                                </span>
-                            </div>
+                            <span className="inline-block rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#1F5A4A] shadow-2xs border border-[#E7D8C8]">
+                                {item.tagBadge}
+                            </span>
 
-                            <h3 className="mt-4 font-serif text-lg font-bold text-[#201813] transition group-hover:text-[#1F5A4A]">
+                            <h3 className="mt-3 font-serif text-lg font-bold text-[#201813] transition-colors duration-150 group-hover:text-[#1F5A4A]">
                                 {item.label}
                             </h3>
 
