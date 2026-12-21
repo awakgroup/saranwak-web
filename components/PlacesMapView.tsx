@@ -870,7 +870,7 @@ export function PlacesMapView({
                             <Link
                                 key={area.name}
                                 href={`/places?category=coffee-shop&area=${encodeURIComponent(area.filterArea)}`}
-                                className="group flex flex-col justify-between rounded-2xl border border-[#EBE5DC] bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-[#FF5C35]/50 hover:shadow-md"
+                                className="group flex flex-col justify-between rounded-2xl border border-[#EBE5DC] bg-white p-6 shadow-sm transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#FF5C35]/50 hover:shadow-md"
                             >
                                 <div>
                                     <div className="mb-4 flex items-center justify-between">

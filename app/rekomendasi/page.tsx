@@ -285,7 +285,7 @@ function ActivitySection() {
                     <Link
                         key={item.href}
                         href={item.href}
-                        className="group relative flex flex-col justify-between rounded-[24px] border border-[#E7D8C8] bg-[#FAF4ED]/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#1F5A4A]/40 hover:bg-white hover:shadow-[0_16px_36px_rgba(31,90,74,0.12)] active:scale-[0.99]"
+                        className="group relative flex flex-col justify-between rounded-[24px] border border-[#E7D8C8] bg-[#FAF4ED]/60 p-5 transition-[border-color,background-color,box-shadow] duration-150 ease-out hover:border-[#1F5A4A]/40 hover:bg-white hover:shadow-[0_16px_36px_rgba(31,90,74,0.12)] active:scale-[0.99]"
                     >
                         <div>
                             <div className="flex items-center justify-between">

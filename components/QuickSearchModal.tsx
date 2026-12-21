@@ -345,7 +345,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
                         /* Default / Rekomendasi Pencarian Populer */
                         <div className="space-y-4 py-2">
                             <div>
-                                <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-[#80756F]">
+                                <p className="mb-2.5 text-xs font-semibold text-[#80756F]">
                                     Pencarian Populer di Padang
                                 </p>
                                 <div className="flex flex-wrap gap-2">
@@ -373,7 +373,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
                             {/* Rekomendasi Cepat / Kafe Terpilih */}
                             {places.length > 0 && (
                                 <div className="pt-2 border-t border-[#E7E0D5]">
-                                    <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#80756F]">
+                                    <p className="mb-2 text-xs font-semibold text-[#80756F]">
                                         Rekomendasi Favorit
                                     </p>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

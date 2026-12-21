@@ -96,7 +96,7 @@ function ReasonMobileItem({
 
 function ReasonCard({ reason }: { reason: (typeof reasons)[number] }) {
     return (
-        <div className="group relative overflow-hidden rounded-[26px] border border-[#E7D8C8] bg-white/75 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#1F5A4A]/35 hover:shadow-[0_18px_55px_rgba(32,24,19,0.09)]">
+        <div className="group relative overflow-hidden rounded-[26px] border border-[#E7D8C8] bg-white/85 p-5 shadow-sm transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#1F5A4A]/35 hover:shadow-[0_18px_55px_rgba(32,24,19,0.09)]">
             <div className="absolute -right-4 -top-4 text-[78px] font-black leading-none tracking-[-0.08em] text-[#F4F1EA] transition duration-300 group-hover:text-[#F2C38B]/35">
                 {reason.number}
             </div>

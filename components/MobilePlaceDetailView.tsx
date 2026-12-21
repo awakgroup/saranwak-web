@@ -476,17 +476,15 @@ export function MobilePlaceDetailView({
                     </h2>
 
                     {/* Mini Map Card */}
-                    <div className="relative w-full h-44 rounded-xl overflow-hidden shadow-xs mb-3 bg-[#eae8e4]">
-                        <Image
-                            src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=75&fm=webp"
-                            alt="Map location preview"
-                            fill
-                            loading="lazy"
-                            decoding="async"
-                            sizes="100vw"
-                            className="object-cover opacity-80"
-                        />
-                        <div className="absolute inset-0 bg-[#0d0401]/10 pointer-events-none" />
+                    <div
+                        className="relative w-full h-44 rounded-xl overflow-hidden shadow-xs mb-3 bg-[#ebe6dc]"
+                        style={{
+                            backgroundImage:
+                                "linear-gradient(to right, rgba(32,24,19,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(32,24,19,0.06) 1px, transparent 1px)",
+                            backgroundSize: "24px 24px",
+                        }}
+                    >
+                        <div className="absolute inset-0 bg-[#0d0401]/5 pointer-events-none" />
 
                         {/* Custom Pin Overlay */}
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

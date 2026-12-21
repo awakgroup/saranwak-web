@@ -691,7 +691,7 @@ function CharacteristicsSection({
                 {characteristics.map((item, index) => (
                     <div
                         key={`${item.title}-${index}`}
-                        className="group relative flex flex-col rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF5C35]/50 hover:bg-white hover:shadow-sm sm:p-4.5"
+                        className="group relative flex flex-col rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 transition-[border-color,background-color,box-shadow] duration-150 ease-out hover:border-[#FF5C35]/50 hover:bg-white hover:shadow-sm sm:p-4.5"
                     >
                         <div className="mb-3 flex items-center justify-between">
                             <div className="grid h-8 w-8 place-items-center rounded-xl border border-[#EBE5DC] bg-white shadow-xs">

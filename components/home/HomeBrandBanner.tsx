@@ -6,8 +6,8 @@ export function HomeBrandBanner() {
             {/* Background Landscape Photo */}
             <div className="absolute inset-0">
                 <Image
-                    src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1080&q=75&fm=webp"
-                    alt="Scenic atmospheric landscape"
+                    src="/api/media/places/mumu-kopi/cover-opt.webp"
+                    alt="Suasana kedai kopi di Padang"
                     fill
                     loading="lazy"
                     decoding="async"

@@ -170,10 +170,9 @@ export default async function AboutPage() {
             <div className="block sm:hidden w-full pb-28">
                 {/* Hero Section Tentang Kami */}
                 <section className="px-5 pt-3 pb-5 flex flex-col">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffdbd1]/50 text-[#ac3311] text-[10px] uppercase tracking-wider font-bold mb-3 w-fit">
-                        <BookOpen className="h-3.5 w-3.5 text-[#ac3311]" />
-                        <span>CERITA &amp; MISI</span>
-                    </div>
+                    <p className="text-xs font-semibold text-[#ac3311] mb-2">
+                        Cerita &amp; Misi
+                    </p>
                     <h1 className="text-[#0d0401] text-[28px] leading-[34px] font-extrabold tracking-tight mb-3">
                         Berawal dari Keresahan Mencari Ruang Kerja yang Jujur.
                     </h1>
@@ -181,9 +180,10 @@ export default async function AboutPage() {
                     {/* Editorial Warm Image Banner */}
                     <div className="relative w-full h-48 rounded-2xl overflow-hidden shadow-xs mb-4 bg-[#291c14]">
                         <Image
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_W8IxEEGUJwF8xLHEs0n93Df_G4_4o5fYtA7k1MQeon3M42l3C2k1jbLuGM9gjWeC5vmFR9jG_UUFeE8tkOWYp5vMFj5GvRY5nNEdNIhGluSlZWhapgCb4qo9UDDy4xh11BcW1MTtGP69fnI6WBXAD9e0NXhwFYONdFMeworUUVR2O-SsqZgNP2x94yvd-CWhz5-8vYH0_nGzg1wTZ1ZXTZsGLJ1g2bVthA1z_w"
-                            alt="Suasana kedai kopi artisanal specialty di Padang"
+                            src="/api/media/places/mumu-kopi/cover-opt.webp"
+                            alt="Suasana kedai kopi pilihan di Padang"
                             fill
+                            sizes="100vw"
                             className="object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0401]/85 via-[#0d0401]/30 to-transparent flex items-end p-4">
@@ -301,7 +301,7 @@ export default async function AboutPage() {
                     <div className="relative rounded-2xl overflow-hidden bg-[#291c14] p-5 text-[#fbf9f5] shadow-[0_12px_32px_-4px_rgba(41,28,20,0.2)] border border-[#e4e2de]/20 flex flex-col justify-between group">
                         <div
                             className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-overlay"
-                            style={{ backgroundImage: `url('https://lh3.googleusercontent.com/aida-public/AB6AXuDte2czXe38gSMiqAXgaS9kDMbc00R0hpfJ4OwZ0z2BExLusE3_uWBEV1duOroCmm7zCPT5atvGhcv2BtxLK7UBQgzeZZ_8YWXU2DeCqe9-ktX5RK3FZnVRqj5TzMutwi4HnS2ua-K1WdYPMzaC91cOhvcTdjQ99OJmWlPcldHsrWwwZxzXA59pWsypWuZhmi2gHF5MQRQabWKYr78W8mrEiQoVfS1RqJaxOzjhNw')` }}
+                            style={{ backgroundImage: `url('/api/media/places/tjuna-kopi/cover-opt.jpg')` }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0401] via-[#0d0401]/90 to-[#0d0401]/50" />
 
@@ -424,11 +424,13 @@ export default async function AboutPage() {
                         {/* Large Focus Image Card */}
                         <div className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-6 shadow-md transition-all md:col-span-7 md:min-h-[460px] md:p-8">
                             <Image
-                                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=75&fm=webp"
+                                src="/api/media/places/tjuna-kopi/cover-opt.jpg"
                                 alt="WFC Kondusif & Stopkontak di Padang"
                                 fill
+                                loading="lazy"
+                                decoding="async"
                                 sizes="(max-width: 768px) 100vw, 60vw"
-                                className="object-cover object-center brightness-[0.70] transition-transform duration-700 group-hover:scale-105"
+                                className="object-cover object-center brightness-[0.70] transition-transform duration-300 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                             <div className="relative z-10 text-white">
@@ -450,11 +452,13 @@ export default async function AboutPage() {
                             {/* Top Card: Mushola & Fasilitas */}
                             <div className="group relative flex h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-5 shadow-sm transition-all md:h-[222px] md:p-6">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=640&q=75&fm=webp"
+                                    src="/api/media/places/mumu-kopi/cover-opt.webp"
                                     alt="Kenyamanan Beribadah & Mushola"
                                     fill
+                                    loading="lazy"
+                                    decoding="async"
                                     sizes="(max-width: 768px) 100vw, 40vw"
-                                    className="object-cover object-center brightness-[0.65] transition-transform duration-700 group-hover:scale-105"
+                                    className="object-cover object-center brightness-[0.65] transition-transform duration-300 group-hover:scale-105"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                                 <div className="relative z-10">
@@ -475,11 +479,13 @@ export default async function AboutPage() {
                             {/* Bottom Card: Area Non-Smoking */}
                             <div className="group relative flex h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-5 shadow-sm transition-all md:h-[222px] md:p-6">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=640&q=75&fm=webp"
+                                    src="/api/media/places/tjuna-kopi/cover-opt.jpg"
                                     alt="Area Smoking & Non-Smoking Terpisah"
                                     fill
+                                    loading="lazy"
+                                    decoding="async"
                                     sizes="(max-width: 768px) 100vw, 40vw"
-                                    className="object-cover object-center brightness-[0.65] transition-transform duration-700 group-hover:scale-105"
+                                    className="object-cover object-center brightness-[0.65] transition-transform duration-300 group-hover:scale-105"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                                 <div className="relative z-10">
@@ -682,7 +688,7 @@ export default async function AboutPage() {
                         {TEAM_MEMBERS.map((member) => (
                             <div
                                 key={member.name}
-                                className="group flex flex-col justify-between rounded-3xl border border-[#E7E0D5] bg-white p-4 shadow-[0_4px_20px_-4px_rgba(25,18,13,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5C35]/40 hover:shadow-[0_16px_36px_-8px_rgba(25,18,13,0.1)] sm:p-5"
+                                className="group flex flex-col justify-between rounded-3xl border border-[#E7E0D5] bg-white p-4 shadow-[0_4px_20px_-4px_rgba(25,18,13,0.04)] transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#FF5C35]/40 hover:shadow-[0_16px_36px_-8px_rgba(25,18,13,0.1)] sm:p-5"
                             >
                                 <div>
                                     <div className="relative mb-4 aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#F4EFEB]">

@@ -251,7 +251,7 @@ export function RandomPlaceModal({
                     <div className="mt-5 space-y-4">
                         {/* Selector Kategori / Aktivitas */}
                         <div>
-                            <label className="mb-2 block text-[11px] font-black uppercase tracking-wider text-[#FF5C35]">
+                            <label className="mb-2 block text-xs font-bold text-[#FF5C35]">
                                 1. Kebutuhan / Suasana
                             </label>
                             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -277,7 +277,7 @@ export function RandomPlaceModal({
 
                         {/* Selector Area */}
                         <div>
-                            <label className="mb-2 block text-[11px] font-black uppercase tracking-wider text-[#FF5C35]">
+                            <label className="mb-2 block text-xs font-bold text-[#FF5C35]">
                                 2. Wilayah di Padang
                             </label>
                             <div className="flex flex-wrap gap-1.5">

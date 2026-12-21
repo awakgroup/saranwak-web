@@ -65,7 +65,7 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
 
     return (
         <article
-            className="group relative flex h-[270px] sm:h-[380px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0d0401] p-4 sm:p-5 text-white shadow-xs sm:shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-[#ac3311]/50 hover:shadow-xl active:scale-[0.99]"
+            className="group relative flex h-[270px] sm:h-[380px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0d0401] p-4 sm:p-5 text-white shadow-xs sm:shadow-bento transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#ac3311]/50 hover:shadow-xl active:scale-[0.99]"
         >
             {/* Full Card Clickable Link */}
             <Link
