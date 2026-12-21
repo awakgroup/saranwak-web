@@ -133,11 +133,9 @@ export function HomeHeroSection() {
                         Jelajahi Kota Padang
                     </p>
 
-                    {/* Bold Punchy Headline - Stacked 3 lines to never collide with illustration */}
-                    <h1 className="text-[#0d0401] text-[27px] leading-[32px] font-extrabold tracking-tight mt-1 mb-2 max-w-[190px]">
-                        Jelajahi.<br />
-                        Ngopi.<br />
-                        <span className="text-[#ac3311]">Produktif.</span>
+                    {/* Direct Headline */}
+                    <h1 className="text-[#0d0401] text-[25px] leading-[31px] font-extrabold tracking-tight mt-1 mb-2 max-w-[225px]">
+                        Cari tempat ngopi &amp; nugas di Padang.
                     </h1>
 
                     {/* Subtitle */}
@@ -149,7 +147,7 @@ export function HomeHeroSection() {
                     <Link
                         href="/places?category=coffee-shop"
                         aria-label="Jelajahi spot ngopi di Explore"
-                        className="w-full bg-white shadow-sm border border-[#e4e2de]/80 rounded-full h-11 px-3.5 flex items-center justify-between transition-all hover:border-[#ac3311]/40 active:scale-[0.99]"
+                        className="w-full bg-white shadow-sm border border-[#e4e2de]/80 rounded-full h-11 px-3.5 flex items-center justify-between transition-[border-color,transform] duration-150 ease-out hover:border-[#ac3311]/40 active:scale-[0.99]"
                     >
                         <span className="flex items-center gap-2 flex-1 min-w-0 mr-1.5">
                             <Search className="h-4 w-4 text-[#80756f] shrink-0" />
@@ -167,25 +165,25 @@ export function HomeHeroSection() {
                 <div className="px-4 mt-3.5 mb-1">
                     <div className="grid grid-cols-4 gap-2 text-center">
                         <Link href="/places?tags=wfc" className="flex flex-col items-center group">
-                            <div className="w-12 h-12 rounded-full bg-[#ff6e48]/15 group-hover:bg-[#ff6e48]/25 flex items-center justify-center text-[#ac3311] transition-all group-active:scale-95 shadow-xs mb-1">
+                            <div className="w-12 h-12 rounded-full bg-[#ff6e48]/15 group-hover:bg-[#ff6e48]/25 flex items-center justify-center text-[#ac3311] transition-colors duration-150 group-active:scale-95 shadow-xs mb-1">
                                 <Laptop className="h-5 w-5" />
                             </div>
                             <span className="text-[11px] font-semibold text-[#0d0401]">WFC &amp; Nugas</span>
                         </Link>
                         <Link href="/places?category=coffee-shop" className="flex flex-col items-center group">
-                            <div className="w-12 h-12 rounded-full bg-[#ffddb8] group-hover:bg-[#ffb95f] flex items-center justify-center text-[#653e00] transition-all group-active:scale-95 shadow-xs mb-1">
+                            <div className="w-12 h-12 rounded-full bg-[#ffddb8] group-hover:bg-[#ffb95f] flex items-center justify-center text-[#653e00] transition-colors duration-150 group-active:scale-95 shadow-xs mb-1">
                                 <Coffee className="h-5 w-5" />
                             </div>
                             <span className="text-[11px] font-semibold text-[#0d0401]">Semua Spot</span>
                         </Link>
                         <Link href="/places?openNow=true" className="flex flex-col items-center group">
-                            <div className="w-12 h-12 rounded-full bg-[#291c14] group-hover:bg-[#4e4540] flex items-center justify-center text-[#ffdbd1] transition-all group-active:scale-95 shadow-xs mb-1">
+                            <div className="w-12 h-12 rounded-full bg-[#291c14] group-hover:bg-[#4e4540] flex items-center justify-center text-[#ffdbd1] transition-colors duration-150 group-active:scale-95 shadow-xs mb-1">
                                 <Moon className="h-5 w-5" />
                             </div>
                             <span className="text-[11px] font-semibold text-[#0d0401]">Buka Sekarang</span>
                         </Link>
                         <Link href="/places?tags=outdoor" className="flex flex-col items-center group">
-                            <div className="w-12 h-12 rounded-full bg-[#ffdbd1] group-hover:bg-[#ffb4a1] flex items-center justify-center text-[#ac3311] transition-all group-active:scale-95 shadow-xs mb-1">
+                            <div className="w-12 h-12 rounded-full bg-[#ffdbd1] group-hover:bg-[#ffb4a1] flex items-center justify-center text-[#ac3311] transition-colors duration-150 group-active:scale-95 shadow-xs mb-1">
                                 <Trees className="h-5 w-5" />
                             </div>
                             <span className="text-[11px] font-semibold text-[#0d0401]">Outdoor</span>

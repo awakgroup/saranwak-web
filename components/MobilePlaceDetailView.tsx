@@ -262,7 +262,7 @@ export function MobilePlaceDetailView({
                 <section className="px-4 pt-4 pb-2">
                     <div className="flex flex-col gap-1.5">
                         <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#ffdbd1] text-[#881f00] font-bold text-[10px] uppercase tracking-wider">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#ffdbd1] text-[#881f00] font-bold text-[11px]">
                                 Terpilih Saranwak
                             </span>
                             <span className="text-[#4e4540] font-bold text-[11px]">
@@ -275,7 +275,7 @@ export function MobilePlaceDetailView({
                         </h1>
 
                         <p className="text-[13.5px] text-[#ac3311] font-semibold leading-snug">
-                            {place.short_description || "Co-Working Sanctuary & Artisanal Brews"}
+                            {place.short_description || "Kedai kopi & spot WFC pilihan di Padang"}
                         </p>
                     </div>
 
