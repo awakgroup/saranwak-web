@@ -16,13 +16,12 @@ export function HomePromoBento() {
             <div className="block sm:hidden w-full px-4 mt-5">
                 <div className="relative rounded-2xl overflow-hidden bg-[#291c14] p-4 text-white shadow-md border border-white/10 flex flex-col justify-between group">
                     <div
-                        className="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-overlay group-hover:scale-105 transition-transform duration-500"
+                        className="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-overlay group-hover:scale-105 transition-transform duration-300"
                         style={{
-                            backgroundImage: `url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=640&q=75&fm=webp")`,
+                            backgroundImage: `url("/api/media/places/mumu-kopi/cover-opt.webp")`,
                         }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-[#0d0401] via-[#0d0401]/85 to-[#0d0401]/40" />
-                    <div className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-[#ff6e48]/20 blur-2xl pointer-events-none" />
 
                     <div className="relative z-10 flex flex-col items-start mb-2">
                         <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ac3311]/30 backdrop-blur-sm border border-[#ffdbd1]/30 text-[#ffddb8] text-[9.5px] font-bold tracking-wider uppercase mb-1.5">
@@ -115,13 +114,12 @@ export function HomePromoBento() {
                     </div>
 
                     {/* Card 2: Partner Spotlight & Community Events */}
-                    <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#2A180E] via-[#1E130B] to-[#140D08] p-6 text-white shadow-md transition-all duration-300 hover:border-[#FDBA74]/50 hover:shadow-xl sm:p-7">
-                        <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-gradient-to-br from-[#FDBA74]/20 to-[#FF5C35]/10 blur-2xl" />
+                    <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-[#1E130B] p-6 text-white shadow-md transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#FDBA74]/50 hover:shadow-xl sm:p-7">
 
                         <div className="relative z-10 mb-4 flex items-start justify-between gap-4">
-                            <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#D4C9C3]">
+                            <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-[#D4C9C3]">
                                 <Calendar className="h-3.5 w-3.5 text-[#FDBA74]" />
-                                <span>MITRA KEDAI &amp; EVENT</span>
+                                <span>Mitra Kedai &amp; Event</span>
                             </span>
                             <span className="rounded-md bg-white/10 px-2 py-0.5 text-xs font-semibold text-white/80">
                                 Partner Program

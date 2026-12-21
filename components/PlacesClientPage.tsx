@@ -615,7 +615,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                             </span>
                             {isNearbyActive && (
                                 <span className="text-emerald-700 font-bold flex items-center gap-1">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-ping" />
+                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                                     Urutan GPS terdekat
                                 </span>
                             )}
@@ -626,10 +626,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                     {isNearbyActive && userCoords && (
                         <div className="mx-5 mt-2.5 flex items-center justify-between gap-2 rounded-2xl border border-emerald-600/25 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 shadow-2xs">
                             <div className="flex items-center gap-1.5 min-w-0">
-                                <span className="relative flex h-2 w-2 shrink-0">
-                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-600 opacity-75" />
-                                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
-                                </span>
+                                <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
                                 <span className="truncate">Urutan cafe terdekat dari posisimu</span>
                             </div>
                             <button
@@ -648,33 +645,29 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                     {/* Background Cover Image with Atmospheric Soft Overlay */}
                     <div className="pointer-events-none absolute inset-0">
                         <Image
-                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=75&fm=webp"
-                            alt="Explore coffee shops in Padang"
+                            src="/api/media/places/mumu-kopi/cover-opt.webp"
+                            alt="Suasana coffee shop di Padang"
                             fill
                             loading="lazy"
                             decoding="async"
                             sizes="(max-width: 1280px) 100vw, 1280px"
-                            className="object-cover object-center brightness-[0.65] contrast-105"
+                            className="object-cover object-center brightness-[0.6] contrast-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30" />
                         <div className="absolute inset-0 bg-gradient-to-r from-[#19120D]/95 via-[#19120D]/50 to-transparent" />
                     </div>
 
-                    {/* Ambient Glow */}
-                    <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gradient-to-br from-[#FF5C35]/30 to-[#FDBA74]/20 blur-3xl" />
-
                     {/* Hero Content Header */}
                     <div className="relative z-10 max-w-3xl px-6 pb-4 pt-10 sm:px-12 sm:pt-14 lg:px-16">
                         {viewMode === "map" ? (
                             <>
-                                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#FF5C35]/30 bg-[#FFECE5] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#D8431F] backdrop-blur-md">
-                                    <span className="h-2 w-2 animate-ping rounded-full bg-[#FF5C35]" />
-                                    <span>PETA DIGITAL &amp; SPOT WFC PADANG</span>
-                                </div>
+                                <p className="mb-3 text-xs font-semibold text-[#FDBA74] sm:text-sm">
+                                    Peta spot WFC · Kota Padang
+                                </p>
 
                                 <h1 className="font-sans text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl">
                                     Peta Interaktif, <br />
-                                    <span className="font-serif font-normal italic bg-gradient-to-r from-[#FDBA74] via-[#FF8E68] to-[#FF5C35] bg-clip-text text-transparent">
+                                    <span className="font-serif font-normal italic text-[#FDBA74]">
                                         Jelajahi Spot Ngopi di Padang
                                     </span>
                                 </h1>
@@ -685,14 +678,13 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                             </>
                         ) : (
                             <>
-                                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#FDBA74] backdrop-blur-md">
-                                    <span className="h-2 w-2 animate-ping rounded-full bg-[#FF5C35]" />
-                                    <span>DIREKTORI &amp; EXPLORE KOTA PADANG</span>
-                                </div>
+                                <p className="mb-3 text-xs font-semibold text-[#FDBA74] sm:text-sm">
+                                    Direktori terkurasi · Kota Padang
+                                </p>
 
                                 <h1 className="font-sans text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl">
                                     Temukan Sanctuary Ngopi &amp; Nugas di Kota Padang <br />
-                                    <span className="font-serif font-normal italic bg-gradient-to-r from-[#FDBA74] via-[#FF8E68] to-[#FF5C35] bg-clip-text text-transparent">
+                                    <span className="font-serif font-normal italic text-[#FDBA74]">
                                         Ngopi Enak, Nugas Tenang
                                     </span>
                                 </h1>

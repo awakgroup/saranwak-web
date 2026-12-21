@@ -225,7 +225,7 @@ export function HomeHeroSection() {
                             {/* Headline */}
                             <h1 className="font-sans text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
                                 Ngopi Enak, <br />
-                                <span className="font-serif font-normal italic bg-gradient-to-r from-[#FDBA74] via-[#FF8E68] to-[#FF5C35] bg-clip-text text-transparent">
+                                <span className="font-serif font-normal italic text-[#FDBA74]">
                                     Nugas Tenang di Kota Padang
                                 </span>
                             </h1>

@@ -304,7 +304,6 @@ export default async function AboutPage() {
                             style={{ backgroundImage: `url('https://lh3.googleusercontent.com/aida-public/AB6AXuDte2czXe38gSMiqAXgaS9kDMbc00R0hpfJ4OwZ0z2BExLusE3_uWBEV1duOroCmm7zCPT5atvGhcv2BtxLK7UBQgzeZZ_8YWXU2DeCqe9-ktX5RK3FZnVRqj5TzMutwi4HnS2ua-K1WdYPMzaC91cOhvcTdjQ99OJmWlPcldHsrWwwZxzXA59pWsypWuZhmi2gHF5MQRQabWKYr78W8mrEiQoVfS1RqJaxOzjhNw')` }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0401] via-[#0d0401]/90 to-[#0d0401]/50" />
-                        <div className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-[#ff6e48]/20 blur-2xl pointer-events-none" />
 
                         <div className="relative z-10 flex items-start justify-between gap-3 mb-2.5">
                             <div className="flex flex-col items-start flex-1 min-w-0">
@@ -649,11 +648,7 @@ export default async function AboutPage() {
             <section className="w-full pb-8 sm:pb-16 lg:pb-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
                     <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#382B22] bg-[#1F1610] p-5 text-[#F6DED0] shadow-xl sm:p-8 md:p-12">
-                        <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#FF5C35] opacity-25 blur-3xl" />
                         <div className="relative z-10 max-w-2xl">
-                            <span className="mb-1.5 block text-xs font-bold uppercase tracking-widest text-[#FDBA74]">
-                                VISI JANGKA PANJANG
-                            </span>
                             <h2 className="mb-2 font-sans text-xl font-extrabold text-white sm:text-2xl md:text-3xl">
                                 Menjadi Kompas Kopi Terpercaya di Kota Padang
                             </h2>

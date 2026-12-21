@@ -31,9 +31,7 @@ const reasons = [
 
 export function WhySaranwak() {
     return (
-        <section className="relative overflow-hidden rounded-[32px] border border-[#E7D8C8] bg-[#FFFDF8]/80 p-4 shadow-[0_18px_60px_rgba(47,35,25,0.06)] backdrop-blur sm:p-6 lg:p-8">
-            <div className="pointer-events-none absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F2C38B]/25 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[#1F5A4A]/10 blur-3xl" />
+        <section className="relative overflow-hidden rounded-[32px] border border-[#E7D8C8] bg-[#FFFDF8] p-4 shadow-[0_18px_60px_rgba(47,35,25,0.06)] sm:p-6 lg:p-8">
 
             <div className="relative">
                 <div className="grid gap-5 lg:grid-cols-[0.9fr_1.4fr] lg:items-end">

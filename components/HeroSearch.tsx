@@ -70,9 +70,7 @@ export function HeroSearch() {
 
     return (
         <section className="mt-8 w-full">
-            <div className="relative max-w-3xl overflow-hidden rounded-[32px] border border-[#EADCCB] bg-[#FFFDF8]/90 p-4 shadow-[0_24px_80px_rgba(45,33,24,0.10)] backdrop-blur md:p-5">
-                <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[#F3C48E]/30 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-[#1F5A4A]/10 blur-3xl" />
+            <div className="relative max-w-3xl overflow-hidden rounded-[32px] border border-[#EADCCB] bg-[#FFFDF8] p-4 shadow-[0_24px_80px_rgba(45,33,24,0.10)] md:p-5">
 
                 <div className="relative">
                     <div className="mb-5 flex flex-col gap-4 border-b border-[#EADCCB] pb-5 sm:flex-row sm:items-start sm:justify-between">

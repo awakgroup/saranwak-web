@@ -84,10 +84,7 @@ export function OpenStatusBadge({
                         className,
                     ].join(" ")}
                 >
-                    <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
-                    </span>
+                    <span className="inline-flex h-2 w-2 rounded-full bg-amber-500" />
                     <span>Buka 24 Jam Non-Stop</span>
                 </div>
             );
@@ -101,10 +98,7 @@ export function OpenStatusBadge({
                         className,
                     ].join(" ")}
                 >
-                    <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                    </span>
+                    <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                     <span>Buka Sekarang</span>
                     <span className="text-emerald-700/60">•</span>
                     <span className="font-medium text-emerald-700">{status.detailLabel}</span>
@@ -136,10 +130,7 @@ export function OpenStatusBadge({
                     className,
                 ].join(" ")}
             >
-                <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-                    <span className="relative inline-flex h-full w-full rounded-full bg-amber-400" />
-                </span>
+                <span className="inline-flex h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-amber-400" />
                 <span>24 Jam</span>
             </span>
         );
@@ -153,10 +144,7 @@ export function OpenStatusBadge({
                     className,
                 ].join(" ")}
             >
-                <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                    <span className="relative inline-flex h-full w-full rounded-full bg-[#10B981]" />
-                </span>
+                <span className="inline-flex h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#10B981]" />
                 <span>Buka</span>
             </span>
         );

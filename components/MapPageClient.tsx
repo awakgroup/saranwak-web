@@ -398,7 +398,7 @@ export function MapPageClient({ places: initialPlaces }: MapPageClientProps) {
 
                             <h1 className="font-sans text-2xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
                                 Peta Interaktif, Jelajahi <br className="hidden sm:inline" />
-                                <span className="font-serif font-normal italic bg-gradient-to-r from-[#FDBA74] via-[#FF8E68] to-[#FF5C35] bg-clip-text text-transparent">
+                                <span className="font-serif font-normal italic text-[#FDBA74]">
                                     Spot Ngopi di Padang
                                 </span>
                             </h1>

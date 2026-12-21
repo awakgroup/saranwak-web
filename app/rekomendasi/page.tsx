@@ -211,7 +211,7 @@ function HeroSection() {
             {/* Background Image */}
             <div className="absolute inset-0">
                 <Image
-                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=75&fm=webp"
+                    src="/api/media/places/tjuna-kopi/cover-opt.jpg"
                     alt="Curated coffee recommendations in Padang"
                     fill
                     priority

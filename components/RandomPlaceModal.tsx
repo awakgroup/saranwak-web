@@ -305,10 +305,7 @@ export function RandomPlaceModal({
                         <div className="rounded-2xl border border-[#EBE5DC] bg-[#FAF7F2] p-3.5">
                             <label className="flex cursor-pointer items-center justify-between gap-3">
                                 <span className="flex items-center gap-2 text-xs font-bold text-[#19120D]">
-                                    <span className="relative flex h-2 w-2">
-                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
-                                    </span>
+                                    <span className="inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
                                     <span>Hanya pilih tempat yang buka sekarang</span>
                                 </span>
                                 <input
