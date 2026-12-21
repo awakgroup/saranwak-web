@@ -1572,30 +1572,38 @@ function makeQuickSummary(place: PlaceDetail, tags: Tag[]) {
     const activityTags = getActivityTagNames(tags);
     const facilityTags = getTagNamesByType(tags, "facility");
     const areaText = place.area || place.city || "Padang";
+    const hours = (place.opening_hours || "").trim();
 
-    const leadNote =
+    let firstCharDesc = "";
+    if (Array.isArray(place.characteristics) && place.characteristics.length > 0) {
+        const firstChar = place.characteristics[0];
+        firstCharDesc =
+            typeof firstChar === "string"
+                ? firstChar.trim()
+                : firstChar?.description?.trim() || "";
+    }
+
+    const coreNote =
         place.short_description?.trim() ||
-        `Buat kamu yang lagi cari spot di kawasan ${areaText}, ${place.name} layak masuk daftar.`;
+        firstCharDesc ||
+        `${place.name} di kawasan ${areaText} cocok buat kamu yang lagi cari suasana baru di Padang.`;
 
-    const parts: string[] = [`Saran Wak: ${leadNote}`];
-
-    if (place.opening_hours?.trim()) {
-        parts.push(`Jam bukanya ${place.opening_hours.trim()}.`);
+    // Pick one contextual tip without repeating the same 4-slot tail on every place
+    let tip = "";
+    if (/0[1-4]\.00|0[1-4]:00|24\s*jam/i.test(hours)) {
+        tip = `Enaknya, di sini buka sampai larut (${hours}), jadi aman kalau butuh spot begadang atau ngobrol malam.`;
+    } else if (facilityTags.includes("WiFi") && facilityTags.includes("Colokan")) {
+        tip =
+            activityTags.length > 0
+                ? `Sudah ada Wi-Fi dan colokan, paling masuk akal buat ${activityTags.slice(0, 2).join(" atau ")}.`
+                : `Sudah ada Wi-Fi dan colokan untuk kerja atau nugas santai.`;
+    } else if (activityTags.length > 0) {
+        tip = `Biasanya ramai dicari buat ${activityTags.slice(0, 2).join(" dan ")}.`;
+    } else if (place.price_range?.trim()) {
+        tip = `Siapkan budget sekitar ${place.price_range.trim()} untuk pesan di sini.`;
     }
 
-    if (place.price_range?.trim()) {
-        parts.push(`Kisaran harga ${place.price_range.trim()}.`);
-    }
-
-    if (activityTags.length > 0) {
-        parts.push(`Paling pas buat ${activityTags.slice(0, 3).join(", ")}.`);
-    }
-
-    if (facilityTags.length > 0) {
-        parts.push(`Yang tersedia di sini: ${facilityTags.slice(0, 4).join(", ")}.`);
-    }
-
-    return parts.join(" ");
+    return tip ? `${coreNote} ${tip}` : coreNote;
 }
 
 function makeWhatsappShareUrl(place: PlaceDetail) {

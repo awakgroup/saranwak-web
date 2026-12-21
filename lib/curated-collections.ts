@@ -364,12 +364,12 @@ export function getBrandKey(name?: string | null): string {
     return firstWord || (name || "").toLowerCase().trim();
 }
 
-export function getCollectionTradeOff(
+function buildTradeOffCandidates(
     place: Place,
     collection: CuratedCollection
-): string {
+): string[] {
     const tags = extractPlaceTagSlugs(place);
-    const { min } = getPlacePriceBounds(place);
+    const { min, max } = getPlacePriceBounds(place);
     const freshness = getFreshnessInfo(place);
     const hours = (place.opening_hours || "").toLowerCase();
     const area = place.area || "Padang";
@@ -377,60 +377,94 @@ export function getCollectionTradeOff(
 
     if (/0[1-4]\.00|0[1-4]:00|24\s*jam/.test(hours)) {
         candidates.push(
-            "Buka sampai larut/dini hari; makin malam biasanya makin ramai buat ngobrol."
+            `Buka sampai larut (${place.opening_hours}); makin malam makin ramai buat ngobrol.`
         );
     } else if (/1[4-7]\.00|1[4-7]:00/.test(hours.split("-")[0] || "")) {
         candidates.push(
-            `Baru buka siang/sore (${place.opening_hours}); kurang cocok kalau kamu cari kopi pagi.`
+            `Baru buka siang/sore (${place.opening_hours}); kurang cocok buat ngopi pagi.`
         );
     }
 
     if (collection.slug === "nugas-wfc" && tags.has("rame")) {
         candidates.push(
-            "Jam sore ke malam cenderung ramai; paling tenang datang pagi atau sebelum jam 3 sore."
+            `Sore–malam di ${place.name} cenderung hidup dan agak ramai; datang pagi lebih tenang.`
         );
     }
     if (collection.slug === "outdoor" && !tags.has("ac")) {
         candidates.push(
-            "Area terbuka bergantung cuaca Padang; siapkan opsi duduk beratap saat siang terik atau hujan."
+            `Dominan area terbuka di ${area}; siapkan opsi pindah ke bagian beratap kalau hujan.`
         );
     }
-    if (min > 0 && min >= 23000 && collection.slug !== "murah") {
+    if (max >= 50000 || (min > 0 && min >= 23000 && collection.slug !== "murah")) {
         candidates.push(
-            `Menu mulai ${getStartingPriceLabel(place)}, sedikit di atas rata-rata kafe hemat mahasiswa.`
+            `Range harga ${place.price_range || `mulai ${getStartingPriceLabel(place)}`}, agak di atas rata-rata kafe hemat.`
         );
     }
     if (!tags.has("colokan") && collection.slug !== "outdoor") {
         candidates.push(
-            "Colokan tidak merata di semua meja; pastikan baterai laptop cukup aman."
+            `Colokan di ${area} tidak selalu dekat tiap meja; bawa baterai penuh biar aman.`
         );
     }
     if (!tags.has("wifi") && collection.slug !== "outdoor") {
         candidates.push(
-            "Sebaiknya siap tethering HP sebagai cadangan kalau Wi-Fi lagi penuh."
+            `Info Wi-Fi belum terkonfirmasi stabil; siapkan tethering HP sebagai cadangan.`
         );
     }
-    if (!tags.has("parkir-mobil") && !tags.has("indoor")) {
+    if (!tags.has("musholla")) {
         candidates.push(
-            `Parkir & meja di sekitar ${area} agak padat saat malam minggu.`
+            `Belum ada catatan musholla khusus di dalam area kedai.`
+        );
+    }
+    if (!tags.has("parkir-mobil")) {
+        candidates.push(
+            `Akses parkir mobil di sekitar ${area} agak terbatas saat jam ramai.`
         );
     }
     if (freshness.status === "aging" || freshness.status === "stale") {
         candidates.push(
-            `Terakhir dicek ${freshness.formattedDate}; cek IG resminya kalau mau datang mepet jam tutup.`
+            `Data terakhir dicek ${freshness.formattedDate}; cek IG resminya kalau datang mepet jam tutup.`
         );
     }
 
-    if (candidates.length === 0) {
-        return `Kawasan ${area} cukup ramai saat jam pulang kerja dan akhir pekan.`;
-    }
+    candidates.push(
+        `Kawasan ${area} cukup padat saat jam pulang kerja dan akhir pekan.`
+    );
+    candidates.push(
+        `Meja favorit di ${place.name} cepat terisi saat sore menjelang malam.`
+    );
 
-    // Pick deterministically by slug so adjacent cards get distinct trade-offs
+    return candidates;
+}
+
+export function getCollectionTradeOff(
+    place: Place,
+    collection: CuratedCollection
+): string {
+    const candidates = buildTradeOffCandidates(place, collection);
     const hash = Array.from(place.slug || place.name).reduce(
         (acc, ch) => acc + ch.charCodeAt(0),
         0
     );
     return candidates[hash % candidates.length];
+}
+
+export function assignCollectionTradeOffs(
+    places: Place[],
+    collection: CuratedCollection
+): Map<string | number, string> {
+    const used = new Set<string>();
+    const result = new Map<string | number, string>();
+
+    for (const place of places) {
+        const candidates = buildTradeOffCandidates(place, collection);
+        const picked =
+            candidates.find((c) => !used.has(c)) ??
+            `${place.name} di ${place.area || "Padang"} paling nyaman dikunjungi di luar jam padat akhir pekan.`;
+        used.add(picked);
+        result.set(place.id, picked);
+    }
+
+    return result;
 }
 
 export function getCollectionExploreHref(collection: CuratedCollection): string {

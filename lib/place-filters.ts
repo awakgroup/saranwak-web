@@ -76,11 +76,11 @@ export const priceFilterOptions: PriceFilterOption[] = [
         value: "under-20k",
     },
     {
-        label: "Mulai Rp 20–25rb",
+        label: "Mulai Rp 20–24rb",
         value: "20k-25k",
     },
     {
-        label: "Mulai > Rp 25rb",
+        label: "Mulai ≥ Rp 25rb / Premium",
         value: "above-25k",
     },
 ];
@@ -130,7 +130,7 @@ export function matchStartingPrice(
 ): boolean {
     if (selectedPrice === "all") return true;
 
-    const { min } = getPlacePriceBounds(place);
+    const { min, max } = getPlacePriceBounds(place);
     if (!min || min <= 0) return false;
 
     if (selectedPrice === "under-20k") {
@@ -138,11 +138,11 @@ export function matchStartingPrice(
     }
 
     if (selectedPrice === "20k-25k") {
-        return min >= 20000 && min <= 25000;
+        return min >= 20000 && min < 25000;
     }
 
     if (selectedPrice === "above-25k") {
-        return min > 25000;
+        return min >= 25000 || max >= 50000;
     }
 
     return false;
@@ -163,7 +163,7 @@ export function getAvailablePriceFilterOptions(
 }
 
 export function getStartingPriceLabel(place: PriceSource): string {
-    const { min } = getPlacePriceBounds(place);
+    const { min, max } = getPlacePriceBounds(place);
     if (min > 0) {
         return `Rp ${Math.round(min / 1000)}k`;
     }

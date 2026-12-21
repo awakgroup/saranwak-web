@@ -7,10 +7,10 @@ import { ArrowLeft, ChevronRight, HelpCircle, Lightbulb, MapPin, Sparkles } from
 
 import { PlaceCard } from "@/components/PlaceCard";
 import {
+    assignCollectionTradeOffs,
     CURATED_COLLECTIONS,
     extractPlaceTagSlugs,
     getCollectionExploreHref,
-    getCollectionTradeOff,
     getCuratedCollection,
     selectCollectionPlaces,
     type CuratedCollection,
@@ -132,6 +132,7 @@ export default async function CuratedCollectionPage({
         collection,
         matchedPlaces
     );
+    const tradeOffMap = assignCollectionTradeOffs(top5, collection);
     const visiblePlaces = [...top5, ...alternatives];
     const exploreHref = getCollectionExploreHref(collection);
 
@@ -324,7 +325,7 @@ export default async function CuratedCollectionPage({
                                 const reason =
                                     collection.getReason?.(place) ||
                                     `Cocok untuk ${collection.shortTitle}`;
-                                const tradeOff = getCollectionTradeOff(place, collection);
+                                const tradeOff = tradeOffMap.get(place.id) || "";
                                 const price = getStartingPriceLabel(place);
                                 const freshness = getFreshnessInfo(place);
 
