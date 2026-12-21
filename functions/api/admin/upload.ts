@@ -1,4 +1,9 @@
-type Env = {
+import {
+    isAdminAuthenticated,
+    type AdminAuthEnv,
+} from "../../_lib/admin-auth";
+
+type Env = AdminAuthEnv & {
     MEDIA_BUCKET?: R2Bucket;
     R2_PUBLIC_URL?: string;
 };
@@ -12,15 +17,6 @@ const ALLOWED_MIME_TYPES: Record<string, string> = {
     "image/png": "png",
     "image/avif": "avif",
 };
-
-function isAdminAuthenticated(request: Request) {
-    const cookie = request.headers.get("Cookie") || "";
-
-    return cookie
-        .split(";")
-        .map((item) => item.trim())
-        .some((item) => item === "saranwak_admin_session=active");
-}
 
 function jsonResponse(body: unknown, status = 200) {
     return Response.json(body, {
@@ -66,7 +62,7 @@ function extractMediaKeyFromUrlOrKey(value?: string | null) {
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
-    if (!isAdminAuthenticated(context.request)) {
+    if (!(await isAdminAuthenticated(context.request, context.env))) {
         return jsonResponse(
             { success: false, message: "Unauthorized. Silakan login ulang." },
             401
@@ -150,7 +146,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 };
 
 export const onRequestDelete: PagesFunction<Env> = async (context) => {
-    if (!isAdminAuthenticated(context.request)) {
+    if (!(await isAdminAuthenticated(context.request, context.env))) {
         return jsonResponse(
             { success: false, message: "Unauthorized. Silakan login ulang." },
             401

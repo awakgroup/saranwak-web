@@ -1,16 +1,7 @@
+import { buildSessionCookie } from "../../_lib/admin-auth";
+
 export const onRequestPost: PagesFunction = async (context) => {
-    const isHttps = context.request.url.startsWith("https:");
-    const cookieParts = [
-        "saranwak_admin_session=",
-        "Path=/",
-        "HttpOnly",
-        "SameSite=Lax",
-        "Max-Age=0",
-    ];
-    if (isHttps) {
-        cookieParts.push("Secure");
-    }
-    const cookie = cookieParts.join("; ");
+    const cookie = buildSessionCookie("", context.request.url, 0);
 
     return Response.json(
         {

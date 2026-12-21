@@ -1,7 +1,10 @@
-type Env = {
-    ADMIN_USERNAME?: string;
-    ADMIN_PASSWORD?: string;
-};
+import {
+    buildSessionCookie,
+    createAdminSessionToken,
+    type AdminAuthEnv,
+} from "../../_lib/admin-auth";
+
+type Env = AdminAuthEnv;
 
 type LoginPayload = {
     username?: string;
@@ -38,18 +41,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             );
         }
 
-        const isHttps = context.request.url.startsWith("https:");
-        const cookieParts = [
-            "saranwak_admin_session=active",
-            "Path=/",
-            "HttpOnly",
-            "SameSite=Lax",
-            "Max-Age=86400",
-        ];
-        if (isHttps) {
-            cookieParts.push("Secure");
-        }
-        const cookie = cookieParts.join("; ");
+        const token = await createAdminSessionToken(username, context.env, 86400);
+        const cookie = buildSessionCookie(token, context.request.url, 86400);
 
         return Response.json(
             {

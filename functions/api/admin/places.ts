@@ -1,4 +1,9 @@
-type Env = {
+import {
+    isAdminAuthenticated,
+    type AdminAuthEnv,
+} from "../../_lib/admin-auth";
+
+type Env = AdminAuthEnv & {
     DB: D1Database;
 };
 
@@ -128,7 +133,7 @@ function parseCharacteristicsJson(value: unknown) {
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
     try {
-        if (!isAdminAuthenticated(context.request)) {
+        if (!(await isAdminAuthenticated(context.request, context.env))) {
             return unauthorizedResponse();
         }
 
@@ -297,7 +302,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
     try {
-        if (!isAdminAuthenticated(context.request)) {
+        if (!(await isAdminAuthenticated(context.request, context.env))) {
             return unauthorizedResponse();
         }
 
@@ -406,7 +411,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
 export const onRequestPatch: PagesFunction<Env> = async (context) => {
     try {
-        if (!isAdminAuthenticated(context.request)) {
+        if (!(await isAdminAuthenticated(context.request, context.env))) {
             return unauthorizedResponse();
         }
 
@@ -576,7 +581,7 @@ export const onRequestPatch: PagesFunction<Env> = async (context) => {
 
 export const onRequestDelete: PagesFunction<Env> = async (context) => {
     try {
-        if (!isAdminAuthenticated(context.request)) {
+        if (!(await isAdminAuthenticated(context.request, context.env))) {
             return unauthorizedResponse();
         }
 
@@ -767,15 +772,6 @@ function validatePayload(payload: PlacePayload) {
     }
 
     return "";
-}
-
-function isAdminAuthenticated(request: Request) {
-    const cookie = request.headers.get("Cookie") || "";
-
-    return cookie
-        .split(";")
-        .map((item) => item.trim())
-        .some((item) => item === "saranwak_admin_session=active");
 }
 
 function unauthorizedResponse() {

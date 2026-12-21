@@ -1,4 +1,9 @@
-export const onRequest: PagesFunction = async (context) => {
+import {
+    isAdminAuthenticated,
+    type AdminAuthEnv,
+} from "../_lib/admin-auth";
+
+export const onRequest: PagesFunction<AdminAuthEnv> = async (context) => {
     const url = new URL(context.request.url);
 
     // Allow login page, its subpaths, and the admin PWA manifest without session
@@ -10,10 +15,9 @@ export const onRequest: PagesFunction = async (context) => {
         return context.next();
     }
 
-    const cookie = context.request.headers.get("Cookie") || "";
-
-    // Require active session cookie
-    if (!cookie.includes("saranwak_admin_session=active")) {
+    // Require valid HMAC-signed admin session cookie
+    const authenticated = await isAdminAuthenticated(context.request, context.env);
+    if (!authenticated) {
         return Response.redirect(new URL("/admin/login", context.request.url), 302);
     }
 

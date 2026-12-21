@@ -22,16 +22,24 @@ import {
     ChevronDown,
 } from "lucide-react";
 import { PlaceCard } from "@/components/PlaceCard";
-import { RandomPlaceModal } from "@/components/RandomPlaceModal";
 import { PADANG_AREAS } from "@/lib/areas";
 import { HomeFeaturePillars } from "@/components/home/HomeFeaturePillars";
-import { FilterModal } from "@/components/home/FilterModal";
 import {
     Dialog,
     DialogContent,
     DialogDescription,
     DialogTitle,
 } from "@/components/ui/dialog";
+
+const RandomPlaceModal = dynamic(
+    () => import("@/components/RandomPlaceModal").then((mod) => mod.RandomPlaceModal),
+    { ssr: false }
+);
+
+const FilterModal = dynamic(
+    () => import("@/components/home/FilterModal").then((mod) => mod.FilterModal),
+    { ssr: false }
+);
 
 const PlacesMapView = dynamic(
     () => import("@/components/PlacesMapView").then((mod) => mod.PlacesMapView),
@@ -1238,21 +1246,25 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                 )}
             </section>
 
-            <RandomPlaceModal
-                isOpen={isRandomOpen}
-                onClose={() => setIsRandomOpen(false)}
-                placesData={livePlacesData}
-            />
+            {isRandomOpen && (
+                <RandomPlaceModal
+                    isOpen={isRandomOpen}
+                    onClose={() => setIsRandomOpen(false)}
+                    placesData={livePlacesData}
+                />
+            )}
 
-            <FilterModal
-                isOpen={isFilterModalOpen}
-                onClose={() => setIsFilterModalOpen(false)}
-                initialTags={selectedTags}
-                initialOpenNow={effectiveParams.openNow === "true"}
-                initialPrice={effectiveParams.price}
-                initialQuery={effectiveParams.q}
-                initialArea={effectiveParams.area}
-            />
+            {isFilterModalOpen && (
+                <FilterModal
+                    isOpen={isFilterModalOpen}
+                    onClose={() => setIsFilterModalOpen(false)}
+                    initialTags={selectedTags}
+                    initialOpenNow={effectiveParams.openNow === "true"}
+                    initialPrice={effectiveParams.price}
+                    initialQuery={effectiveParams.q}
+                    initialArea={effectiveParams.area}
+                />
+            )}
         </main>
     );
 }
