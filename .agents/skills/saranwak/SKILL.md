@@ -133,8 +133,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
    - Provide an `onRequestHead` handler returning headers only for fast cache probing.
 2. **Admin CMS Endpoints** (`/api/admin/*`):
    - **MUST** return `"Cache-Control": "no-store"`.
-   - **MUST** authenticate requests via the session cookie:
-     `context.request.headers.get("Cookie")?.includes("saranwak_admin_session=active")`.
+   - **MUST** authenticate requests via HMAC-SHA256 signed session cookie using `isAdminAuthenticated(context.request, context.env)` from `functions/_lib/admin-auth.ts` (never use static `"active"` cookie checks).
+   - **MUST** call `purgePublicPlacesCache(context, slug)` on `POST`/`PATCH`/`DELETE` mutations so `caches.default` serves fresh data immediately.
 
 ---
 
@@ -307,3 +307,50 @@ Before committing changes or pushing to production:
    ```
 4. **Git Status Review**:
    Ensure no `.env`, `.env.local`, `.wrangler/`, or `backup/` files are staged.
+
+---
+
+## 9. Anti-Slop, Animation, UI & Performance Rules
+
+These rules are mandatory for all future edits to `saranwak.com` and `saranwak.com/admin`:
+
+### A. Anti-Slop Content, Copy & Metadata
+- **Consistent First-Person Persona ("Wak" & "kamu")**: Always use `"kamu"` and first-person `"Wak"` (*"Kata Wak"*, *"Saran Wak"*) across all public copy, FAQs, and summaries. Never mix formal `"Anda"` or corporate filler (*"kualifikasi ketat tanpa kompromi"*).
+- **Zero Fabricated Data or Unverified Claims**:
+  - Never hardcode fallback hours (e.g. `"08:00 - 23:00 WIB"`). Use `"Jam buka belum tercatat"` if `opening_hours` is empty, and always render the exact database `opening_hours`.
+  - Never claim unverified stats (`"1.800+ pengunjung"`), Mbps speeds (`"kecepatan riil"`), or ratings (`"ulasan terbaik"`) without real data.
+- **Unique Collection Trade-offs & Full Top 5**:
+  - In `lib/curated-collections.ts`, `getCollectionTradeOff()` must evaluate multiple place signals (late/afternoon hours, plug/Wi-Fi availability, crowd level, price, area, freshness) and select deterministically per `slug` so adjacent cards never repeat identical copy.
+  - `selectCollectionPlaces()` prioritizes non-stale places first and fills up to 5 slots from remaining matches (max 2 branches/brand), rather than truncating Top 5 to 2 items.
+- **Clean Metadata & Captions**:
+  - Never append `| Saranwak` to child page `metadata.title` or `metaTitle` — `app/layout.tsx` already applies `template: "%s | Saranwak"`.
+  - Filter out generic gallery captions matching `/^(photo|foto)\s*\d+$/i` or `"Spot 1..5"`.
+  - Never reuse the same photo across multiple hero/about/rekomendasi banners or use `images.unsplash.com` / `aida-public` stock URLs; use authentic Padang coffee shop photos from R2/Drive.
+
+### B. UI & Visual Restraint
+- **No AI Template Chrome**:
+  - **NO** decorative `blur-2xl` / `blur-3xl` ambient glow blobs or SVG data-URI noise overlays.
+  - **NO** `bg-clip-text text-transparent` gradient phrases inside headlines.
+  - **NO** repetitive `ALL CAPS` (`uppercase tracking-wider/widest`) eyebrow pills above every section heading.
+  - **NO** English placeholder copy (e.g. `"Co-Working Sanctuary & Artisanal Brews"`) on Indonesian views.
+- **Mobile View Discipline**:
+  - On `/places/<slug>` mobile view, hide the global top navbar, floating `Install App` pill, and bottom navigation dock (`isPlaceDetailPage` in `Navbar.tsx`); show only the `← Detail Kafe` + Share app bar and the bottom sticky action bar (`Bookmark`, `Ajak Teman`, `Petunjuk Arah`).
+  - Back button in `MobilePlaceDetailView.tsx` must fall back to `/places?category=coffee-shop` when `window.history.length <= 1`.
+  - Bottom nav center Map button must include the `"Peta"` text label; floating `Install App` pill must be dismissible (`×`).
+- **UI Hardening**:
+  - Maintain `:focus-visible` keyboard outline (`2px solid #ac3311`) in `app/globals.css`.
+  - Use fixed card heights (`h-[270px] sm:h-[380px]`) in `PlaceCard.tsx` to prevent CLS (`< 0.02`).
+
+### C. Animation & Motion (Emil Kowalski Philosophy)
+- **Specific Properties Only**: Never use `transition-all` or `duration-300`+ on interactive buttons, chips, or cards. Use specific properties (`transition-[border-color,background-color,box-shadow] duration-150 ease-out`) and `active:scale-[0.97]` for tactile press.
+- **No Hover Jumps**: Avoid `hover:-translate-y-1` / `hover:scale-105` on cards and CTA buttons.
+- **No Mass `animate-ping` / `animate-pulse`**: Status dots must be static solid indicators; never animate dozens of badges simultaneously.
+- **Reduced Motion**: Keep `@media (prefers-reduced-motion: reduce)` active in `app/globals.css`.
+
+### D. Media, Caching & PWA Performance
+- **Image Compression (`lib/image-upload.ts`)**: Compress admin uploads off-main-thread via `createImageBitmap(..., { resizeWidth })` + `OffscreenCanvas` (max `960px`, quality `0.75`, second pass `760px` / `0.68` if `> 180 KB`, WebP with JPEG fallback).
+- **Lazy & Async Decoding**: Non-hero images must use `loading="lazy"`, `decoding="async"`, `fetchPriority="low"`, and appropriate `width` (`160`–`640`) via `getSafePlaceImageUrl`.
+- **Edge & PWA Caching**:
+  - Public APIs (`/api/places`, `/api/places/[slug]`) and `/api/media/*` use `caches.default`.
+  - `public/sw.js` uses Stale-While-Revalidate for `/api/places*` and `?_rsc=` payloads, while `public/_headers` serves `/sw.js` with `Cache-Control: no-cache, no-store, must-revalidate` and `PwaRegister.tsx` auto-reloads on `controllerchange`.
+  - Lazy-load heavy modals (`RandomPlaceModal`, `FilterModal`) and admin panels (`PlaceForm`, `DesktopPlaceTable`) with `next/dynamic(..., { ssr: false })`.
