@@ -8,10 +8,7 @@ const registerCafeUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICompon
 export function OwnerBusinessSection() {
     return (
         <section id="owner-business" className="relative w-full">
-            <div className="relative flex flex-col items-center justify-between gap-5 overflow-hidden rounded-2xl sm:rounded-[2.5rem] border border-[#FF5C35]/30 bg-gradient-to-r from-[#1E130B] via-[#2A180E] to-[#140D08] p-4.5 text-white shadow-xl md:flex-row sm:p-12">
-                {/* Background Ambient Glows */}
-                <div className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-[#FF5C35]/20 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-28 -right-20 h-64 w-64 rounded-full bg-[#FDBA74]/15 blur-3xl" />
+            <div className="relative flex flex-col items-center justify-between gap-5 overflow-hidden rounded-2xl sm:rounded-[2rem] border border-[#3B2618] bg-[#1E130B] p-5 text-white shadow-md md:flex-row sm:p-10">
 
                 <div className="relative z-10 max-w-xl text-center md:text-left">
                     <h2 className="font-sans text-base sm:text-3xl font-extrabold leading-tight text-white">

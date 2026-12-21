@@ -64,23 +64,19 @@ export function HomePromoBento() {
             {/* Desktop 2-Column Bento Grid */}
             <div className="hidden sm:block">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                        <span className="text-xs font-black uppercase tracking-wider text-[#FF5C35]">
-                            SOROTAN KURASI &amp; MITRA KEDAI
-                        </span>
-                        <span>✨</span>
-                    </div>
+                    <h2 className="font-sans text-xl font-extrabold tracking-tight text-[#19120D] sm:text-2xl">
+                        Kurasi &amp; Mitra Kedai
+                    </h2>
 
                     <span className="inline-flex items-center gap-2 rounded-full border border-[#EBE5DC] bg-white px-3.5 py-1 text-xs font-bold text-[#19120D] shadow-2xs">
                         <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
-                        <span>1.800+ Pengunjung • 3.500+ Views / Bulan</span>
+                        <span>1.800+ Pengunjung · 3.500+ Views / Bulan</span>
                     </span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                     {/* Card 1: Active Curated Editorial Showcase */}
-                    <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#FF5C35]/40 bg-gradient-to-br from-[#2A180E] via-[#1E130B] to-[#140D08] p-6 text-white shadow-md transition-all duration-300 hover:border-[#FF5C35] hover:shadow-xl sm:p-7">
-                        <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-gradient-to-br from-[#FF5C35]/20 to-[#FDBA74]/10 blur-2xl" />
+                    <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#3B2618] bg-[#1E130B] p-6 text-white shadow-md transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#FF5C35] hover:shadow-xl sm:p-7">
 
                         <div className="relative z-10 mb-4 flex items-start justify-between gap-4">
                             <span className="flex items-center gap-1.5 rounded-full border border-[#FF5C35]/40 bg-[#FF5C35]/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FDBA74]">

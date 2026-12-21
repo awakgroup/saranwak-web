@@ -202,29 +202,25 @@ export function HomeHeroSection() {
                         {/* Background Hero Image with Atmospheric Soft Overlay */}
                         <div className="pointer-events-none absolute inset-0">
                             <Image
-                                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1280&q=75&fm=webp"
-                                alt="Atmospheric Coffee Sanctuary Padang"
+                                src="/api/media/places/tjuna-kopi/cover-opt.jpg"
+                                alt="Suasana kedai kopi pilihan di Kota Padang"
                                 fill
                                 priority
                                 fetchPriority="high"
                                 sizes="(max-width: 1280px) 100vw, 1280px"
-                                className="object-cover object-center brightness-[0.72] contrast-105"
+                                className="object-cover object-center brightness-[0.62] contrast-105"
                             />
                             {/* Gradients matching Stitch */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/30" />
-                            <div className="absolute inset-0 bg-gradient-to-r from-[#19120D]/90 via-[#19120D]/40 to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30" />
+                            <div className="absolute inset-0 bg-gradient-to-r from-[#19120D]/90 via-[#19120D]/45 to-transparent" />
                         </div>
 
-                        {/* Ambient Soft Glow */}
-                        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gradient-to-br from-[#FF5C35]/30 to-[#FDBA74]/20 blur-3xl" />
-
                         {/* Hero Content */}
-                        <div className="relative z-10 max-w-3xl px-6 pb-6 pt-10 sm:px-12 sm:pt-14 lg:px-16">
-                            {/* Top Badge */}
-                            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#FDBA74] backdrop-blur-md">
-                                <span className="h-2 w-2 animate-ping rounded-full bg-[#FF5C35]" />
-                                <span>EXPLORE KOTA PADANG</span>
-                            </div>
+                        <div className="relative z-10 max-w-3xl px-6 pb-6 pt-12 sm:px-12 sm:pt-16 lg:px-16">
+                            {/* Top Location Tag */}
+                            <p className="mb-3 text-xs font-semibold text-[#FDBA74] sm:text-sm">
+                                Panduan kopi lokal · Kota Padang
+                            </p>
 
                             {/* Headline */}
                             <h1 className="font-sans text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
