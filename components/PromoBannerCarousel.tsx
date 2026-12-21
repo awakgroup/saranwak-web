@@ -90,7 +90,7 @@ export default function PromoBannerCarousel() {
                     href={activeBanner.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group relative block overflow-hidden rounded-[28px] border border-[#E6D8C7] bg-[#181818] shadow-[0_20px_60px_rgba(32,24,19,0.13)] transition duration-500 hover:-translate-y-0.5 sm:rounded-[34px]"
+                    className="group relative block overflow-hidden rounded-[28px] border border-[#E6D8C7] bg-[#181818] shadow-[0_20px_60px_rgba(32,24,19,0.13)] transition-[border-color,box-shadow] duration-150 ease-out sm:rounded-[34px]"
                 >
                     <div className="relative min-h-[300px] sm:min-h-[330px] lg:min-h-[350px]">
                         <BannerBackground theme={activeBanner.theme} />

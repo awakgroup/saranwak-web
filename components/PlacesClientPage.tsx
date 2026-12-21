@@ -978,10 +978,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                 {isNearbyActive && userCoords && (
                     <div className="hidden sm:flex mb-6 items-center justify-between gap-3 rounded-2xl border border-[#1F5A4A]/25 bg-[#F0F8F5] px-4 py-2.5 text-xs font-bold text-[#1F5A4A] shadow-xs">
                         <div className="flex items-center gap-2">
-                            <span className="relative flex h-2.5 w-2.5">
-                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1F5A4A] opacity-75"></span>
-                                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#1F5A4A]"></span>
-                            </span>
+                            <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#1F5A4A]" />
                             <span>Menampilkan urutan dari cafe paling dekat dengan posisimu</span>
                         </div>
                         <button
@@ -1590,8 +1587,6 @@ function EmptyPlacesState({
 
     return (
         <div className="relative overflow-hidden rounded-[32px] border border-dashed border-[#D7C5B2] bg-[#FFFDF8] px-6 py-14 text-center shadow-[0_16px_50px_rgba(47,35,25,0.04)] sm:px-10 sm:py-16">
-            <div className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#F2C38B]/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-[#1F5A4A]/10 blur-3xl" />
 
             <div className="relative z-10 mx-auto max-w-md">
                 <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#F8F1E8] text-3xl shadow-sm">

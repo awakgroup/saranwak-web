@@ -228,7 +228,7 @@ export function GallerySlider({ photos, placeName }: GallerySliderProps) {
                                 onClick={(event) => selectPhoto(event, index)}
                                 className={`group relative h-20 w-28 shrink-0 overflow-hidden rounded-2xl border bg-[#F8F1E8] transition duration-300 active:scale-95 sm:h-24 sm:w-36 ${active
                                         ? "border-[#1F5A4A] opacity-100 shadow-[0_12px_30px_rgba(31,90,74,0.16)]"
-                                        : "border-[#E7D8C8] opacity-70 hover:-translate-y-0.5 hover:border-[#1F5A4A]/50 hover:opacity-100"
+                                        : "border-[#E7D8C8] opacity-70 hover:border-[#1F5A4A]/50 hover:opacity-100"
                                     }`}
                                 aria-label={`Pilih foto ${index + 1} dari ${placeName}`}
                                 aria-current={active ? "true" : undefined}

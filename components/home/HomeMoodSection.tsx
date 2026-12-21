@@ -87,7 +87,7 @@ export function HomeMoodSection() {
                             key={mood.label}
                             href={mood.href}
                             prefetch={false}
-                            className="group flex min-w-[132px] shrink-0 items-center gap-2.5 rounded-2xl border border-[#EBE5DC] bg-white p-3 shadow-2xs transition-[transform,border-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:border-[#FF5C35]/50 hover:shadow-sm sm:min-w-0 sm:flex-col sm:items-start sm:p-4"
+                            className="group flex min-w-[132px] shrink-0 items-center gap-2.5 rounded-2xl border border-[#EBE5DC] bg-white p-3 shadow-2xs transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#FF5C35]/50 hover:shadow-sm sm:min-w-0 sm:flex-col sm:items-start sm:p-4"
                         >
                             <div
                                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-105 sm:h-10 sm:w-10 ${mood.accent}`}

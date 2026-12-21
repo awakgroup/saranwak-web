@@ -332,7 +332,7 @@ export default async function CuratedCollectionPage({
                                     <Link
                                         key={`top-${place.id}`}
                                         href={`/places/${place.slug}/`}
-                                        className="group flex flex-col justify-between rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#FF5C35]/60 hover:shadow-md"
+                                        className="group flex flex-col justify-between rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-2xs transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#FF5C35]/60 hover:shadow-md"
                                     >
                                         <div>
                                             <div className="mb-2.5 flex items-center justify-between gap-2">

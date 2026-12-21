@@ -125,7 +125,7 @@ export function HeroSearch() {
                                             onClick={() => setSelectedPrice(option.value)}
                                             className={`group inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-black transition duration-200 ${active
                                                     ? "border-[#1F5A4A] bg-[#1F5A4A] text-white shadow-[0_10px_24px_rgba(31,90,74,0.22)]"
-                                                    : "border-[#EADCCB] bg-white/80 text-[#4B4038] hover:-translate-y-0.5 hover:border-[#1F5A4A] hover:text-[#1F5A4A] hover:shadow-sm"
+                                                    : "border-[#EADCCB] bg-white/80 text-[#4B4038] hover:border-[#1F5A4A] hover:text-[#1F5A4A] hover:shadow-sm"
                                                 }`}
                                         >
                                             <span
@@ -164,7 +164,7 @@ export function HeroSearch() {
                                                 onClick={() => toggleTag(option.tag)}
                                                 className={`group inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-black transition duration-200 ${active
                                                         ? "border-[#1F5A4A] bg-[#1F5A4A] text-white shadow-[0_10px_24px_rgba(31,90,74,0.22)]"
-                                                        : "border-[#EADCCB] bg-white/80 text-[#4B4038] hover:-translate-y-0.5 hover:border-[#1F5A4A] hover:text-[#1F5A4A] hover:shadow-sm"
+                                                        : "border-[#EADCCB] bg-white/80 text-[#4B4038] hover:border-[#1F5A4A] hover:text-[#1F5A4A] hover:shadow-sm"
                                                     }`}
                                             >
                                                 <span
@@ -207,7 +207,7 @@ export function HeroSearch() {
                             type="button"
                             onClick={handleFilterSearch}
                             disabled={!hasActiveFilter}
-                            className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#181818] px-5 py-3 text-sm font-black text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#2A2A2A] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#181818] px-5 py-3 text-sm font-black text-white transition-colors duration-150 hover:bg-[#2A2A2A] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             Terapkan Filter
                         </button>
@@ -215,7 +215,7 @@ export function HeroSearch() {
                         <button
                             type="button"
                             onClick={() => router.push("/places?category=coffee-shop")}
-                            className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-[#EADCCB] bg-white/80 px-5 py-3 text-sm font-black text-[#4B4038] transition duration-200 hover:-translate-y-0.5 hover:bg-[#181818] hover:text-white"
+                            className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-[#EADCCB] bg-white/80 px-5 py-3 text-sm font-black text-[#4B4038] transition-colors duration-150 hover:bg-[#181818] hover:text-white"
                         >
                             Lihat Semua
                         </button>
@@ -223,7 +223,7 @@ export function HeroSearch() {
                         <button
                             type="button"
                             onClick={() => setIsRandomOpen(true)}
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[#FF5C35]/30 bg-[#FFF8EF] px-5 py-3 text-sm font-bold text-[#FF5C35] shadow-xs transition duration-200 hover:-translate-y-0.5 hover:bg-[#FF5C35] hover:text-white"
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[#FF5C35]/30 bg-[#FFF8EF] px-5 py-3 text-sm font-bold text-[#FF5C35] shadow-xs transition-colors duration-150 hover:bg-[#FF5C35] hover:text-white"
                         >
                             <Dices className="h-4 w-4" />
                             <span>Kocok Tempat</span>
