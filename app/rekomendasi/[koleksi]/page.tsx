@@ -71,6 +71,7 @@ export async function generateMetadata({
             card: "summary_large_image",
             title: collection.metaTitle,
             description: collection.metaDescription,
+            images: ["https://saranwak.com/og-saranwak-banner.png"],
         },
     };
 }

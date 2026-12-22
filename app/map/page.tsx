@@ -10,18 +10,33 @@ import {
 import type { Place } from "@/types/database";
 
 export const metadata: Metadata = {
-    title: "Peta Interaktif Coffee Shop & Spot WFC Padang — Saranwak",
+    title: "Peta Interaktif Coffee Shop & Spot WFC di Padang",
     description:
         "Jelajahi peta interaktif direktori coffee shop, cafe nugas, dan spot WFC terbaik di Kota Padang. Temukan posisi terdekat dengan panduan rute OpenStreetMap.",
     alternates: {
-        canonical: "https://saranwak.com/map",
+        canonical: "https://saranwak.com/map/",
     },
     openGraph: {
-        title: "Peta Interaktif Coffee Shop & Spot WFC Padang | Saranwak",
+        title: "Peta Interaktif Coffee Shop & Spot WFC di Padang | Saranwak",
         description:
             "Eksplorasi posisi cafe & coffee shop di penjuru Padang dengan visualisasi peta interaktif dan navigasi GPS terdekat.",
-        url: "https://saranwak.com/map",
+        url: "https://saranwak.com/map/",
         type: "website",
+        images: [
+            {
+                url: "https://saranwak.com/og-saranwak-banner.png",
+                width: 1200,
+                height: 630,
+                alt: "Peta Interaktif Coffee Shop & Spot WFC di Padang | Saranwak",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Peta Interaktif Coffee Shop & Spot WFC di Padang | Saranwak",
+        description:
+            "Eksplorasi posisi cafe & coffee shop di penjuru Padang dengan visualisasi peta interaktif dan navigasi GPS terdekat.",
+        images: ["https://saranwak.com/og-saranwak-banner.png"],
     },
     other: {
         "geo.region": "ID-SB",

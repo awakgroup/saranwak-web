@@ -10,12 +10,12 @@ export const metadata: Metadata = {
         follow: true,
     },
     alternates: {
-        canonical: "https://saranwak.com/saved",
+        canonical: "https://saranwak.com/saved/",
     },
     openGraph: {
         title: "Tempat Tersimpan | Saranwak Padang",
         description: "Daftar coffee shop pilihan yang kamu simpan.",
-        url: "https://saranwak.com/saved",
+        url: "https://saranwak.com/saved/",
         type: "website",
     },
 };

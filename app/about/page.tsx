@@ -32,14 +32,29 @@ export const metadata: Metadata = {
     description:
         "Cerita di balik Saranwak, platform panduan lokal yang membantu anak muda dan penikmat kopi di Padang menemukan tempat yang pas sesuai mood dan kebutuhan.",
     alternates: {
-        canonical: "https://saranwak.com/about",
+        canonical: "https://saranwak.com/about/",
     },
     openGraph: {
         title: "Tentang Saranwak — Local Coffee Shop Guide dari Padang",
         description:
             "Cerita di balik Saranwak, platform panduan lokal coffee shop di Padang.",
-        url: "https://saranwak.com/about",
+        url: "https://saranwak.com/about/",
         type: "website",
+        images: [
+            {
+                url: "https://saranwak.com/og-saranwak-banner.png",
+                width: 1200,
+                height: 630,
+                alt: "Tentang Saranwak — Local Coffee Shop Guide dari Padang",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Tentang Saranwak — Local Coffee Shop Guide dari Padang",
+        description:
+            "Cerita di balik Saranwak, platform panduan lokal coffee shop di Padang.",
+        images: ["https://saranwak.com/og-saranwak-banner.png"],
     },
 };
 

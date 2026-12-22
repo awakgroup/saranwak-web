@@ -33,6 +33,7 @@ import { ReportPlaceCorrection } from "@/components/ReportPlaceCorrection";
 import { MobilePlaceDetailView } from "@/components/MobilePlaceDetailView";
 import { DesktopGallerySection } from "@/components/DesktopGallerySection";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
+import { getPlaceCoordinates } from "@/lib/place-coordinates";
 import {
     getPlaceBySlug as getPlaceBySlugFromApi,
     getPlaces as getPlacesFromApi,
@@ -138,7 +139,7 @@ export async function generateMetadata({
     const category = getSingleCategory(place.categories);
     const seoDescription = makeSeoDescription(place, tags);
     const imageUrl = getAbsoluteImageUrl(place.image_url);
-    const canonicalUrl = `${siteUrl}/places/${place.slug}`;
+    const canonicalUrl = `${siteUrl}/places/${place.slug}/`;
 
     return {
         title: `${place.name} - ${category?.name || "Coffee Shop"
@@ -1643,6 +1644,8 @@ function makePlaceJsonLd(
         value: true,
     }));
 
+    const coords = getPlaceCoordinates(place as unknown as Place);
+
     return [
         {
             "@context": "https://schema.org",
@@ -1651,7 +1654,7 @@ function makePlaceJsonLd(
             name: place.name,
             description: makeSeoDescription(place, tags),
             image: imageUrls,
-            url: `${siteUrl}/places/${place.slug}`,
+            url: `${siteUrl}/places/${place.slug}/`,
             servesCuisine: "Coffee",
             address: {
                 "@type": "PostalAddress",
@@ -1662,8 +1665,8 @@ function makePlaceJsonLd(
             },
             geo: {
                 "@type": "GeoCoordinates",
-                latitude: -0.9471,
-                longitude: 100.4172,
+                latitude: coords?.lat ?? -0.9471,
+                longitude: coords?.lng ?? 100.4172,
             },
             areaServed: place.area || place.city || "Padang",
             priceRange: place.price_range || undefined,
@@ -1681,19 +1684,19 @@ function makePlaceJsonLd(
                     "@type": "ListItem",
                     position: 1,
                     name: "Home",
-                    item: siteUrl,
+                    item: `${siteUrl}/`,
                 },
                 {
                     "@type": "ListItem",
                     position: 2,
                     name: "Explore Coffee Shop",
-                    item: `${siteUrl}/places?category=coffee-shop`,
+                    item: `${siteUrl}/places/`,
                 },
                 {
                     "@type": "ListItem",
                     position: 3,
                     name: place.name,
-                    item: `${siteUrl}/places/${place.slug}`,
+                    item: `${siteUrl}/places/${place.slug}/`,
                 },
             ],
         },

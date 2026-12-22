@@ -17,14 +17,29 @@ export const metadata: Metadata = {
     description:
         "Koleksi coffee shop pilihan di Padang yang paling cocok untuk nugas laptopan, nongkrong santai bareng teman, meeting kasual, hingga first date.",
     alternates: {
-        canonical: "https://saranwak.com/rekomendasi",
+        canonical: "https://saranwak.com/rekomendasi/",
     },
     openGraph: {
         title: "Rekomendasi Coffee Shop Terbaik di Padang | Saranwak",
         description:
             "Koleksi coffee shop pilihan di Padang untuk nugas, nongkrong, meeting, dan first date.",
-        url: "https://saranwak.com/rekomendasi",
+        url: "https://saranwak.com/rekomendasi/",
         type: "website",
+        images: [
+            {
+                url: "https://saranwak.com/og-saranwak-banner.png",
+                width: 1200,
+                height: 630,
+                alt: "Rekomendasi Coffee Shop Terbaik di Padang | Saranwak",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Rekomendasi Coffee Shop Terbaik di Padang | Saranwak",
+        description:
+            "Koleksi coffee shop pilihan di Padang untuk nugas, nongkrong, meeting, dan first date.",
+        images: ["https://saranwak.com/og-saranwak-banner.png"],
     },
 };
 

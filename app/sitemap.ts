@@ -19,31 +19,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const staticPages: MetadataRoute.Sitemap = [
         {
-            url: siteUrl,
+            url: `${siteUrl}/`,
             lastModified: now,
             changeFrequency: "weekly",
             priority: 1,
         },
         {
-            url: `${siteUrl}/places`,
+            url: `${siteUrl}/places/`,
             lastModified: now,
             changeFrequency: "weekly",
             priority: 0.9,
         },
         {
-            url: `${siteUrl}/map`,
+            url: `${siteUrl}/map/`,
             lastModified: now,
             changeFrequency: "weekly",
             priority: 0.85,
         },
         {
-            url: `${siteUrl}/rekomendasi`,
+            url: `${siteUrl}/rekomendasi/`,
             lastModified: now,
             changeFrequency: "weekly",
             priority: 0.85,
         },
         {
-            url: `${siteUrl}/about`,
+            url: `${siteUrl}/about/`,
             lastModified: now,
             changeFrequency: "monthly",
             priority: 0.6,
@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
 
     const curatedPages: MetadataRoute.Sitemap = CURATED_COLLECTIONS.map((c) => ({
-        url: `${siteUrl}/rekomendasi/${c.slug}`,
+        url: `${siteUrl}/rekomendasi/${c.slug}/`,
         lastModified: now,
         changeFrequency: "weekly",
         priority: 0.85,
@@ -91,7 +91,7 @@ async function getPlaceSitemapPages(): Promise<MetadataRoute.Sitemap> {
     }
 
     return Array.from(map.values()).map((place) => ({
-        url: `${siteUrl}/places/${place.slug}`,
+        url: `${siteUrl}/places/${place.slug}/`,
         lastModified: getSafeDate(place.updated_at ?? place.created_at),
         changeFrequency: "weekly" as const,
         priority: 0.7,

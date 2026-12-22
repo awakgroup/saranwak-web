@@ -15,14 +15,29 @@ export const metadata: Metadata = {
     description:
         "Cari dan filter puluhan coffee shop terbaik di Padang berdasarkan area, range harga, fasilitas colokan, WiFi cepat, suasana nugas, dan nongkrong santai.",
     alternates: {
-        canonical: "https://saranwak.com/places",
+        canonical: "https://saranwak.com/places/",
     },
     openGraph: {
         title: "Jelajahi Coffee Shop di Padang | Saranwak",
         description:
             "Filter puluhan coffee shop terbaik di Padang berdasarkan budget, colokan, WiFi, dan vibes favoritmu.",
-        url: "https://saranwak.com/places",
+        url: "https://saranwak.com/places/",
         type: "website",
+        images: [
+            {
+                url: "https://saranwak.com/og-saranwak-banner.png",
+                width: 1200,
+                height: 630,
+                alt: "Jelajahi Coffee Shop di Padang | Saranwak",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Jelajahi Coffee Shop di Padang | Saranwak",
+        description:
+            "Filter puluhan coffee shop terbaik di Padang berdasarkan budget, colokan, WiFi, dan vibes favoritmu.",
+        images: ["https://saranwak.com/og-saranwak-banner.png"],
     },
 };
 
