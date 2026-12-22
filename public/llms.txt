@@ -1,0 +1,59 @@
+# Saranwak
+
+> Direktori kurasi lokal independen untuk mencari rekomendasi coffee shop, cafe, dan ruang kerja (WFC/nugas) di Kota Padang, Sumatera Barat. Bukan layanan konseling atau curhat pribadi.
+
+Terakhir diperbarui: 2026-12-22 | Total spot terkurasi: 33
+
+## Halaman Utama
+
+- [Beranda Saranwak](https://saranwak.com/): Pencarian cepat spot ngopi di Padang, filter kebutuhan, dan tempat unggulan.
+- [Explore Semua Tempat](https://saranwak.com/places/): Daftar lengkap 33 coffee shop dan cafe di Padang dengan filter area, budget, jam buka, dan fasilitas.
+- [Koleksi Rekomendasi](https://saranwak.com/rekomendasi/): Panduan pilihan kafe berdasarkan aktivitas dan budget.
+- [Peta Coffee Shop Padang](https://saranwak.com/map/): Peta interaktif persebaran kafe di Kota Padang.
+- [Tentang Saranwak](https://saranwak.com/about/): Metodologi kurasi lokal, tim founder, dan FAQ.
+- [Data Lengkap untuk AI (llms-full.txt)](https://saranwak.com/llms-full.txt): Ringkasan detail seluruh 33 tempat dalam format Markdown.
+
+## Koleksi Kurasi
+
+- [Rekomendasi Cafe Nugas & WFC Terbaik di Padang](https://saranwak.com/rekomendasi/nugas-wfc/): Spot dengan Wi-Fi, colokan listrik, dan meja nyaman untuk kerja atau kuliah.
+- [Rekomendasi Cafe Outdoor Terbaik di Padang](https://saranwak.com/rekomendasi/outdoor/): Area terbuka sejuk dan asri untuk nongkrong sore hingga malam.
+- [Tempat Nongkrong & Ngobrol Santai di Padang](https://saranwak.com/rekomendasi/nongkrong/): Suasana akrab dan hidup untuk kumpul bareng teman atau komunitas.
+- [Rekomendasi Cafe First Date & Intimate di Padang](https://saranwak.com/rekomendasi/first-date/): Pencahayaan hangat, musik tenang, dan suasana nyaman untuk mengobrol.
+- [Rekomendasi Cafe Murah & Hemat di Padang](https://saranwak.com/rekomendasi/murah/): Pilihan kopi dan camilan ramah kantong mahasiswa di bawah Rp25.000.
+- [Rekomendasi Cafe Board Game & Komunitas di Padang](https://saranwak.com/rekomendasi/board-game/): Kafe dengan fasilitas board game untuk main bareng teman.
+
+## Daftar Coffee Shop Terkurasi di Padang
+
+- [Cafe Merjer](https://saranwak.com/places/cafe-merjer/): Padang Barat | Rp25k - Rp66k | 08.00 - 22.00 — Merjer adalah coffeeshop di Padang yang dirancang dengan konsep industrial-modern yang sangat terintegrasi. Lebih dari sekadar tempat nongkrong, Merjer mengukuhkan dirinya sebagai 
+- [Canteen](https://saranwak.com/places/canteen-up/): Padang Barat | Rp15k - Rp25k | 08.00 - 03.00 — Canteen menghadirkan pengalaman kopi yang transparan, tempat ini adalah kedai kopi di Kota Padang yang mengusung konsep Open Bar. Terletak strategis di tengah kota, ia menawarkan p
+- [Coffeenary (Mangunsarkoro)](https://saranwak.com/places/coffenary-mangunsarkoro/): Padang Timur | Rp20k - Rp35k | 07.00 - 23.00 — Coffenary cabang Mangunsarkoro hadir sebagai destinasi lifestyle dan coffeeshop premium yang membawa standar baru dalam menikmati waktu luang di Padang. Menempati lokasi strategis 
+- [Dupin (Flamboyan)](https://saranwak.com/places/dupin-flamboyan/): Padang Barat | Rp22k - Rp35k | 08.00 - 23.59 — Sebagai salah satu nama yang telah menemani perjalanan kultur kopi di Padang, Dupin Coffee (yang dulu lebih akrab disapa Dua Pintu) membuktikan eksistensinya yang tak lekang oleh w
+- [Endorphins Space](https://saranwak.com/places/endorphins-space/): Padang Timur | Rp15k - Rp55k | 08.00 - 00.00 — Ruang temu ramah untuk produktivitas, nugas, dan kenyamanan di Padang Timur.
+- [Fore (Pattimura)](https://saranwak.com/places/fore-pattimura/): Padang Barat | Rp21k - Rp46k | 07.00 - 22.00 — Membawa angin segar dari kultur kopi urban ibu kota, Fore Coffee hadir di Jalan Pattimura sebagai representasi kedai kopi masa kini yang cepat, modern, dan sadar lingkungan. Sebaga
+- [Geo'S Coffee and Eatery](https://saranwak.com/places/geos-coffee-eatery/): Padang Utara | Rp25k - Rp50k | 08.00 - 00.00 — Menambah deretan destinasi ruang seduh berkualitas di Padang, Geos Coffee hadir dengan identitas visual dan atmosfer yang berkarakter kuat. Mengambil inspirasi dari elemen yang sol
+- [Hanghouse Coffee and Eatery](https://saranwak.com/places/hanghouse-coffee-and-eatery/): Padang Barat | Rp23k - Rp45k | 10.00 - 02.00 — Mengambil esensi dari namanya, Hanghouse hadir sebagai "rumah singgah" paling asyik bagi anak muda Padang untuk melepas penat. Tempat ini memadukan kenyamanan sebuah hunian dengan 
+- [HOM.id Coffee and Pastry](https://saranwak.com/places/hom-id/): Padang Utara | Rp23k - Rp35k | 08.00 - 22.00 — HOM sukses menerjemahkan konsep "pulang ke rumah" ke dalam sebuah destinasi lifestyle yang menawan. Dengan cerdas mengadaptasi pendekatan estetika Modern Heritage, tempat ini meleb
+- [HQ Coffee & Eatery](https://saranwak.com/places/hq-coffee-eatery/): Padang Barat | Rp21k - Rp56k | 09.00 - 01.00 — HQ Coffee & Eatery Cabang Rohana Kudus merupakan destinasi one-stop chilling yang menggabungkan konsep kedai kopi modern dengan pilihan kuliner yang beragam. Terletak di kawasan st
+- [Jiwani Coffee](https://saranwak.com/places/jiwani-coffee/): Padang Barat | Rp20k - Rp66k | 09.00 - 23.00 — Jiwani Coffee hadir dengan konsep yang lebih dari sekadar kedai kopi; ia adalah ruang untuk "menepi" di tengah kesibukan kota. Mengusung identitas yang tenang, minimalis, dan sanga
+- [Kopi Kita (Fabriek)](https://saranwak.com/places/kopkit-fabriek-bloc/): Koto Tangah | Rp20k - Rp47k | Buka 24 Jam — Kedai kopi 24 jam bernuansa industrial kreatif di kawasan heritage Fabriek Bloc, Koto Tangah.
+- [Kopi Kita (Gunung Pangilun)](https://saranwak.com/places/kopkit-gunung-pangilun/): Nanggalo | Rp20k - Rp47k | Buka 24 Jam — Titik kumpul mahasiswa di koridor Gajah Mada untuk belajar kelompok dan ngopi santai 24 jam.
+- [Kopi Kita (Jati)](https://saranwak.com/places/kopkit-jati/): Padang Timur | Rp20k - Rp47k | Buka 24 Jam — Ruang singgah 24 jam yang nyaman di kawasan Jati, dekat RSUP M. Djamil dan kampus kedokteran.
+- [Kopi Kita (Pondok)](https://saranwak.com/places/kopkit-x-savey/): Padang Selatan | Rp20k - Rp47k | Buka 24 Jam — Ngopi 24 jam dengan nuansa kultural pecinan kota tua di kawasan Kampung Pondok.
+- [Kopi Kita (Sutomo)](https://saranwak.com/places/kopkit-sutomo/): Padang Timur | Rp20k - Rp47k | Buka 24 Jam — Spot kopi 24 jam favorit mahasiswa di Padang Timur dengan colokan melimpah dan ruangan ber-AC.
+- [Kopi Kita (Ulak Karang)](https://saranwak.com/places/kopkit-ulak-karang/): Padang Utara | Rp20k - Rp47k | Buka 24 Jam — Tempat nongkrong 24 jam yang santai dan akrab di bilangan Jhoni Anwar, Padang Utara.
+- [Kopi Kita (Veteran)](https://saranwak.com/places/kopkit-veteran/): Padang Barat | Rp20k - Rp47k | Buka 24 Jam — Meeting point 24 jam paling strategis di jalan protokol Veteran, Padang Barat.
+- [Kopi Titik](https://saranwak.com/places/kopi-titik/): Padang Barat | Rp13k - Rp25k | 10.00 - 23.59 — Hadir dengan konsep yang sangat unik dan berani beda di tengah riuhnya skena kafe Padang, Kopi Titik adalah pelarian sempurna bagi jiwa-jiwa yang mencari ketenangan absolut. Menyad
+- [Kuri Slow Bar 195](https://saranwak.com/places/kuri-slow-bar-195/): Padang Utara | Rp25k - Rp50k | 15.00 - 21.30 — Sesuai dengan namanya, Kuri Slowbar hadir sebagai antitesis dari hiruk-pikuk kedai kopi cepat saji. Tempat ini mengedepankan konsep slow bar yang intim, di mana kopi diperlakukan s
+- [Maison Merjer](https://saranwak.com/places/maison-merjer/): Padang Utara | Rp25k - Rp66k | 08.00 - 22.00 — Maison Merjer hadir dengan tidak hanya sekadar kedai kopi, melainkan destinasi kuliner lengkap yang mengedepankan kualitas bahan premium dan teknik pembuatan yang otentik. Dengan s
+- [Menes Coffee & Eatery](https://saranwak.com/places/menes-coffee-eatery/): Padang Barat | Rp25k - Rp110k | 09.00 - 03.00 — Jika mencari episentrum skena pergaulan anak muda di Padang, Menes Coffee adalah jawabannya. Ini bukan sekadar kedai kopi untuk duduk diam, melainkan "tempat gaul" paling dinamis t
+- [Menyala Coffee](https://saranwak.com/places/menyala-coffee/): Padang Barat | Rp18k - Rp145k | 09.00 - 23.00 — Sesuai dengan namanya yang membawa kesan berani dan penuh energi, Menyala Coffee hadir sebagai salah satu destinasi hangout yang paling dinamis di Padang. Tempat ini memadukan sema
+- [Musi Coffee Eatery & Expression Space](https://saranwak.com/places/musi-coffee-eatery-expression-space/): Padang Barat | Rp22k - Rp42k | 09.00 - 00.00 — Hadir dengan konsep yang menjanjikan kenyamanan, House of Musi mengubah nuansa sebuah hunian menjadi destinasi kuliner dan ruang bersantai yang menawan. Tempat ini menawarkan sensa
+- [Ortie Coffee](https://saranwak.com/places/ortie-coffee/): Padang Barat | Rp25k - Rp50k | 09.00 - 01.00 — Ortie Coffee hadir sebagai penyegar di tengah deretan kedai kopi Padang dengan menawarkan perpaduan estetika visual yang menawan dan kenyamanan ruang yang maksimal. Tempat ini dira
+- [Parewa Coffee (Bandar Purus)](https://saranwak.com/places/parewa-coffee-bandar-purus/): Padang Barat | Rp16k - Rp40k | 08.00 - 03.00 — Parewa Coffee cabang Bandar Purus telah mengukuhkan dirinya sebagai salah satu landmark esensial dalam kultur kopi di Padang. Mengusung nama yang memiliki kedekatan kultural yang k
+- [Praya Brew](https://saranwak.com/places/praya-brew/): Padang Timur | Rp25k - Rp40k | 08.00 - 23.30 — Hadir dengan nama yang menyiratkan keistimewaan, Praya Brew menawarkan lebih dari sekadar pemenuhan dosis kafein harian. Tempat ini adalah sebuah ruang dedikasi bagi para penikmat 
+- [Rimbun Coffee](https://saranwak.com/places/rimbun-coffee/): Padang Timur | Rp22k - Rp72k | 08.00 - 22.00 — Berdiri sebagai salah satu pionir dalam ekosistem kopi modern di Kota Padang, Rimbun Coffee telah mengukuhkan posisinya sebagai "sang legenda". Tempat ini bukan sekadar kedai kopi,
+- [Salejourn Cafe & Space](https://saranwak.com/places/salejourn/): Padang Barat | Rp20k - Rp65k | 09.00 - 00.00 — Salejourn mendefinisikan ulang pengalaman nongkrong dengan menghadirkan perpaduan antara sajian rasa dan kanvas visual yang memukau. Tempat ini bukan sekadar kafe, melainkan sebuah
+- [Show Koffie](https://saranwak.com/places/show-koffie/): Padang Barat | Rp16k - Rp36k | 16.00 - 23.00 — Sesuai dengan namanya, Show Koffie adalah destinasi di mana kopi dan hiburan bertemu dalam satu panggung yang megah. Menjadi salah satu coffeeshop dengan arsitektur paling ikonik d
+- [Toko Kopi Rasa (Damar)](https://saranwak.com/places/toko-kopi-rasa-damar/): Padang Barat | Rp16k - Rp35k | 10.00 - 23.00 — Toko Kopi Rasa Cabang Damar hadir sejak Februari 2023, sebagai salah satu titik temu favorit di pusat kota Padang yang memadukan kenyamanan modern dengan kualitas kopi yang serius.
+- [Toko Kopi Rasa (Raden Saleh)](https://saranwak.com/places/toko-kopi-rasa-raden-saleh/): Padang Barat | Rp16k - Rp35k | 08.00 - 23.00 — Berlokasi sejak Agustus 2020 di salah satu urat nadi utama Kota Padang, Toko Kopi Rasa Cabang Raden Saleh menjadi destinasi favorit bagi para profesional dan masyarakat umum yang m
+- [Toko Kopi Rasa (Sutomo)](https://saranwak.com/places/toko-kopi-rasa-sutomo/): Lubuk Begalung | Rp16k - Rp35k | 10.00 - 23.00 — Toko Kopi Rasa Cabang Sutomo hadir sejak Januari 2021 di kawasan yang sangat strategis, menjadi oase bagi para komuter dan warga yang melintasi jalur sibuk Dr. Sutomo. Cabang ini d

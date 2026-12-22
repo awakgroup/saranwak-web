@@ -139,10 +139,33 @@ export default async function CuratedCollectionPage({
 
     const otherCollections = CURATED_COLLECTIONS.filter((c) => c.slug !== collection.slug);
 
+    const buildDate = new Date().toISOString().slice(0, 10);
+
     // JSON-LD Structured Data
     const collectionJsonLd = {
         "@context": "https://schema.org",
         "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": `https://saranwak.com/rekomendasi/${collection.slug}/#webpage`,
+                "url": `https://saranwak.com/rekomendasi/${collection.slug}/`,
+                "name": collection.title,
+                "description": collection.metaDescription,
+                "dateModified": buildDate,
+                "inLanguage": "id-ID",
+                "author": {
+                    "@type": "Organization",
+                    "@id": "https://saranwak.com/#organization",
+                    "name": "Saranwak",
+                    "url": "https://saranwak.com",
+                },
+                "publisher": {
+                    "@id": "https://saranwak.com/#organization",
+                },
+                "mainEntity": {
+                    "@id": `https://saranwak.com/rekomendasi/${collection.slug}/#itemlist`,
+                },
+            },
             {
                 "@type": "BreadcrumbList",
                 "@id": `https://saranwak.com/rekomendasi/${collection.slug}/#breadcrumb`,

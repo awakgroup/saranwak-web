@@ -66,26 +66,64 @@ const suggestSpotUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICompone
     "Halo Saranwak, saya punya saran spot ngopi di Padang"
 )}`;
 
+const FAQS = [
+    {
+        q: "Bagaimana cara Saranwak memverifikasi kafe?",
+        a: "Tim kami mengumpulkan data langsung di lokasi atau dari kurasi komunitas terpercaya, memeriksa colokan listrik, memastikan ketersediaan Wi-Fi, kenyamanan meja, ketersediaan mushola, dan pemisahan area merokok.",
+    },
+    {
+        q: "Apakah pemilik kedai kopi bisa mendaftarkan tempatnya secara gratis?",
+        a: "Ya! Saranwak menyediakan direktori terbuka tanpa biaya listing dasar. Kami ingin membantu UMKM kedai kopi lokal Padang agar mudah ditemukan oleh pecinta kopi dan pegiat remote work.",
+    },
+    {
+        q: "Apakah Saranwak menerima ulasan berbayar (paid review)?",
+        a: "Kredibilitas kurasi adalah nyawa Saranwak. Kami tidak menjual penilaian baik. Jika ada penempatan promosi sponsor (banner), akan ditandai secara transparan sebagai Slot Promo.",
+    },
+];
+
+const buildDate = new Date().toISOString().slice(0, 10);
+
 const aboutJsonLd = {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "@id": "https://saranwak.com/about#webpage",
-    "url": "https://saranwak.com/about",
-    "name": "Tentang Saranwak — Local Coffee Shop Guide dari Padang",
-    "description":
-        "Cerita di balik Saranwak, platform direktori dan panduan lokal terkurasi untuk menemukan coffee shop dan tempat nugas di Padang.",
-    "mainEntity": {
-        "@type": "Organization",
-        "@id": "https://saranwak.com/#organization",
-        "name": "Saranwak",
-        "alternateName": ["Saran Wak", "Saranwak Padang"],
-        "url": "https://saranwak.com",
-        "logo": "https://saranwak.com/favicon.png",
-        "sameAs": ["https://instagram.com/saranwak"],
-        "disambiguatingDescription":
-            "Saranwak adalah platform teknologi dan panduan kurasi spot ngopi serta ruang kerja kreatif lokal di Padang, Sumatera Barat.",
-        "areaServed": "Padang, Sumatera Barat",
-    },
+    "@graph": [
+        {
+            "@type": "AboutPage",
+            "@id": "https://saranwak.com/about/#webpage",
+            "url": "https://saranwak.com/about/",
+            "name": "Tentang Saranwak — Local Coffee Shop Guide dari Padang",
+            "description":
+                "Cerita di balik Saranwak, platform direktori dan panduan lokal terkurasi untuk menemukan coffee shop dan tempat nugas di Padang.",
+            "dateModified": buildDate,
+            "inLanguage": "id-ID",
+            "publisher": {
+                "@id": "https://saranwak.com/#organization",
+            },
+            "mainEntity": {
+                "@type": "Organization",
+                "@id": "https://saranwak.com/#organization",
+                "name": "Saranwak",
+                "alternateName": ["Saran Wak", "Saranwak Padang"],
+                "url": "https://saranwak.com",
+                "logo": "https://saranwak.com/favicon.png",
+                "sameAs": ["https://instagram.com/saranwak"],
+                "disambiguatingDescription":
+                    "Saranwak adalah platform teknologi dan panduan kurasi spot ngopi serta ruang kerja kreatif lokal di Padang, Sumatera Barat.",
+                "areaServed": "Padang, Sumatera Barat",
+            },
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://saranwak.com/about/#faq",
+            "mainEntity": FAQS.map((faq) => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": faq.a,
+                },
+            })),
+        },
+    ],
 };
 
 const TEAM_MEMBERS = [
@@ -136,20 +174,7 @@ const MOBILE_FOUNDERS = [
     },
 ];
 
-const FAQS = [
-    {
-        q: "Bagaimana cara Saranwak memverifikasi kafe?",
-        a: "Tim kami mengumpulkan data langsung di lokasi atau dari kurasi komunitas terpercaya, memeriksa colokan listrik, memastikan ketersediaan Wi-Fi, kenyamanan meja, ketersediaan mushola, dan pemisahan area merokok.",
-    },
-    {
-        q: "Apakah pemilik kedai kopi bisa mendaftarkan tempatnya secara gratis?",
-        a: "Ya! Saranwak menyediakan direktori terbuka tanpa biaya listing dasar. Kami ingin membantu UMKM kedai kopi lokal Padang agar mudah ditemukan oleh pecinta kopi dan pegiat remote work.",
-    },
-    {
-        q: "Apakah Saranwak menerima ulasan berbayar (paid review)?",
-        a: "Kredibilitas kurasi adalah nyawa Saranwak. Kami tidak menjual penilaian baik. Jika ada penempatan promosi sponsor (banner), akan ditandai secara transparan sebagai Slot Promo.",
-    },
-];
+
 
 async function getActiveSpotCount(): Promise<number> {
     try {

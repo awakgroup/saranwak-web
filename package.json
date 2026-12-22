@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:webpack": "next dev --webpack",
-    "build": "next build",
+    "build": "node scripts/generate-llms.mjs && next build",
+    "generate:llms": "node scripts/generate-llms.mjs",
     "start": "next start",
     "lint": "eslint",
     "test:e2e": "playwright test",

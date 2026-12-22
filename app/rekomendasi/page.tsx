@@ -6,6 +6,7 @@ import path from "path";
 import { Sparkles, ArrowRight, ArrowUpRight, Compass } from "lucide-react";
 
 import { PlaceCard } from "@/components/PlaceCard";
+import { CURATED_COLLECTIONS } from "@/lib/curated-collections";
 import {
     getFeaturedPlaces,
     type ApiPlace,
@@ -165,14 +166,35 @@ const budgetFilters = [
     },
 ];
 
+const buildDate = new Date().toISOString().slice(0, 10);
+
 const rekomendasiJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": "https://saranwak.com/rekomendasi#webpage",
-    "url": "https://saranwak.com/rekomendasi",
+    "@id": "https://saranwak.com/rekomendasi/#webpage",
+    "url": "https://saranwak.com/rekomendasi/",
     "name": "Rekomendasi Coffee Shop Terbaik di Padang",
     "description":
         "Koleksi kurasi coffee shop di Padang berdasarkan mood nugas, hangout, first date, outdoor, dan budget.",
+    "dateModified": buildDate,
+    "inLanguage": "id-ID",
+    "publisher": {
+        "@type": "Organization",
+        "@id": "https://saranwak.com/#organization",
+        "name": "Saranwak",
+        "url": "https://saranwak.com",
+    },
+    "mainEntity": {
+        "@type": "ItemList",
+        "name": "Koleksi Kurasi Coffee Shop Padang",
+        "numberOfItems": CURATED_COLLECTIONS.length,
+        "itemListElement": CURATED_COLLECTIONS.map((col, idx) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "name": col.title,
+            "url": `https://saranwak.com/rekomendasi/${col.slug}/`,
+        })),
+    },
     "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -186,7 +208,7 @@ const rekomendasiJsonLd = {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Rekomendasi",
-                "item": "https://saranwak.com/rekomendasi",
+                "item": "https://saranwak.com/rekomendasi/",
             },
         ],
     },
