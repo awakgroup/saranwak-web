@@ -281,10 +281,6 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
 
                             <VerificationEvidenceSection place={place} tags={tags} />
 
-                            {characteristics.length > 0 ? (
-                                <CharacteristicsSection characteristics={characteristics} />
-                            ) : null}
-
                             {place.description ? (
                                 <DescriptionSection description={place.description} />
                             ) : null}
@@ -597,125 +593,6 @@ function QuickSummarySection({ summary }: { summary: string }) {
                 <div className="mt-3 rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 text-xs leading-relaxed text-[#19120D] sm:p-5 sm:text-base">
                     {summary}
                 </div>
-            </div>
-        </section>
-    );
-}
-
-function getCharacteristicIcon(title?: string, description?: string) {
-    const text = `${title || ""} ${description || ""}`.toLowerCase();
-    if (
-        text.includes("roastery") ||
-        text.includes("beans") ||
-        text.includes("v60") ||
-        text.includes("manual brew") ||
-        text.includes("kopi") ||
-        text.includes("espresso")
-    ) {
-        return <Coffee className="h-4 w-4 text-[#C8784A]" />;
-    }
-    if (
-        text.includes("wfc") ||
-        text.includes("laptop") ||
-        text.includes("colokan") ||
-        text.includes("wifi") ||
-        text.includes("nugas") ||
-        text.includes("kerja")
-    ) {
-        return <Laptop className="h-4 w-4 text-[#1F5A4A]" />;
-    }
-    if (
-        text.includes("meeting") ||
-        text.includes("komunal") ||
-        text.includes("diskusi") ||
-        text.includes("komunitas")
-    ) {
-        return <Users className="h-4 w-4 text-[#C8784A]" />;
-    }
-    if (
-        text.includes("outdoor") ||
-        text.includes("teras") ||
-        text.includes("taman") ||
-        text.includes("sunset") ||
-        text.includes("sungai") ||
-        text.includes("asri")
-    ) {
-        return <Sun className="h-4 w-4 text-amber-600" />;
-    }
-    if (
-        text.includes("makanan") ||
-        text.includes("pizza") ||
-        text.includes("pasta") ||
-        text.includes("cemilan") ||
-        text.includes("menu") ||
-        text.includes("kuliner")
-    ) {
-        return <Utensils className="h-4 w-4 text-[#C8784A]" />;
-    }
-    if (
-        text.includes("heritage") ||
-        text.includes("kolonial") ||
-        text.includes("arsitektur") ||
-        text.includes("bangunan") ||
-        text.includes("gudang")
-    ) {
-        return <Building2 className="h-4 w-4 text-[#1F5A4A]" />;
-    }
-    if (
-        text.includes("music") ||
-        text.includes("live music") ||
-        text.includes("nightlife") ||
-        text.includes("akustik")
-    ) {
-        return <Music className="h-4 w-4 text-purple-600" />;
-    }
-    return <Sparkles className="h-4 w-4 text-[#C8784A]" />;
-}
-
-function CharacteristicsSection({
-    characteristics,
-}: {
-    characteristics: Characteristic[];
-}) {
-    return (
-        <section className="rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-xs sm:p-7">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF5C35]">
-                <span className="h-2 w-2 rounded-full bg-[#FF5C35]" />
-                <span>Keunggulan Utama</span>
-            </div>
-
-            <h2 className="mt-2 font-sans text-lg font-extrabold text-[#19120D] sm:text-2xl">
-                Karakteristik Tempat
-            </h2>
-
-            <div className="mt-4 grid gap-3 sm:mt-5 sm:gap-3.5 sm:grid-cols-2">
-                {characteristics.map((item, index) => (
-                    <div
-                        key={`${item.title}-${index}`}
-                        className="group relative flex flex-col rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 transition-[border-color,background-color,box-shadow] duration-150 ease-out hover:border-[#FF5C35]/50 hover:bg-white hover:shadow-sm sm:p-4.5"
-                    >
-                        <div className="mb-3 flex items-center justify-between">
-                            <div className="grid h-8 w-8 place-items-center rounded-xl border border-[#EBE5DC] bg-white shadow-xs">
-                                {getCharacteristicIcon(item.title, item.description)}
-                            </div>
-                            <span className="rounded-full bg-[#FFECE5] px-2.5 py-0.5 font-sans text-xs font-bold text-[#FF5C35]">
-                                {String(index + 1).padStart(2, "0")}
-                            </span>
-                        </div>
-
-                        {item.title ? (
-                            <h3 className="font-sans text-base font-bold leading-snug text-[#19120D] transition-colors group-hover:text-[#FF5C35]">
-                                {item.title}
-                            </h3>
-                        ) : null}
-
-                        {item.description ? (
-                            <p className="mt-2 text-xs font-medium leading-relaxed text-[#756A63] sm:text-sm">
-                                {item.description}
-                            </p>
-                        ) : null}
-                    </div>
-                ))}
             </div>
         </section>
     );
