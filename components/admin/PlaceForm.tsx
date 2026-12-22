@@ -51,18 +51,10 @@ type PlaceFormProps = {
     loadingSubmit: boolean;
     message: string;
     errorMessage: string;
-    cleanCharacteristics: Characteristic[];
     onSubmit: (event: FormEvent<HTMLFormElement>) => void;
     onQuickSave?: (publishState: boolean) => void;
     onResetForm: () => void;
     updateField: UpdateField;
-    updateCharacteristic: (
-        index: number,
-        key: keyof Characteristic,
-        value: string
-    ) => void;
-    addCharacteristicField: () => void;
-    removeCharacteristicField: (index: number) => void;
     updatePhotoUrl: (index: number, value: string) => void;
     addPhotoUrlField: () => void;
     removePhotoUrlField: (index: number) => void;
@@ -77,14 +69,10 @@ export function PlaceForm({
     loadingSubmit,
     message,
     errorMessage,
-    cleanCharacteristics,
     onSubmit,
     onQuickSave,
     onResetForm,
     updateField,
-    updateCharacteristic,
-    addCharacteristicField,
-    removeCharacteristicField,
     updatePhotoUrl,
     addPhotoUrlField,
     removePhotoUrlField,
@@ -94,7 +82,6 @@ export function PlaceForm({
     const [uploadingGallery, setUploadingGallery] = useState(false);
     const [galleryProgress, setGalleryProgress] = useState("");
     const [uploadError, setUploadError] = useState("");
-    const [isCharacteristicsOpen, setIsCharacteristicsOpen] = useState(false);
     const mainFileInputRef = useRef<HTMLInputElement | null>(null);
     const galleryFileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -298,133 +285,6 @@ export function PlaceForm({
                         className="input-cms resize-none"
                     />
                 </AdminField>
-
-                <div className="overflow-hidden rounded-xl border border-[#444748]/40 bg-[#221F1D]">
-                    <button
-                        type="button"
-                        onClick={() => setIsCharacteristicsOpen((prev) => !prev)}
-                        className="flex w-full items-center justify-between px-3.5 py-3 text-left transition-colors hover:bg-[#2D2927]"
-                    >
-                        <div className="flex items-center gap-2">
-                            <Sparkles className="h-[18px] w-[18px] text-[#FFB4A3]" />
-                            <span className="text-sm font-semibold text-[#E9E1DD]">
-                                Karakteristik &amp; Keunggulan
-                            </span>
-                            <span className="rounded-full border border-[#444748]/50 px-2 py-0.5 text-[10px] font-bold text-[#C4C7C8]">
-                                {cleanCharacteristics.length}
-                            </span>
-                        </div>
-                        <ChevronDown
-                            className={`h-[18px] w-[18px] text-[#C4C7C8] transition-transform duration-200 ${
-                                isCharacteristicsOpen ? "rotate-180" : ""
-                            }`}
-                        />
-                    </button>
-
-                    {isCharacteristicsOpen ? (
-                        <div className="space-y-3 border-t border-[#444748]/30 px-3.5 pb-3.5 pt-3">
-                            <p className="text-xs leading-5 text-[#C4C7C8]">
-                                Setiap item punya judul dan subjudul. Judul akan tampil bold di
-                                halaman detail, subjudul tampil normal. Kalau kosong, section
-                                ini tidak akan tampil.
-                            </p>
-
-                            <div className="space-y-3">
-                                {form.characteristics.map((item, index) => (
-                                    <div
-                                        key={index}
-                                        className="rounded-xl border border-[#444748]/40 bg-[#1E1B19] p-3"
-                                    >
-                                        <div className="mb-2.5 flex items-center justify-between gap-3">
-                                            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#C4C7C8]">
-                                                Item {index + 1}
-                                            </p>
-
-                                            {form.characteristics.length > 1 ? (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => removeCharacteristicField(index)}
-                                                    className="rounded-full border border-[#FFB4AB]/30 px-2.5 py-0.5 text-[11px] font-bold text-[#FFB4AB] transition hover:bg-[#93000A]/30"
-                                                >
-                                                    Hapus
-                                                </button>
-                                            ) : null}
-                                        </div>
-
-                                        <div className="grid gap-2.5">
-                                            <input
-                                                value={item.title}
-                                                onChange={(event) =>
-                                                    updateCharacteristic(index, "title", event.target.value)
-                                                }
-                                                placeholder="Judul. Contoh: Pengalaman Slow Bar yang Intim"
-                                                className="input-cms"
-                                            />
-
-                                            <textarea
-                                                value={item.description}
-                                                onChange={(event) =>
-                                                    updateCharacteristic(
-                                                        index,
-                                                        "description",
-                                                        event.target.value
-                                                    )
-                                                }
-                                                placeholder="Subjudul/deskripsi..."
-                                                rows={2}
-                                                className="input-cms resize-none"
-                                            />
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <button
-                                type="button"
-                                onClick={addCharacteristicField}
-                                disabled={form.characteristics.length >= 20}
-                                className="w-full rounded-xl border border-[#444748]/60 px-4 py-2.5 text-xs font-black text-[#E9E1DD] transition hover:bg-white hover:text-[#161311] disabled:cursor-not-allowed disabled:opacity-40 sm:w-fit"
-                            >
-                                + Tambah Karakteristik
-                            </button>
-
-                            {cleanCharacteristics.length > 0 ? (
-                                <div className="rounded-xl border border-[#444748]/40 bg-[#100E0C]/60 p-3">
-                                    <p className="text-xs font-black text-[#E9E1DD]">
-                                        Preview Karakteristik
-                                    </p>
-
-                                    <div className="mt-2.5 space-y-2">
-                                        {cleanCharacteristics.map((characteristic, index) => (
-                                            <div
-                                                key={`${characteristic.title}-${index}`}
-                                                className="flex gap-2.5 rounded-lg border border-[#444748]/30 bg-[#1E1B19] p-2.5"
-                                            >
-                                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-black text-[#161311]">
-                                                    {index + 1}
-                                                </span>
-
-                                                <div>
-                                                    {characteristic.title ? (
-                                                        <p className="text-xs font-bold text-[#E9E1DD]">
-                                                            {characteristic.title}
-                                                        </p>
-                                                    ) : null}
-
-                                                    {characteristic.description ? (
-                                                        <p className="mt-0.5 text-xs text-[#C4C7C8]">
-                                                            {characteristic.description}
-                                                        </p>
-                                                    ) : null}
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            ) : null}
-                        </div>
-                    ) : null}
-                </div>
             </AdminPanel>
 
                 </div>

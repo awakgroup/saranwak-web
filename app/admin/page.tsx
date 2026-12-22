@@ -440,62 +440,6 @@ export default function AdminPage() {
         });
     }
 
-    function updateCharacteristic(
-        index: number,
-        key: keyof Characteristic,
-        value: string
-    ) {
-        setForm((prev) => ({
-            ...prev,
-            characteristics: prev.characteristics.map((item, itemIndex) =>
-                itemIndex === index
-                    ? {
-                        ...item,
-                        [key]: value,
-                    }
-                    : item
-            ),
-        }));
-    }
-
-    function addCharacteristicField() {
-        setForm((prev) => {
-            if (prev.characteristics.length >= 20) return prev;
-
-            return {
-                ...prev,
-                characteristics: [
-                    ...prev.characteristics,
-                    {
-                        title: "",
-                        description: "",
-                    },
-                ],
-            };
-        });
-    }
-
-    function removeCharacteristicField(index: number) {
-        setForm((prev) => {
-            const nextCharacteristics = prev.characteristics.filter(
-                (_, itemIndex) => itemIndex !== index
-            );
-
-            return {
-                ...prev,
-                characteristics:
-                    nextCharacteristics.length > 0
-                        ? nextCharacteristics
-                        : [
-                            {
-                                title: "",
-                                description: "",
-                            },
-                        ],
-            };
-        });
-    }
-
     function populateFormFromPlace(place: AdminPlace, duplicate = false) {
         setMessage("");
         setErrorMessage("");
@@ -1151,7 +1095,6 @@ export default function AdminPage() {
                                         loadingSubmit={loadingSubmit}
                                         message={message}
                                         errorMessage={errorMessage}
-                                        cleanCharacteristics={cleanCharacteristics}
                                         onSubmit={handleSubmit}
                                         onQuickSave={(publishState) => savePlace(publishState)}
                                         onResetForm={() => {
@@ -1159,9 +1102,6 @@ export default function AdminPage() {
                                             setMobileSection("list");
                                         }}
                                         updateField={updateField}
-                                        updateCharacteristic={updateCharacteristic}
-                                        addCharacteristicField={addCharacteristicField}
-                                        removeCharacteristicField={removeCharacteristicField}
                                         updatePhotoUrl={updatePhotoUrl}
                                         addPhotoUrlField={addPhotoUrlField}
                                         removePhotoUrlField={removePhotoUrlField}

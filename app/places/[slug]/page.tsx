@@ -194,7 +194,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
 
     const mainImageUrl = getSafePlaceImageUrl(place.image_url);
     const whatsappShareUrl = makeWhatsappShareUrl(place);
-    const quickSummary = makeQuickSummary(place, tags);
+    const quickSummary = place.description?.trim() || makeQuickSummary(place, tags);
     const jsonLd = makePlaceJsonLd(place, tags, category, galleryImages);
 
     return (
@@ -280,10 +280,6 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                             <QuickSummarySection summary={quickSummary} />
 
                             <VerificationEvidenceSection place={place} tags={tags} />
-
-                            {place.description ? (
-                                <DescriptionSection description={place.description} />
-                            ) : null}
 
                             {galleryImages.length > 0 ? (
                                 <DesktopGallerySection images={galleryImages} placeName={place.name} />
@@ -587,30 +583,12 @@ function QuickSummarySection({ summary }: { summary: string }) {
                 </div>
 
                 <h2 className="mt-2 font-sans text-lg font-extrabold text-[#19120D] sm:text-2xl">
-                    Saran Wak Buat Kamu
+                    Saran Wak buat Sanak
                 </h2>
 
-                <div className="mt-3 rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 text-xs leading-relaxed text-[#19120D] sm:p-5 sm:text-base">
+                <div className="mt-3 whitespace-pre-line rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 text-xs leading-relaxed text-[#19120D] sm:p-5 sm:text-base">
                     {summary}
                 </div>
-            </div>
-        </section>
-    );
-}
-
-function DescriptionSection({ description }: { description: string }) {
-    return (
-        <section className="rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-xs sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#756A63]">
-                Deskripsi
-            </p>
-
-            <h2 className="mt-1 font-sans text-lg font-extrabold text-[#19120D] sm:text-2xl">
-                Tentang Tempat Ini
-            </h2>
-
-            <div className="mt-3 whitespace-pre-line text-xs font-normal leading-relaxed text-[#756A63] sm:mt-4 sm:text-base">
-                {description}
             </div>
         </section>
     );
