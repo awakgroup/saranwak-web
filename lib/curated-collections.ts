@@ -46,9 +46,9 @@ export interface CuratedCollection {
 export const CURATED_COLLECTIONS: CuratedCollection[] = [
     {
         slug: "outdoor",
-        title: "Rekomendasi Cafe Outdoor Terbaik di Padang — Suasana Sejuk & Asri",
-        shortTitle: "Cafe Outdoor",
-        metaTitle: "Rekomendasi Cafe Outdoor Terbaik di Padang",
+        title: "Rekomendasi Coffee Shop Outdoor Terbaik di Padang — Sejuk & Asri",
+        shortTitle: "Coffee Shop Outdoor",
+        metaTitle: "Coffee Shop Outdoor Terbaik di Padang",
         metaDescription:
             "Daftar coffee shop outdoor terbaik di Padang dengan area terbuka yang luas, suasana asri, dan pemandangan senja yang cocok untuk nongkrong sore hingga malam.",
         emoji: "🌿",
@@ -102,9 +102,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "nugas-wfc",
-        title: "Rekomendasi Cafe Nugas & WFC di Padang — WiFi Kencang & Colokan Banyak",
-        shortTitle: "Cafe Nugas & WFC",
-        metaTitle: "Rekomendasi Cafe Nugas & WFC di Padang (WiFi & Colokan)",
+        title: "Rekomendasi Coffee Shop Nugas & WFC di Padang — WiFi & Colokan",
+        shortTitle: "Coffee Shop WFC",
+        metaTitle: "Coffee Shop Nugas & WFC di Padang (WiFi & Colokan)",
         metaDescription:
             "Kumpulan coffee shop ternyaman untuk nugas skripsi, kerja remote (WFC), dan laptopan di Padang dengan WiFi stabil, stopkontak memadai, dan ruangan AC tenang.",
         emoji: "💻",
@@ -168,9 +168,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "nongkrong",
-        title: "Tempat Nongkrong Santai di Padang — Cafe Asik & Seru Bareng Teman",
-        shortTitle: "Tempat Nongkrong",
-        metaTitle: "Tempat Nongkrong Santai & Asik di Padang",
+        title: "Coffee Shop Tempat Nongkrong Santai di Padang — Asik Bareng Teman",
+        shortTitle: "Coffee Shop Nongkrong",
+        metaTitle: "Coffee Shop Nongkrong Santai & Asik di Padang",
         metaDescription:
             "Temukan tempat nongkrong terfavorit di Padang untuk kumpul santai bareng teman, obrolan seru, hingga hangout akhir pekan dengan suasana nyaman.",
         emoji: "💬",
@@ -223,9 +223,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "first-date",
-        title: "Rekomendasi Cafe First Date di Padang — Suasana Hangat, Tenang & Aesthetic",
-        shortTitle: "Cafe First Date",
-        metaTitle: "Rekomendasi Cafe First Date & Romantis di Padang",
+        title: "Rekomendasi Coffee Shop First Date di Padang — Hangat & Tenang",
+        shortTitle: "Coffee Shop First Date",
+        metaTitle: "Coffee Shop First Date & Romantis di Padang",
         metaDescription:
             "Spot cafe pilihan di Padang yang paling cocok untuk first date atau ngobrol berdua dengan vibes hangat, pencahayaan estetik, dan musik yang tidak bising.",
         emoji: "💕",
@@ -277,9 +277,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "murah",
-        title: "Rekomendasi Cafe Murah di Padang — Hemat & Ramah Kantong Mahasiswa",
-        shortTitle: "Cafe Murah & Hemat",
-        metaTitle: "Rekomendasi Cafe Murah & Hemat di Padang (<25k)",
+        title: "Rekomendasi Coffee Shop Murah di Padang — Hemat & Ramah Kantong",
+        shortTitle: "Coffee Shop Murah",
+        metaTitle: "Coffee Shop Murah & Hemat di Padang (<25k)",
         metaDescription:
             "Daftar coffee shop terjangkau di Padang dengan harga menu di bawah Rp25.000, cocok untuk mahasiswa yang ingin ngopi dan nugas tanpa bikin kantong jebol.",
         emoji: "🏷️",
@@ -326,9 +326,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "board-game",
-        title: "Rekomendasi Cafe Board Game di Padang — Seru Main Bareng Teman",
-        shortTitle: "Cafe Board Game",
-        metaTitle: "Cafe Board Game di Padang — Tempat Seru Main Bareng",
+        title: "Rekomendasi Coffee Shop Board Game di Padang — Seru Main Bareng",
+        shortTitle: "Coffee Shop Board Game",
+        metaTitle: "Coffee Shop Board Game di Padang — Main Bareng",
         metaDescription:
             "Pilihan coffee shop di Padang yang menyediakan berbagai permainan board game seru seperti Uno, Catan, Werewolf, dan kartu untuk nongkrong rame-rame.",
         emoji: "🎲",
@@ -352,11 +352,11 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "ada-musholla",
-        title: "Rekomendasi Cafe yang Ada Musholla di Padang — Nyaman Ibadah & Nongkrong",
-        shortTitle: "Cafe Ada Musholla",
-        metaTitle: "Rekomendasi Cafe yang Ada Musholla di Padang",
+        title: "Rekomendasi Coffee Shop yang Ada Mushola di Padang — Nyaman Ibadah",
+        shortTitle: "Coffee Shop Mushola",
+        metaTitle: "Coffee Shop & Cafe Ada Mushola di Padang",
         metaDescription:
-            "Daftar coffee shop dan cafe di Padang yang menyediakan fasilitas musholla dan tempat wudhu layak agar kamu tetap nyaman sholat tanpa perlu buru-buru pindah tempat.",
+            "Daftar coffee shop dan cafe di Padang yang menyediakan fasilitas mushola (musholla) dan tempat wudhu layak agar kamu tetap nyaman sholat tanpa perlu pindah tempat.",
         emoji: "🕌",
         badge: "Fasilitas Ibadah",
         lead: "Pilihan coffee shop di Padang yang punya musholla atau ruang sholat memadai, jadi kamu bisa nugas dan nongkrong berjam-jam tanpa khawatir ketinggalan waktu sholat.",
@@ -383,9 +383,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "meeting",
-        title: "Rekomendasi Cafe untuk Meeting & Diskusi di Padang",
-        shortTitle: "Cafe Meeting",
-        metaTitle: "Rekomendasi Cafe untuk Meeting & Diskusi di Padang",
+        title: "Rekomendasi Coffee Shop untuk Meeting & Diskusi di Padang",
+        shortTitle: "Coffee Shop Meeting",
+        metaTitle: "Coffee Shop untuk Meeting & Diskusi di Padang",
         metaDescription:
             "Pilihan coffee shop di Padang dengan meja luas, ruangan tenang, dan fasilitas pendukung untuk meeting tim, ketemu klien, atau diskusi komunitas.",
         emoji: "🤝",
@@ -409,9 +409,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "24-jam",
-        title: "Rekomendasi Cafe 24 Jam & Buka Sampai Malam di Padang",
-        shortTitle: "Cafe 24 Jam",
-        metaTitle: "Cafe 24 Jam & Buka Sampai Malam di Padang",
+        title: "Rekomendasi Coffee Shop 24 Jam & Buka Sampai Malam di Padang",
+        shortTitle: "Coffee Shop 24 Jam",
+        metaTitle: "Coffee Shop 24 Jam & Buka Malam di Padang",
         metaDescription:
             "Daftar coffee shop 24 jam dan kafe yang buka hingga dini hari di Padang untuk begadang nugas, kerja lembur, atau nongkrong larut malam.",
         emoji: "🌙",
@@ -439,9 +439,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "photobox",
-        title: "Rekomendasi Cafe Ada Photobox di Padang — Ngopi Sekalian Foto",
-        shortTitle: "Cafe Photobox",
-        metaTitle: "Rekomendasi Cafe Ada Photobox di Padang",
+        title: "Rekomendasi Coffee Shop Ada Photobox di Padang — Ngopi & Foto",
+        shortTitle: "Coffee Shop Photobox",
+        metaTitle: "Coffee Shop Ada Photobox di Padang",
         metaDescription:
             "Daftar coffee shop di Padang yang dilengkapi fasilitas photobox booth untuk mengabadikan momen bareng teman, pasangan, atau komunitas.",
         emoji: "📸",
@@ -465,9 +465,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "indoor-smoking",
-        title: "Rekomendasi Cafe Indoor Smoking & Area Merokok di Padang",
-        shortTitle: "Cafe Indoor Smoking",
-        metaTitle: "Cafe Indoor Smoking & Area Merokok di Padang",
+        title: "Rekomendasi Coffee Shop Indoor Smoking & Area Merokok di Padang",
+        shortTitle: "Coffee Shop Smoking",
+        metaTitle: "Coffee Shop Indoor Smoking di Padang",
         metaDescription:
             "Pilihan coffee shop di Padang yang menyediakan ruangan indoor smoking ber-AC maupun area merokok terpisah yang nyaman tanpa mengganggu area non-smoking.",
         emoji: "💨",
@@ -491,9 +491,9 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
     },
     {
         slug: "live-musik",
-        title: "Rekomendasi Cafe Live Music di Padang — Nongkrong Malam Seru",
-        shortTitle: "Cafe Live Music",
-        metaTitle: "Rekomendasi Cafe Live Music di Padang",
+        title: "Rekomendasi Coffee Shop Live Music di Padang — Nongkrong Malam",
+        shortTitle: "Coffee Shop Live Music",
+        metaTitle: "Coffee Shop Live Music di Padang",
         metaDescription:
             "Pilihan coffee shop dan tempat nongkrong dengan hiburan live music atau akustik di Padang untuk suasana malam yang lebih hidup.",
         emoji: "🎸",
