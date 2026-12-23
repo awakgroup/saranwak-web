@@ -646,8 +646,8 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                     {/* Background Cover Image with Atmospheric Soft Overlay */}
                     <div className="pointer-events-none absolute inset-0">
                         <Image
-                            src="/api/media/places/mumu-kopi/cover-opt.webp"
-                            alt="Suasana coffee shop di Padang"
+                            src="/images/explore-hero.jpg"
+                            alt="Pemandangan Kota Padang dan Masjid Raya Sumatera Barat"
                             fill
                             loading="lazy"
                             decoding="async"

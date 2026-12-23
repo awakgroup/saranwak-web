@@ -519,7 +519,7 @@ export default async function AboutPage() {
                             {/* Bottom Card: Area Non-Smoking */}
                             <div className="group relative flex h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-5 shadow-sm transition-all md:h-[222px] md:p-6">
                                 <Image
-                                    src="https://lh3.googleusercontent.com/d/1WIGtteX3a2UVWmfi-jzU9nHq6ucVZoBR=w640-rw"
+                                    src="/images/about-smoking.jpg"
                                     alt="Area Smoking & Non-Smoking Terpisah"
                                     fill
                                     loading="lazy"
