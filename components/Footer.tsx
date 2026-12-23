@@ -30,9 +30,9 @@ export function Footer() {
     return (
         <footer className="hidden sm:block w-full border-t border-[#2A1D15] bg-[#140D08] text-[#F2F0ED]">
             <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-                <div className="grid grid-cols-1 gap-8 pb-12 md:grid-cols-12 lg:gap-12">
+                <div className="grid grid-cols-1 gap-8 pb-12 md:grid-cols-12 lg:gap-10">
                     {/* About Column */}
-                    <div className="flex flex-col gap-4 md:col-span-5">
+                    <div className="flex flex-col gap-4 md:col-span-4">
                         <Link href="/" className="flex items-center gap-3">
                             <div className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-xl shadow-xs">
                                 <Image
@@ -59,7 +59,7 @@ export function Footer() {
                     </div>
 
                     {/* Navigation Links Column */}
-                    <div className="flex flex-col gap-3 md:col-span-3">
+                    <div className="flex flex-col gap-3 md:col-span-2">
                         <span className="text-xs font-black uppercase tracking-wider text-white">
                             Navigasi Panduan
                         </span>
@@ -71,37 +71,37 @@ export function Footer() {
                                 Home
                             </Link>
                             <Link
-                                href="/places?category=coffee-shop"
+                                href="/places/?category=coffee-shop"
                                 className="text-[#BDB2AB] transition-colors hover:text-white"
                             >
                                 Explore Spot Kopi
                             </Link>
                             <Link
-                                href="/rekomendasi"
+                                href="/rekomendasi/"
                                 className="text-[#BDB2AB] transition-colors hover:text-white"
                             >
                                 Koleksi Rekomendasi
                             </Link>
                             <Link
-                                href="/places?category=coffee-shop&random=1"
+                                href="/places/?category=coffee-shop&random=1"
                                 className="text-[#BDB2AB] transition-colors hover:text-white"
                             >
                                 Kocok Tempat
                             </Link>
                             <Link
-                                href="/map"
+                                href="/map/"
                                 className="text-[#BDB2AB] transition-colors hover:text-white"
                             >
                                 Peta &amp; Navigasi (Map)
                             </Link>
                             <Link
-                                href="/about"
+                                href="/about/"
                                 className="text-[#BDB2AB] transition-colors hover:text-white"
                             >
                                 Tentang Saranwak
                             </Link>
                             <Link
-                                href="/places?saved=1"
+                                href="/saved/"
                                 className="flex items-center gap-1.5 text-[#BDB2AB] transition-colors hover:text-white"
                             >
                                 <span>Tempat Tersimpan</span>
@@ -112,8 +112,47 @@ export function Footer() {
                         </nav>
                     </div>
 
+                    {/* Popular Collections & Areas Column */}
+                    <div className="flex flex-col gap-3 md:col-span-3">
+                        <span className="text-xs font-black uppercase tracking-wider text-white">
+                            Kurasi &amp; Area Populer
+                        </span>
+                        <nav className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs sm:text-sm">
+                            <Link href="/rekomendasi/nugas-wfc/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Cafe Nugas &amp; WFC
+                            </Link>
+                            <Link href="/rekomendasi/ada-musholla/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Cafe Ada Musholla
+                            </Link>
+                            <Link href="/rekomendasi/24-jam/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Cafe 24 Jam
+                            </Link>
+                            <Link href="/rekomendasi/meeting/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Cafe Meeting
+                            </Link>
+                            <Link href="/rekomendasi/outdoor/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Cafe Outdoor
+                            </Link>
+                            <Link href="/rekomendasi/murah/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Cafe Murah &lt;25k
+                            </Link>
+                            <Link href="/rekomendasi/padang-barat/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Padang Barat
+                            </Link>
+                            <Link href="/rekomendasi/padang-timur/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Padang Timur
+                            </Link>
+                            <Link href="/rekomendasi/padang-utara/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Padang Utara
+                            </Link>
+                            <Link href="/rekomendasi/photobox/" className="text-[#BDB2AB] transition-colors hover:text-white">
+                                Cafe Photobox
+                            </Link>
+                        </nav>
+                    </div>
+
                     {/* Business Partners Column */}
-                    <div className="flex flex-col gap-3 md:col-span-4">
+                    <div className="flex flex-col gap-3 md:col-span-3">
                         <span className="text-xs font-black uppercase tracking-wider text-white">
                             Untuk Pemilik Kafe
                         </span>

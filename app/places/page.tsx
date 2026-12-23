@@ -43,11 +43,68 @@ export const metadata: Metadata = {
 
 export default async function PlacesPage() {
     const places = await getPublishedPlaces();
+    const publishedPlaces = places.filter((p) => p.is_published !== false);
+
+    const placesJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": "https://saranwak.com/places/#webpage",
+                "url": "https://saranwak.com/places/",
+                "name": "Jelajahi Coffee Shop di Padang — Saranwak",
+                "description":
+                    "Cari dan filter puluhan coffee shop terbaik di Padang berdasarkan area, range harga, fasilitas colokan, WiFi cepat, suasana nugas, dan nongkrong santai.",
+                "inLanguage": "id-ID",
+                "publisher": {
+                    "@id": "https://saranwak.com/#organization",
+                },
+                "mainEntity": {
+                    "@id": "https://saranwak.com/places/#itemlist",
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Beranda",
+                        "item": "https://saranwak.com/",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Explore Coffee Shop",
+                        "item": "https://saranwak.com/places/",
+                    },
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "@id": "https://saranwak.com/places/#itemlist",
+                "name": "Daftar Coffee Shop di Padang",
+                "numberOfItems": publishedPlaces.length,
+                "itemListElement": publishedPlaces.slice(0, 30).map((place, idx) => ({
+                    "@type": "ListItem",
+                    "position": idx + 1,
+                    "name": place.name,
+                    "url": `https://saranwak.com/places/${place.slug}/`,
+                })),
+            },
+        ],
+    };
 
     return (
-        <Suspense fallback={<PlacesLoading />}>
-            <PlacesClientPage placesData={places} />
-        </Suspense>
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(placesJsonLd) }}
+            />
+            <Suspense fallback={<PlacesLoading />}>
+                <PlacesClientPage placesData={places} />
+            </Suspense>
+        </>
     );
 }
 
