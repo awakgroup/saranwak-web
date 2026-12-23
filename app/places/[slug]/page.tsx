@@ -245,7 +245,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                         </Link>
                         <span>/</span>
                         <Link
-                            href="/places?category=coffee-shop"
+                            href="/places/"
                             prefetch={false}
                             className="transition hover:text-[#19120D]"
                         >
@@ -255,7 +255,7 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                             <>
                                 <span>/</span>
                                 <Link
-                                    href={`/places?category=coffee-shop&area=${encodeURIComponent(place.area)}`}
+                                    href={getAreaSeoHref(place.area)}
                                     prefetch={false}
                                     className="transition hover:text-[#19120D]"
                                 >
@@ -594,6 +594,35 @@ function QuickSummarySection({ summary }: { summary: string }) {
     );
 }
 
+function getAreaSeoHref(area: string): string {
+    const normalized = area.toLowerCase().trim();
+    if (normalized.includes("padang barat")) return "/rekomendasi/padang-barat/";
+    if (normalized.includes("padang timur")) return "/rekomendasi/padang-timur/";
+    if (normalized.includes("padang utara")) return "/rekomendasi/padang-utara/";
+    return `/places/?category=coffee-shop&area=${encodeURIComponent(area)}`;
+}
+
+const TAG_TO_COLLECTION_HREF: Record<string, string> = {
+    nugas: "/rekomendasi/nugas-wfc/",
+    wfc: "/rekomendasi/nugas-wfc/",
+    wifi: "/rekomendasi/nugas-wfc/",
+    colokan: "/rekomendasi/nugas-wfc/",
+    outdoor: "/rekomendasi/outdoor/",
+    nongkrong: "/rekomendasi/nongkrong/",
+    "nge-date": "/rekomendasi/first-date/",
+    "board-game": "/rekomendasi/board-game/",
+    musholla: "/rekomendasi/ada-musholla/",
+    meeting: "/rekomendasi/meeting/",
+    photobox: "/rekomendasi/photobox/",
+    "indoor-smoking": "/rekomendasi/indoor-smoking/",
+    "smoking-area": "/rekomendasi/indoor-smoking/",
+    "live-musik": "/rekomendasi/live-musik/",
+};
+
+function getTagSeoHref(tagSlug: string): string {
+    return TAG_TO_COLLECTION_HREF[tagSlug.toLowerCase()] ?? `/places/?category=coffee-shop&tags=${tagSlug}`;
+}
+
 function TagGroupsSection({
     groupedTags,
 }: {
@@ -629,7 +658,7 @@ function TagGroupsSection({
                             {tags.map((tag) => (
                                 <Link
                                     key={tag.id}
-                                    href={`/places?category=coffee-shop&tags=${tag.slug}`}
+                                    href={getTagSeoHref(tag.slug)}
                                     className="rounded-lg border border-[#EBE5DC] bg-white px-3 py-1.5 text-xs font-semibold text-[#19120D] shadow-xs transition hover:border-[#FF5C35] hover:bg-[#FF5C35] hover:text-white"
                                 >
                                     {tag.name}

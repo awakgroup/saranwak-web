@@ -164,7 +164,7 @@ export function HomeHeroSection() {
                 {/* 4 Circular Category Quick Icons */}
                 <div className="px-4 mt-3.5 mb-1">
                     <div className="grid grid-cols-4 gap-2 text-center">
-                        <Link href="/places?tags=wfc" className="flex flex-col items-center group">
+                        <Link href="/rekomendasi/nugas-wfc/" className="flex flex-col items-center group">
                             <div className="w-12 h-12 rounded-full bg-[#ff6e48]/15 group-hover:bg-[#ff6e48]/25 flex items-center justify-center text-[#ac3311] transition-colors duration-150 group-active:scale-95 shadow-xs mb-1">
                                 <Laptop className="h-5 w-5" />
                             </div>
@@ -182,7 +182,7 @@ export function HomeHeroSection() {
                             </div>
                             <span className="text-[11px] font-semibold text-[#0d0401]">Buka Sekarang</span>
                         </Link>
-                        <Link href="/places?tags=outdoor" className="flex flex-col items-center group">
+                        <Link href="/rekomendasi/outdoor/" className="flex flex-col items-center group">
                             <div className="w-12 h-12 rounded-full bg-[#ffdbd1] group-hover:bg-[#ffb4a1] flex items-center justify-center text-[#ac3311] transition-colors duration-150 group-active:scale-95 shadow-xs mb-1">
                                 <Trees className="h-5 w-5" />
                             </div>
@@ -387,7 +387,7 @@ export function HomeHeroSection() {
 
                                     {/* Mobile 4 Circular Quick Categories matching Stitch 3f54a1c6760d4badb78d709f20d14900 */}
                                     <div className="mt-3.5 grid grid-cols-4 gap-2 text-center border-t border-[#EBE5DC]/60 pt-3">
-                                        <Link href="/places?tags=wfc" className="flex flex-col items-center group">
+                                        <Link href="/rekomendasi/nugas-wfc/" className="flex flex-col items-center group">
                                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFEAE5] text-[#D8431F] shadow-xs transition-transform active:scale-90 group-hover:scale-105">
                                                 <Laptop className="h-5 w-5" />
                                             </div>
@@ -405,7 +405,7 @@ export function HomeHeroSection() {
                                             </div>
                                             <span className="mt-1 text-[11px] font-bold text-[#19120D]">Buka Sekarang</span>
                                         </Link>
-                                        <Link href="/places?tags=outdoor" className="flex flex-col items-center group">
+                                        <Link href="/rekomendasi/outdoor/" className="flex flex-col items-center group">
                                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F4EA] text-[#1E7E34] shadow-xs transition-transform active:scale-90 group-hover:scale-105">
                                                 <Trees className="h-5 w-5" />
                                             </div>
