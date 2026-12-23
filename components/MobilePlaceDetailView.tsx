@@ -34,6 +34,7 @@ import { CopyAddressButton } from "@/components/CopyAddressButton";
 import { ReportPlaceCorrection } from "@/components/ReportPlaceCorrection";
 import { TrackedExternalLink } from "@/components/TrackedExternalLink";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
+import { useLivePlaceDetail } from "@/lib/use-live-place-detail";
 import { ImageLightboxModal } from "./ImageLightboxModal";
 
 type Category = {
@@ -120,6 +121,37 @@ export function MobilePlaceDetailView({
 }: MobilePlaceDetailViewProps) {
     const router = useRouter();
     const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+    const livePlace = useLivePlaceDetail(place.slug);
+
+    const activePlace: PlaceDetail = livePlace
+        ? {
+              ...place,
+              description: livePlace.description ?? place.description,
+              short_description: livePlace.short_description ?? place.short_description,
+              opening_hours: livePlace.opening_hours ?? place.opening_hours,
+              price_range: livePlace.price_range ?? place.price_range,
+              price_min: livePlace.price_min ?? place.price_min,
+              price_max: livePlace.price_max ?? place.price_max,
+              wifi_download_mbps:
+                  livePlace.wifi_download_mbps ?? place.wifi_download_mbps ?? null,
+              wifi_upload_mbps:
+                  livePlace.wifi_upload_mbps ?? place.wifi_upload_mbps ?? null,
+              wifi_suitability:
+                  livePlace.wifi_suitability ?? place.wifi_suitability ?? null,
+              wifi_tested_at:
+                  livePlace.wifi_tested_at ?? place.wifi_tested_at ?? null,
+          }
+        : place;
+
+    const activeTags: Tag[] =
+        livePlace?.tags && livePlace.tags.length > 0
+            ? livePlace.tags.map((t) => ({
+                  id: t.id,
+                  name: t.name,
+                  slug: t.slug,
+                  type: t.type ?? null,
+              }))
+            : tags;
 
     // Filter unique photos for gallery dock
     const allPhotos = [
@@ -146,20 +178,20 @@ export function MobilePlaceDetailView({
     };
 
     // Format harga
-    const displayPriceRange = place.price_range || (place.price_min ? `Rp ${Number(place.price_min).toLocaleString("id-ID")} - Rp ${Number(place.price_max || 45000).toLocaleString("id-ID")}` : "Rp 20.000 - Rp 45.000");
-    const budgetCategory = getBudgetCategory(place.price_range, place.price_min);
+    const displayPriceRange = activePlace.price_range || (activePlace.price_min ? `Rp ${Number(activePlace.price_min).toLocaleString("id-ID")} - Rp ${Number(activePlace.price_max || 45000).toLocaleString("id-ID")}` : "Rp 20.000 - Rp 45.000");
+    const budgetCategory = getBudgetCategory(activePlace.price_range, activePlace.price_min);
 
     // Curator note fallback in Wak's first-person voice
     const curatorNote =
-        place.description ||
-        place.short_description ||
-        `Kata Wak, ${place.name} di ${place.area || "Padang"} cocok buat kamu yang cari suasana baru untuk ngopi atau fokus sebentar.`;
+        activePlace.description ||
+        activePlace.short_description ||
+        `Kata Wak, ${activePlace.name} di ${activePlace.area || "Padang"} cocok buat kamu yang cari suasana baru untuk ngopi atau fokus sebentar.`;
 
     // Checklist WFC items
-    const wfcChecklist = getWfcChecklist(place, tags, characteristics);
+    const wfcChecklist = getWfcChecklist(activePlace, activeTags, characteristics);
 
     // Tag emoji list
-    const emojiTags = getEmojiTags(tags, place);
+    const emojiTags = getEmojiTags(activeTags, activePlace);
 
     return (
         <div className="flex flex-col min-h-screen bg-[#fbf9f5] text-[#1b1c1a] font-sans pb-28">

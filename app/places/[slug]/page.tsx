@@ -32,6 +32,10 @@ import { CopyPlaceLinkButton } from "@/components/CopyPlaceLinkButton";
 import { ReportPlaceCorrection } from "@/components/ReportPlaceCorrection";
 import { MobilePlaceDetailView } from "@/components/MobilePlaceDetailView";
 import { DesktopGallerySection } from "@/components/DesktopGallerySection";
+import {
+    DesktopWifiNotes,
+    DesktopWifiVerificationCard,
+} from "@/components/DesktopWifiNotes";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
 import { getPlaceCoordinates } from "@/lib/place-coordinates";
 import {
@@ -566,50 +570,7 @@ function VerificationEvidenceSection({
                     </span>
                 </div>
 
-                <div className="rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#756A63]">
-                        Akses Wi-Fi
-                    </span>
-                    <span className="mt-0.5 block text-xs font-bold text-[#19120D]">
-                        {hasWifi ||
-                        place.wifi_download_mbps != null ||
-                        place.wifi_upload_mbps != null ||
-                        place.wifi_suitability ||
-                        place.wifi_tested_at
-                            ? "Tersedia untuk pengunjung"
-                            : "Konfirmasi di lokasi"}
-                    </span>
-                    {place.wifi_download_mbps != null ||
-                    place.wifi_upload_mbps != null ||
-                    place.wifi_suitability ||
-                    place.wifi_tested_at ? (
-                        <div className="mt-1.5 space-y-0.5 text-[11px] text-[#4E4540]">
-                            {place.wifi_download_mbps != null ||
-                            place.wifi_upload_mbps != null ? (
-                                <p className="font-semibold text-[#19120D]">
-                                    {place.wifi_download_mbps != null
-                                        ? `↓ ${place.wifi_download_mbps} Mbps`
-                                        : ""}
-                                    {place.wifi_download_mbps != null &&
-                                    place.wifi_upload_mbps != null
-                                        ? " · "
-                                        : ""}
-                                    {place.wifi_upload_mbps != null
-                                        ? `↑ ${place.wifi_upload_mbps} Mbps`
-                                        : ""}
-                                </p>
-                            ) : null}
-                            {place.wifi_suitability ? (
-                                <p>Cocok: {place.wifi_suitability}</p>
-                            ) : null}
-                            {place.wifi_tested_at ? (
-                                <p className="text-[10px] text-[#756A63]">
-                                    Dites pukul {place.wifi_tested_at} WIB
-                                </p>
-                            ) : null}
-                        </div>
-                    ) : null}
-                </div>
+                <DesktopWifiVerificationCard place={place} hasWifiTag={hasWifi} />
             </div>
         </section>
     );
@@ -668,45 +629,6 @@ function getTagSeoHref(tagSlug: string): string {
     return TAG_TO_COLLECTION_HREF[tagSlug.toLowerCase()] ?? `/places/?category=coffee-shop&tags=${tagSlug}`;
 }
 
-function buildWifiNotesSentence(place: PlaceDetail): string | null {
-    const download =
-        typeof place.wifi_download_mbps === "number" &&
-        !Number.isNaN(place.wifi_download_mbps)
-            ? place.wifi_download_mbps
-            : null;
-    const upload =
-        typeof place.wifi_upload_mbps === "number" &&
-        !Number.isNaN(place.wifi_upload_mbps)
-            ? place.wifi_upload_mbps
-            : null;
-    const suitability = place.wifi_suitability?.trim() || null;
-    const testedAt = place.wifi_tested_at?.trim() || null;
-
-    const parts: string[] = [];
-
-    if (download !== null && upload !== null) {
-        parts.push(
-            `WiFi di sini memiliki kecepatan download ${download} Mbps dan upload ${upload} Mbps`
-        );
-    } else if (download !== null) {
-        parts.push(`WiFi di sini memiliki kecepatan download ${download} Mbps`);
-    } else if (upload !== null) {
-        parts.push(`WiFi di sini memiliki kecepatan upload ${upload} Mbps`);
-    }
-
-    if (suitability) {
-        parts.push(`cocok untuk ${suitability}`);
-    }
-
-    if (testedAt) {
-        parts.push(`tes dilakukan pada pukul ${testedAt} WIB`);
-    }
-
-    if (parts.length === 0) return null;
-
-    return `Notes: ${parts.join(", ")}.`;
-}
-
 function TagGroupsSection({
     groupedTags,
     place,
@@ -714,8 +636,6 @@ function TagGroupsSection({
     groupedTags: [string, Tag[]][];
     place: PlaceDetail;
 }) {
-    const wifiNotes = buildWifiNotesSentence(place);
-
     return (
         <section className="rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-xs sm:p-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[#756A63]">
@@ -756,14 +676,7 @@ function TagGroupsSection({
                     </div>
                 ))}
 
-                {wifiNotes ? (
-                    <div className="rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 sm:p-4.5">
-                        <p className="text-xs leading-relaxed text-[#4E4540] sm:text-[13px]">
-                            <span className="font-bold text-[#19120D]">Notes: </span>
-                            {wifiNotes.replace(/^Notes:\s*/, "")}
-                        </p>
-                    </div>
-                ) : null}
+                <DesktopWifiNotes place={place} />
             </div>
         </section>
     );
