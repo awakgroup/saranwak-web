@@ -1,6 +1,8 @@
 import {
     buildSessionCookie,
     createAdminSessionToken,
+    isLocalRequest,
+    timingSafeEqualStrings,
     type AdminAuthEnv,
 } from "../../_lib/admin-auth";
 
@@ -18,8 +20,24 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const username = String(body.username ?? "").trim();
         const password = String(body.password ?? "").trim();
 
-        const adminUsername = context.env.ADMIN_USERNAME || "admin";
-        const adminPassword = context.env.ADMIN_PASSWORD || "admin123";
+        const isLocal = isLocalRequest(context.request.url);
+        const adminUsername =
+            context.env.ADMIN_USERNAME || (isLocal ? "admin" : "");
+        const adminPassword =
+            context.env.ADMIN_PASSWORD || (isLocal ? "admin123" : "");
+
+        if (!adminUsername || !adminPassword) {
+            return Response.json(
+                {
+                    success: false,
+                    message: "Konfigurasi keamanan admin belum lengkap di server.",
+                },
+                {
+                    status: 503,
+                    headers: { "Cache-Control": "no-store" },
+                }
+            );
+        }
 
         if (!username || !password) {
             return Response.json(
@@ -27,21 +45,37 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                     success: false,
                     message: "Username dan password wajib diisi.",
                 },
-                { status: 400 }
+                {
+                    status: 400,
+                    headers: { "Cache-Control": "no-store" },
+                }
             );
         }
 
-        if (username !== adminUsername || password !== adminPassword) {
+        const [usernameOk, passwordOk] = await Promise.all([
+            timingSafeEqualStrings(username, adminUsername),
+            timingSafeEqualStrings(password, adminPassword),
+        ]);
+
+        if (!usernameOk || !passwordOk) {
             return Response.json(
                 {
                     success: false,
                     message: "Username atau password salah.",
                 },
-                { status: 401 }
+                {
+                    status: 401,
+                    headers: { "Cache-Control": "no-store" },
+                }
             );
         }
 
-        const token = await createAdminSessionToken(username, context.env, 86400);
+        const token = await createAdminSessionToken(
+            username,
+            context.env,
+            context.request.url,
+            86400
+        );
         const cookie = buildSessionCookie(token, context.request.url, 86400);
 
         return Response.json(

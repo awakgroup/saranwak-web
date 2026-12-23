@@ -18,6 +18,49 @@ const ALLOWED_MIME_TYPES: Record<string, string> = {
     "image/avif": "avif",
 };
 
+function hasValidImageSignature(buffer: ArrayBuffer, ext: string): boolean {
+    const bytes = new Uint8Array(buffer);
+    if (bytes.length < 12) return false;
+
+    if (ext === "jpg") {
+        return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+    }
+    if (ext === "png") {
+        return (
+            bytes[0] === 0x89 &&
+            bytes[1] === 0x50 &&
+            bytes[2] === 0x4e &&
+            bytes[3] === 0x47 &&
+            bytes[4] === 0x0d &&
+            bytes[5] === 0x0a &&
+            bytes[6] === 0x1a &&
+            bytes[7] === 0x0a
+        );
+    }
+    if (ext === "webp") {
+        return (
+            bytes[0] === 0x52 &&
+            bytes[1] === 0x49 &&
+            bytes[2] === 0x46 &&
+            bytes[3] === 0x46 &&
+            bytes[8] === 0x57 &&
+            bytes[9] === 0x45 &&
+            bytes[10] === 0x42 &&
+            bytes[11] === 0x50
+        );
+    }
+    if (ext === "avif") {
+        const ftyp =
+            bytes[4] === 0x66 &&
+            bytes[5] === 0x74 &&
+            bytes[6] === 0x79 &&
+            bytes[7] === 0x70;
+        const brand = String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11]);
+        return ftyp && (brand === "avif" || brand === "avis" || brand === "mif1");
+    }
+    return false;
+}
+
 function jsonResponse(body: unknown, status = 200) {
     return Response.json(body, {
         status,
@@ -118,6 +161,16 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const key = `places/${folder}/${Date.now()}-${randomId}.${ext}`;
 
         const buffer = await file.arrayBuffer();
+
+        if (!hasValidImageSignature(buffer, ext)) {
+            return jsonResponse(
+                {
+                    success: false,
+                    message: "Isi file tidak cocok dengan format gambar yang diizinkan.",
+                },
+                400
+            );
+        }
 
         await context.env.MEDIA_BUCKET.put(key, buffer, {
             httpMetadata: {

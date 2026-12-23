@@ -32,11 +32,41 @@ function fromBase64Url(value: string): Uint8Array | null {
     }
 }
 
-async function importHmacKey(env: AdminAuthEnv): Promise<CryptoKey> {
+export function isLocalRequest(requestUrl: string): boolean {
+    try {
+        const { hostname } = new URL(requestUrl);
+        return hostname === "localhost" || hostname === "127.0.0.1";
+    } catch {
+        return false;
+    }
+}
+
+export async function timingSafeEqualStrings(a: string, b: string): Promise<boolean> {
+    const [hashA, hashB] = await Promise.all([
+        crypto.subtle.digest("SHA-256", textEncoder.encode(a)),
+        crypto.subtle.digest("SHA-256", textEncoder.encode(b)),
+    ]);
+    const bytesA = new Uint8Array(hashA);
+    const bytesB = new Uint8Array(hashB);
+    let diff = 0;
+    for (let i = 0; i < bytesA.length; i += 1) {
+        diff |= bytesA[i] ^ bytesB[i];
+    }
+    return diff === 0;
+}
+
+async function importHmacKey(
+    env: AdminAuthEnv,
+    allowDevFallback: boolean
+): Promise<CryptoKey | null> {
     const secret =
         env.ADMIN_SESSION_SECRET ||
         env.ADMIN_PASSWORD ||
-        "saranwak-local-dev-secret";
+        (allowDevFallback ? "saranwak-local-dev-secret" : "");
+
+    if (!secret) {
+        return null;
+    }
 
     return crypto.subtle.importKey(
         "raw",
@@ -50,6 +80,7 @@ async function importHmacKey(env: AdminAuthEnv): Promise<CryptoKey> {
 export async function createAdminSessionToken(
     username: string,
     env: AdminAuthEnv,
+    requestUrl: string,
     ttlSeconds = 86400
 ): Promise<string> {
     const payload = {
@@ -57,7 +88,10 @@ export async function createAdminSessionToken(
         exp: Math.floor(Date.now() / 1000) + ttlSeconds,
     };
     const payloadB64 = toBase64Url(textEncoder.encode(JSON.stringify(payload)));
-    const key = await importHmacKey(env);
+    const key = await importHmacKey(env, isLocalRequest(requestUrl));
+    if (!key) {
+        throw new Error("Admin session secret is not configured");
+    }
     const sigBuffer = await crypto.subtle.sign(
         "HMAC",
         key,
@@ -69,7 +103,8 @@ export async function createAdminSessionToken(
 
 export async function verifyAdminSessionToken(
     token: string,
-    env: AdminAuthEnv
+    env: AdminAuthEnv,
+    requestUrl = ""
 ): Promise<boolean> {
     if (!token || !token.includes(".")) return false;
 
@@ -84,7 +119,8 @@ export async function verifyAdminSessionToken(
     if (!sigBytes || !payloadBytes) return false;
 
     try {
-        const key = await importHmacKey(env);
+        const key = await importHmacKey(env, isLocalRequest(requestUrl));
+        if (!key) return false;
         const isValidSig = await crypto.subtle.verify(
             "HMAC",
             key,
@@ -124,7 +160,7 @@ export async function isAdminAuthenticated(
     const cookieHeader = request.headers.get("Cookie") || "";
     const token = getCookieValue(cookieHeader, ADMIN_SESSION_COOKIE);
     if (!token) return false;
-    return verifyAdminSessionToken(token, env);
+    return verifyAdminSessionToken(token, env, request.url);
 }
 
 export function buildSessionCookie(
