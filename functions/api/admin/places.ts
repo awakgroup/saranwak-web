@@ -116,6 +116,7 @@ type JsonResponseBody = {
 
 let hasEnsuredCharacteristicsColumn = false;
 let hasEnsuredWifiColumns = false;
+let hasEnsuredMeetingRoomTag = false;
 
 async function ensureCharacteristicsColumn(db: D1Database) {
     if (hasEnsuredCharacteristicsColumn) return;
@@ -145,6 +146,29 @@ async function ensureWifiColumns(db: D1Database) {
     hasEnsuredWifiColumns = true;
 }
 
+async function ensureMeetingRoomTag(db: D1Database) {
+    if (hasEnsuredMeetingRoomTag) return;
+    try {
+        await db
+            .prepare(
+                `INSERT INTO tags (id, name, slug, type)
+                 SELECT ?, ?, ?, ?
+                 WHERE NOT EXISTS (SELECT 1 FROM tags WHERE slug = ?)`
+            )
+            .bind(
+                "8b4e9c21-6c4d-4d6f-9e8b-3c9f7b1a2d4e",
+                "Meeting Room",
+                "meeting-room",
+                "facility",
+                "meeting-room"
+            )
+            .run();
+    } catch {
+        // Ignored if already exists or table constraint prevents insert
+    }
+    hasEnsuredMeetingRoomTag = true;
+}
+
 function parseCharacteristicsJson(value: unknown) {
     if (!value) return null;
     if (Array.isArray(value)) return value;
@@ -166,6 +190,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
         await ensureCharacteristicsColumn(context.env.DB);
         await ensureWifiColumns(context.env.DB);
+        await ensureMeetingRoomTag(context.env.DB);
 
         const [categoriesResult, tagsResult, placesResult, galleriesResult] =
             await Promise.all([
@@ -353,6 +378,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
         await ensureCharacteristicsColumn(context.env.DB);
         await ensureWifiColumns(context.env.DB);
+        await ensureMeetingRoomTag(context.env.DB);
 
         const id = crypto.randomUUID();
         const now = new Date().toISOString();
@@ -536,6 +562,7 @@ export const onRequestPatch: PagesFunction<Env> = async (context) => {
 
         await ensureCharacteristicsColumn(context.env.DB);
         await ensureWifiColumns(context.env.DB);
+        await ensureMeetingRoomTag(context.env.DB);
 
         const now = new Date().toISOString();
 

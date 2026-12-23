@@ -132,6 +132,7 @@ const QUICK_FILTER_CHIPS: Array<{
     { label: "Aesthetic", tag: "aesthetic" },
     { label: "Cozy", tag: "cozy" },
     { label: "Meeting", tag: "meeting" },
+    { label: "Meeting Room", tag: "meeting-room" },
     { label: "Live Musik", tag: "live-musik" },
     { label: "Indoor Smoking", tag: "indoor-smoking" },
     { label: "Photobox", tag: "photobox" },
@@ -804,6 +805,7 @@ export function PlacesClientPage({ placesData }: PlacesClientPageProps) {
                                                     <option value="indoor-smoking">Indoor Smoking</option>
                                                     <option value="photobox">Photobox</option>
                                                     <option value="board-game">Board Game</option>
+                                                    <option value="meeting-room">Meeting Room</option>
                                                 </optgroup>
                                             </select>
                                             <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#756A63]" />

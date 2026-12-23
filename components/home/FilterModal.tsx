@@ -59,6 +59,7 @@ const FILTER_CATEGORIES: FilterCategory[] = [
             { id: "toilet", label: "Toilet", type: "tag" },
             { id: "photobox", label: "Photobox", type: "tag" },
             { id: "board-game", label: "Board Game", type: "tag" },
+            { id: "meeting-room", label: "Meeting Room", type: "tag" },
         ],
     },
     {

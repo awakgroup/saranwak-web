@@ -657,6 +657,7 @@ const TAG_TO_COLLECTION_HREF: Record<string, string> = {
     "board-game": "/rekomendasi/board-game/",
     musholla: "/rekomendasi/ada-musholla/",
     meeting: "/rekomendasi/meeting/",
+    "meeting-room": "/rekomendasi/meeting/",
     photobox: "/rekomendasi/photobox/",
     "indoor-smoking": "/rekomendasi/indoor-smoking/",
     "smoking-area": "/rekomendasi/indoor-smoking/",
