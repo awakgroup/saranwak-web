@@ -227,7 +227,7 @@ export function PlaceForm({
             )}
 
             <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 xl:grid-cols-12">
-                <div className="space-y-4 sm:space-y-6 xl:col-span-7">
+                <div className="min-w-0 space-y-4 sm:space-y-6 xl:col-span-7">
 
             <AdminPanel
                 title="Data Utama"
@@ -293,57 +293,63 @@ export function PlaceForm({
                 icon={<Wifi className="h-[18px] w-[18px]" />}
                 badge="OPSIONAL"
             >
-                <div className="grid gap-4 md:grid-cols-3 md:gap-5">
-                    <AdminField label="Speed Download (Mbps)">
-                        <div className="flex items-center overflow-hidden rounded-xl border border-[#444748]/60 bg-[#100E0C] transition-colors focus-within:border-[#FFB4A3] focus-within:ring-1 focus-within:ring-[#FFB4A3]/40 sm:rounded-2xl">
-                            <input
-                                type="number"
-                                inputMode="decimal"
-                                min="0"
-                                step="0.1"
-                                value={form.wifi_download_mbps}
-                                onChange={(event) =>
-                                    updateField("wifi_download_mbps", event.target.value)
-                                }
-                                placeholder="Contoh: 50"
-                                className="w-full border-0 bg-transparent py-2.5 pl-3.5 pr-2 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/40 focus:outline-none focus:ring-0 sm:py-3 sm:text-[15px]"
-                            />
-                            <span className="select-none pr-3.5 text-xs font-semibold text-[#8E9192]">
-                                Mbps
-                            </span>
-                        </div>
-                    </AdminField>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))] sm:gap-5">
+                    <div className="min-w-0">
+                        <AdminField label="Speed Download (Mbps)">
+                            <div className="flex min-w-0 items-center overflow-hidden rounded-xl border border-[#444748]/60 bg-[#100E0C] transition-colors focus-within:border-[#FFB4A3] focus-within:ring-1 focus-within:ring-[#FFB4A3]/40 sm:rounded-2xl">
+                                <input
+                                    type="number"
+                                    inputMode="decimal"
+                                    min="0"
+                                    step="0.1"
+                                    value={form.wifi_download_mbps}
+                                    onChange={(event) =>
+                                        updateField("wifi_download_mbps", event.target.value)
+                                    }
+                                    placeholder="Contoh: 50"
+                                    className="min-w-0 w-full border-0 bg-transparent py-2.5 pl-3.5 pr-2 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/40 focus:outline-none focus:ring-0 sm:py-3 sm:text-[15px]"
+                                />
+                                <span className="shrink-0 select-none pr-3.5 text-xs font-semibold text-[#8E9192]">
+                                    Mbps
+                                </span>
+                            </div>
+                        </AdminField>
+                    </div>
 
-                    <AdminField label="Speed Upload (Mbps)">
-                        <div className="flex items-center overflow-hidden rounded-xl border border-[#444748]/60 bg-[#100E0C] transition-colors focus-within:border-[#FFB4A3] focus-within:ring-1 focus-within:ring-[#FFB4A3]/40 sm:rounded-2xl">
-                            <input
-                                type="number"
-                                inputMode="decimal"
-                                min="0"
-                                step="0.1"
-                                value={form.wifi_upload_mbps}
-                                onChange={(event) =>
-                                    updateField("wifi_upload_mbps", event.target.value)
-                                }
-                                placeholder="Contoh: 25"
-                                className="w-full border-0 bg-transparent py-2.5 pl-3.5 pr-2 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/40 focus:outline-none focus:ring-0 sm:py-3 sm:text-[15px]"
-                            />
-                            <span className="select-none pr-3.5 text-xs font-semibold text-[#8E9192]">
-                                Mbps
-                            </span>
-                        </div>
-                    </AdminField>
+                    <div className="min-w-0">
+                        <AdminField label="Speed Upload (Mbps)">
+                            <div className="flex min-w-0 items-center overflow-hidden rounded-xl border border-[#444748]/60 bg-[#100E0C] transition-colors focus-within:border-[#FFB4A3] focus-within:ring-1 focus-within:ring-[#FFB4A3]/40 sm:rounded-2xl">
+                                <input
+                                    type="number"
+                                    inputMode="decimal"
+                                    min="0"
+                                    step="0.1"
+                                    value={form.wifi_upload_mbps}
+                                    onChange={(event) =>
+                                        updateField("wifi_upload_mbps", event.target.value)
+                                    }
+                                    placeholder="Contoh: 25"
+                                    className="min-w-0 w-full border-0 bg-transparent py-2.5 pl-3.5 pr-2 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/40 focus:outline-none focus:ring-0 sm:py-3 sm:text-[15px]"
+                                />
+                                <span className="shrink-0 select-none pr-3.5 text-xs font-semibold text-[#8E9192]">
+                                    Mbps
+                                </span>
+                            </div>
+                        </AdminField>
+                    </div>
 
-                    <AdminField label="Jam Testing WiFi">
-                        <input
-                            type="time"
-                            value={form.wifi_tested_at}
-                            onChange={(event) =>
-                                updateField("wifi_tested_at", event.target.value)
-                            }
-                            className="input-cms"
-                        />
-                    </AdminField>
+                    <div className="min-w-0">
+                        <AdminField label="Jam Testing WiFi">
+                            <input
+                                type="time"
+                                value={form.wifi_tested_at}
+                                onChange={(event) =>
+                                    updateField("wifi_tested_at", event.target.value)
+                                }
+                                className="input-cms min-w-0 w-full"
+                            />
+                        </AdminField>
+                    </div>
                 </div>
 
                 <AdminField label="Cocok Untuk Apa WiFi-nya">
