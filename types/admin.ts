@@ -33,6 +33,10 @@ export type AdminPlace = {
     price_min: number | null;
     price_max: number | null;
     opening_hours: string | null;
+    wifi_download_mbps?: number | null;
+    wifi_upload_mbps?: number | null;
+    wifi_suitability?: string | null;
+    wifi_tested_at?: string | null;
     is_featured: boolean;
     is_published: boolean;
     source?: string | null;
@@ -81,6 +85,10 @@ export type FormState = {
     open_time: string;
     close_time: string;
     is_24_hours: boolean;
+    wifi_download_mbps: string;
+    wifi_upload_mbps: string;
+    wifi_suitability: string;
+    wifi_tested_at: string;
     photo_urls: string[];
     is_featured: boolean;
     is_published: boolean;

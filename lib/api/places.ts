@@ -53,6 +53,10 @@ export type ApiPlace = {
     whatsapp_url: string | null;
     website_url: string | null;
     opening_hours: string | null;
+    wifi_download_mbps?: number | null;
+    wifi_upload_mbps?: number | null;
+    wifi_suitability?: string | null;
+    wifi_tested_at?: string | null;
     is_featured: number;
     is_active: number;
     source?: string | null;

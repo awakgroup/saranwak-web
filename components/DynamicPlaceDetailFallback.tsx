@@ -41,6 +41,10 @@ type ApiPlaceDetailResponse = {
         google_maps_url: string | null;
         instagram_url: string | null;
         opening_hours: string | null;
+        wifi_download_mbps?: number | null;
+        wifi_upload_mbps?: number | null;
+        wifi_suitability?: string | null;
+        wifi_tested_at?: string | null;
         is_featured: number | boolean;
         category_id?: string | null;
         category_name?: string | null;
@@ -167,6 +171,10 @@ export function DynamicPlaceDetailFallback() {
             google_maps_url: detail.google_maps_url,
             instagram_url: detail.instagram_url,
             opening_hours: detail.opening_hours,
+            wifi_download_mbps: detail.wifi_download_mbps ?? null,
+            wifi_upload_mbps: detail.wifi_upload_mbps ?? null,
+            wifi_suitability: detail.wifi_suitability ?? null,
+            wifi_tested_at: detail.wifi_tested_at ?? null,
             is_featured: Boolean(detail.is_featured),
             is_published: true,
             place_photos: galleryImages,

@@ -22,6 +22,10 @@ type PlaceRow = {
     whatsapp_url: string | null;
     website_url: string | null;
     opening_hours: string | null;
+    wifi_download_mbps?: number | null;
+    wifi_upload_mbps?: number | null;
+    wifi_suitability?: string | null;
+    wifi_tested_at?: string | null;
     is_featured: number;
     is_active: number;
     created_at: string;
@@ -60,6 +64,26 @@ export const onRequestHead: PagesFunction<Env> = async () => {
     });
 };
 
+let hasEnsuredWifiColumns = false;
+
+async function ensureWifiColumns(db: D1Database) {
+    if (hasEnsuredWifiColumns) return;
+    const alterStatements = [
+        "ALTER TABLE places ADD COLUMN wifi_download_mbps REAL",
+        "ALTER TABLE places ADD COLUMN wifi_upload_mbps REAL",
+        "ALTER TABLE places ADD COLUMN wifi_suitability TEXT",
+        "ALTER TABLE places ADD COLUMN wifi_tested_at TEXT",
+    ];
+    for (const sql of alterStatements) {
+        try {
+            await db.prepare(sql).run();
+        } catch {
+            // Ignored if column already exists
+        }
+    }
+    hasEnsuredWifiColumns = true;
+}
+
 export const onRequestGet: PagesFunction<Env> = async (context) => {
     try {
         const slug = context.params.slug;
@@ -85,6 +109,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         }
 
 
+        await ensureWifiColumns(context.env.DB);
+
         const place = await context.env.DB
             .prepare(
                 `
@@ -108,6 +134,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
           p.whatsapp_url,
           p.website_url,
           p.opening_hours,
+          p.wifi_download_mbps,
+          p.wifi_upload_mbps,
+          p.wifi_suitability,
+          p.wifi_tested_at,
           p.is_featured,
           p.is_active,
           p.created_at,

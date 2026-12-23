@@ -17,6 +17,7 @@ import {
     Star,
     Store,
     Upload,
+    Wifi,
 } from "lucide-react";
 import { getSafePlaceImageUrl } from "@/lib/image-url";
 import { uploadAdminPhoto } from "@/lib/image-upload";
@@ -285,6 +286,128 @@ export function PlaceForm({
                         className="input-cms resize-none"
                     />
                 </AdminField>
+            </AdminPanel>
+
+            <AdminPanel
+                title="Koneksi WiFi"
+                icon={<Wifi className="h-[18px] w-[18px]" />}
+                badge="OPSIONAL"
+            >
+                <div className="grid gap-4 md:grid-cols-3 md:gap-5">
+                    <AdminField label="Speed Download (Mbps)">
+                        <div className="flex items-center overflow-hidden rounded-xl border border-[#444748]/60 bg-[#100E0C] transition-colors focus-within:border-[#FFB4A3] focus-within:ring-1 focus-within:ring-[#FFB4A3]/40 sm:rounded-2xl">
+                            <input
+                                type="number"
+                                inputMode="decimal"
+                                min="0"
+                                step="0.1"
+                                value={form.wifi_download_mbps}
+                                onChange={(event) =>
+                                    updateField("wifi_download_mbps", event.target.value)
+                                }
+                                placeholder="Contoh: 50"
+                                className="w-full border-0 bg-transparent py-2.5 pl-3.5 pr-2 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/40 focus:outline-none focus:ring-0 sm:py-3 sm:text-[15px]"
+                            />
+                            <span className="select-none pr-3.5 text-xs font-semibold text-[#8E9192]">
+                                Mbps
+                            </span>
+                        </div>
+                    </AdminField>
+
+                    <AdminField label="Speed Upload (Mbps)">
+                        <div className="flex items-center overflow-hidden rounded-xl border border-[#444748]/60 bg-[#100E0C] transition-colors focus-within:border-[#FFB4A3] focus-within:ring-1 focus-within:ring-[#FFB4A3]/40 sm:rounded-2xl">
+                            <input
+                                type="number"
+                                inputMode="decimal"
+                                min="0"
+                                step="0.1"
+                                value={form.wifi_upload_mbps}
+                                onChange={(event) =>
+                                    updateField("wifi_upload_mbps", event.target.value)
+                                }
+                                placeholder="Contoh: 25"
+                                className="w-full border-0 bg-transparent py-2.5 pl-3.5 pr-2 text-[16px] text-[#E9E1DD] placeholder:text-[#C4C7C8]/40 focus:outline-none focus:ring-0 sm:py-3 sm:text-[15px]"
+                            />
+                            <span className="select-none pr-3.5 text-xs font-semibold text-[#8E9192]">
+                                Mbps
+                            </span>
+                        </div>
+                    </AdminField>
+
+                    <AdminField label="Jam Testing WiFi">
+                        <input
+                            type="time"
+                            value={form.wifi_tested_at}
+                            onChange={(event) =>
+                                updateField("wifi_tested_at", event.target.value)
+                            }
+                            className="input-cms"
+                        />
+                    </AdminField>
+                </div>
+
+                <AdminField label="Cocok Untuk Apa WiFi-nya">
+                    <input
+                        value={form.wifi_suitability}
+                        onChange={(event) =>
+                            updateField("wifi_suitability", event.target.value)
+                        }
+                        placeholder="Contoh: WFC, Zoom meeting, upload file besar"
+                        className="input-cms"
+                    />
+                </AdminField>
+
+                <div>
+                    <p className="mb-2 text-xs font-semibold text-[#8E9192]">
+                        Pilih cepat (klik untuk tambah/hapus):
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                        {[
+                            "Browsing & Sosmed",
+                            "Nugas & WFC",
+                            "Zoom / Video Call",
+                            "Upload File Besar",
+                            "Streaming HD",
+                            "Gaming",
+                        ].map((preset) => {
+                            const currentItems = form.wifi_suitability
+                                .split(",")
+                                .map((item) => item.trim())
+                                .filter(Boolean);
+                            const active = currentItems.some(
+                                (item) => item.toLowerCase() === preset.toLowerCase()
+                            );
+
+                            return (
+                                <button
+                                    key={preset}
+                                    type="button"
+                                    onClick={() => {
+                                        const nextItems = active
+                                            ? currentItems.filter(
+                                                  (item) =>
+                                                      item.toLowerCase() !==
+                                                      preset.toLowerCase()
+                                              )
+                                            : [...currentItems, preset];
+                                        updateField(
+                                            "wifi_suitability",
+                                            nextItems.join(", ")
+                                        );
+                                    }}
+                                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                                        active
+                                            ? "border-[#FFB4A3] bg-[#B52701]/30 text-[#FFB4A3]"
+                                            : "border-[#444748] bg-[#100E0C] text-[#C4C7C8] hover:bg-[#2D2927] hover:text-[#E9E1DD]"
+                                    }`}
+                                >
+                                    {active ? <Check className="h-3.5 w-3.5" /> : null}
+                                    <span>{preset}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
             </AdminPanel>
 
                 </div>

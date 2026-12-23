@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+    ArrowDown,
     ArrowLeft,
+    ArrowUp,
     Share2,
     CheckCircle2,
     MapPin,
@@ -79,6 +81,10 @@ type PlaceDetail = {
     price_min?: number | string | null;
     price_max?: number | string | null;
     opening_hours: string | null;
+    wifi_download_mbps?: number | null;
+    wifi_upload_mbps?: number | null;
+    wifi_suitability?: string | null;
+    wifi_tested_at?: string | null;
     is_featured?: boolean | null;
     is_verified?: boolean | null;
     is_published: boolean;
@@ -321,9 +327,9 @@ export function MobilePlaceDetailView({
                                     </span>
                                 </div>
 
-                                <p className="text-[12.5px] text-[#4e4540] italic leading-relaxed">
-                                    “{curatorNote}”
-                                </p>
+                                <div className="whitespace-pre-line font-sans text-[13px] leading-relaxed text-[#19120D]">
+                                    {curatorNote}
+                                </div>
 
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-[10.5px] text-[#80756f]">
                                     <span>Dicek Tim Kurator Saranwak Padang</span>
@@ -362,7 +368,7 @@ export function MobilePlaceDetailView({
                         {wfcChecklist.map((item, idx) => (
                             <div
                                 key={idx}
-                                className="flex items-center gap-3 p-3 rounded-xl bg-white shadow-xs border border-[#e4e2de]/50"
+                                className="flex items-start gap-3 p-3 rounded-xl bg-white shadow-xs border border-[#e4e2de]/50"
                             >
                                 <div className="w-10 h-10 rounded-lg bg-[#ffdbd1] flex items-center justify-center text-[#3c0800] shrink-0">
                                     {item.icon}
@@ -375,9 +381,54 @@ export function MobilePlaceDetailView({
                                     <p className="text-[11px] text-[#4e4540] truncate">
                                         {item.subtitle}
                                     </p>
+
+                                    {item.wifiDetails ? (
+                                        <div className="mt-2 space-y-1.5 border-t border-[#e4e2de]/60 pt-2">
+                                            {item.wifiDetails.downloadMbps !== null ||
+                                            item.wifiDetails.uploadMbps !== null ? (
+                                                <div className="flex flex-wrap gap-1.5">
+                                                    {item.wifiDetails.downloadMbps !== null ? (
+                                                        <span className="inline-flex items-center gap-1 rounded-md bg-[#FAF6F0] border border-[#EBE5DC] px-2 py-0.5 text-[10.5px] font-bold text-[#19120D]">
+                                                            <ArrowDown className="h-3 w-3 text-[#1F5A4A]" />
+                                                            <span>
+                                                                Download {item.wifiDetails.downloadMbps} Mbps
+                                                            </span>
+                                                        </span>
+                                                    ) : null}
+
+                                                    {item.wifiDetails.uploadMbps !== null ? (
+                                                        <span className="inline-flex items-center gap-1 rounded-md bg-[#FAF6F0] border border-[#EBE5DC] px-2 py-0.5 text-[10.5px] font-bold text-[#19120D]">
+                                                            <ArrowUp className="h-3 w-3 text-[#B52701]" />
+                                                            <span>
+                                                                Upload {item.wifiDetails.uploadMbps} Mbps
+                                                            </span>
+                                                        </span>
+                                                    ) : null}
+                                                </div>
+                                            ) : null}
+
+                                            {item.wifiDetails.suitability ? (
+                                                <p className="text-[11px] leading-snug text-[#4e4540]">
+                                                    <span className="font-semibold text-[#0d0401]">
+                                                        Cocok untuk:{" "}
+                                                    </span>
+                                                    {item.wifiDetails.suitability}
+                                                </p>
+                                            ) : null}
+
+                                            {item.wifiDetails.testedAt ? (
+                                                <p className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#756A63]">
+                                                    <Clock className="h-3 w-3 shrink-0" />
+                                                    <span>
+                                                        Note: Dites pukul {item.wifiDetails.testedAt} WIB
+                                                    </span>
+                                                </p>
+                                            ) : null}
+                                        </div>
+                                    ) : null}
                                 </div>
 
-                                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+                                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-2.5" />
                             </div>
                         ))}
                     </div>
@@ -720,11 +771,23 @@ function getBudgetCategory(priceRange?: string | null, priceMin?: number | strin
     return "Menengah";
 }
 
+type WfcChecklistItem = {
+    title: string;
+    subtitle: string;
+    icon: ReactNode;
+    wifiDetails?: {
+        downloadMbps: number | null;
+        uploadMbps: number | null;
+        suitability: string | null;
+        testedAt: string | null;
+    } | null;
+};
+
 function getWfcChecklist(
     place: PlaceDetail,
     tags: Tag[],
     characteristics: Characteristic[]
-) {
+): WfcChecklistItem[] {
     const tagSlugs = new Set(tags.map((t) => t.slug.toLowerCase()));
     const text = [
         place.name,
@@ -736,7 +799,26 @@ function getWfcChecklist(
         .join(" ")
         .toLowerCase();
 
-    const hasWifi = tagSlugs.has("wifi") || text.includes("wifi");
+    const downloadMbps =
+        typeof place.wifi_download_mbps === "number" &&
+        !Number.isNaN(place.wifi_download_mbps)
+            ? place.wifi_download_mbps
+            : null;
+    const uploadMbps =
+        typeof place.wifi_upload_mbps === "number" &&
+        !Number.isNaN(place.wifi_upload_mbps)
+            ? place.wifi_upload_mbps
+            : null;
+    const suitability = place.wifi_suitability?.trim() || null;
+    const testedAt = place.wifi_tested_at?.trim() || null;
+    const hasWifiTestInfo =
+        downloadMbps !== null ||
+        uploadMbps !== null ||
+        Boolean(suitability) ||
+        Boolean(testedAt);
+
+    const hasWifi =
+        tagSlugs.has("wifi") || text.includes("wifi") || hasWifiTestInfo;
     const hasColokan = tagSlugs.has("colokan") || text.includes("colokan");
     const isTenang = tagSlugs.has("tenang");
     const isRame = tagSlugs.has("rame");
@@ -757,6 +839,14 @@ function getWfcChecklist(
                 ? "Tersedia akses Wi-Fi di area kedai"
                 : "Belum ada catatan Wi-Fi di data kedai",
             icon: <Wifi className="h-5 w-5" />,
+            wifiDetails: hasWifiTestInfo
+                ? {
+                      downloadMbps,
+                      uploadMbps,
+                      suitability,
+                      testedAt,
+                  }
+                : null,
         },
         {
             title: "Stopkontak",

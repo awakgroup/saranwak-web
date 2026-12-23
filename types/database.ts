@@ -66,6 +66,11 @@ export type Place = {
 
     opening_hours?: string | null;
 
+    wifi_download_mbps?: number | null;
+    wifi_upload_mbps?: number | null;
+    wifi_suitability?: string | null;
+    wifi_tested_at?: string | null;
+
     price_min?: number | null;
     price_max?: number | null;
     price_range?: string | null;

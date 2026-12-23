@@ -499,6 +499,16 @@ export default function AdminPage() {
             open_time: parsedHours.open,
             close_time: parsedHours.close,
             is_24_hours: parsedHours.is24Hours,
+            wifi_download_mbps:
+                typeof place.wifi_download_mbps === "number"
+                    ? String(place.wifi_download_mbps)
+                    : "",
+            wifi_upload_mbps:
+                typeof place.wifi_upload_mbps === "number"
+                    ? String(place.wifi_upload_mbps)
+                    : "",
+            wifi_suitability: place.wifi_suitability ?? "",
+            wifi_tested_at: place.wifi_tested_at ?? "",
             photo_urls: normalizedPhotoUrls,
             is_featured: duplicate ? false : Boolean(place.is_featured),
             is_published: duplicate ? false : Boolean(place.is_published),
@@ -643,6 +653,23 @@ export default function AdminPage() {
             return;
         }
 
+        const wifiDownload = form.wifi_download_mbps.trim()
+            ? Number(form.wifi_download_mbps.trim())
+            : null;
+        const wifiUpload = form.wifi_upload_mbps.trim()
+            ? Number(form.wifi_upload_mbps.trim())
+            : null;
+
+        if (wifiDownload !== null && (Number.isNaN(wifiDownload) || wifiDownload < 0)) {
+            setErrorMessage("Kecepatan download WiFi harus berupa angka positif.");
+            return;
+        }
+
+        if (wifiUpload !== null && (Number.isNaN(wifiUpload) || wifiUpload < 0)) {
+            setErrorMessage("Kecepatan upload WiFi harus berupa angka positif.");
+            return;
+        }
+
         if (!isValidImageUrl(form.image_url)) {
             setErrorMessage(
                 "Image URL tidak valid. Gunakan link gambar langsung, Unsplash, Google Drive public, Cloudinary, ImageKit, atau Supabase Storage."
@@ -718,6 +745,10 @@ export default function AdminPage() {
                     price_min: priceMin,
                     price_max: priceMax,
                     opening_hours: formattedOpeningHours,
+                    wifi_download_mbps: wifiDownload,
+                    wifi_upload_mbps: wifiUpload,
+                    wifi_suitability: form.wifi_suitability.trim() || null,
+                    wifi_tested_at: form.wifi_tested_at.trim() || null,
                     is_featured: form.is_featured,
                     is_published:
                         typeof publishOverride === "boolean"

@@ -97,6 +97,10 @@ type PlaceDetail = {
     price_min?: number | string | null;
     price_max?: number | string | null;
     opening_hours: string | null;
+    wifi_download_mbps?: number | null;
+    wifi_upload_mbps?: number | null;
+    wifi_suitability?: string | null;
+    wifi_tested_at?: string | null;
     is_featured?: boolean | null;
     is_verified?: boolean | null;
     is_published: boolean;
@@ -285,8 +289,12 @@ export default async function PlaceDetailPage({ params }: PlaceDetailPageProps) 
                                 <DesktopGallerySection images={galleryImages} placeName={place.name} />
                             ) : null}
 
-                            {groupedTags.length > 0 ? (
-                                <TagGroupsSection groupedTags={groupedTags} />
+                            {groupedTags.length > 0 ||
+                            place.wifi_download_mbps != null ||
+                            place.wifi_upload_mbps != null ||
+                            Boolean(place.wifi_suitability?.trim()) ||
+                            Boolean(place.wifi_tested_at?.trim()) ? (
+                                <TagGroupsSection groupedTags={groupedTags} place={place} />
                             ) : null}
                         </article>
 
@@ -563,8 +571,44 @@ function VerificationEvidenceSection({
                         Akses Wi-Fi
                     </span>
                     <span className="mt-0.5 block text-xs font-bold text-[#19120D]">
-                        {hasWifi ? "Tersedia untuk pengunjung" : "Konfirmasi di lokasi"}
+                        {hasWifi ||
+                        place.wifi_download_mbps != null ||
+                        place.wifi_upload_mbps != null ||
+                        place.wifi_suitability ||
+                        place.wifi_tested_at
+                            ? "Tersedia untuk pengunjung"
+                            : "Konfirmasi di lokasi"}
                     </span>
+                    {place.wifi_download_mbps != null ||
+                    place.wifi_upload_mbps != null ||
+                    place.wifi_suitability ||
+                    place.wifi_tested_at ? (
+                        <div className="mt-1.5 space-y-0.5 text-[11px] text-[#4E4540]">
+                            {place.wifi_download_mbps != null ||
+                            place.wifi_upload_mbps != null ? (
+                                <p className="font-semibold text-[#19120D]">
+                                    {place.wifi_download_mbps != null
+                                        ? `↓ ${place.wifi_download_mbps} Mbps`
+                                        : ""}
+                                    {place.wifi_download_mbps != null &&
+                                    place.wifi_upload_mbps != null
+                                        ? " · "
+                                        : ""}
+                                    {place.wifi_upload_mbps != null
+                                        ? `↑ ${place.wifi_upload_mbps} Mbps`
+                                        : ""}
+                                </p>
+                            ) : null}
+                            {place.wifi_suitability ? (
+                                <p>Cocok: {place.wifi_suitability}</p>
+                            ) : null}
+                            {place.wifi_tested_at ? (
+                                <p className="text-[10px] text-[#756A63]">
+                                    Dites pukul {place.wifi_tested_at} WIB
+                                </p>
+                            ) : null}
+                        </div>
+                    ) : null}
                 </div>
             </div>
         </section>
@@ -623,11 +667,54 @@ function getTagSeoHref(tagSlug: string): string {
     return TAG_TO_COLLECTION_HREF[tagSlug.toLowerCase()] ?? `/places/?category=coffee-shop&tags=${tagSlug}`;
 }
 
+function buildWifiNotesSentence(place: PlaceDetail): string | null {
+    const download =
+        typeof place.wifi_download_mbps === "number" &&
+        !Number.isNaN(place.wifi_download_mbps)
+            ? place.wifi_download_mbps
+            : null;
+    const upload =
+        typeof place.wifi_upload_mbps === "number" &&
+        !Number.isNaN(place.wifi_upload_mbps)
+            ? place.wifi_upload_mbps
+            : null;
+    const suitability = place.wifi_suitability?.trim() || null;
+    const testedAt = place.wifi_tested_at?.trim() || null;
+
+    const parts: string[] = [];
+
+    if (download !== null && upload !== null) {
+        parts.push(
+            `WiFi di sini memiliki kecepatan download ${download} Mbps dan upload ${upload} Mbps`
+        );
+    } else if (download !== null) {
+        parts.push(`WiFi di sini memiliki kecepatan download ${download} Mbps`);
+    } else if (upload !== null) {
+        parts.push(`WiFi di sini memiliki kecepatan upload ${upload} Mbps`);
+    }
+
+    if (suitability) {
+        parts.push(`cocok untuk ${suitability}`);
+    }
+
+    if (testedAt) {
+        parts.push(`tes dilakukan pada pukul ${testedAt} WIB`);
+    }
+
+    if (parts.length === 0) return null;
+
+    return `Notes: ${parts.join(", ")}.`;
+}
+
 function TagGroupsSection({
     groupedTags,
+    place,
 }: {
     groupedTags: [string, Tag[]][];
+    place: PlaceDetail;
 }) {
+    const wifiNotes = buildWifiNotesSentence(place);
+
     return (
         <section className="rounded-2xl border border-[#EBE5DC] bg-white p-4 shadow-xs sm:p-7">
             <p className="text-xs font-bold uppercase tracking-wider text-[#756A63]">
@@ -667,6 +754,15 @@ function TagGroupsSection({
                         </div>
                     </div>
                 ))}
+
+                {wifiNotes ? (
+                    <div className="rounded-xl border border-[#EBE5DC] bg-[#FAF6F0] p-3.5 sm:p-4.5">
+                        <p className="text-xs leading-relaxed text-[#4E4540] sm:text-[13px]">
+                            <span className="font-bold text-[#19120D]">Notes: </span>
+                            {wifiNotes.replace(/^Notes:\s*/, "")}
+                        </p>
+                    </div>
+                ) : null}
             </div>
         </section>
     );
@@ -1188,6 +1284,10 @@ function mapApiPlaceDetailToPlaceDetail(place: ApiPlaceDetail): PlaceDetail {
         price_min: place.price_min,
         price_max: place.price_max,
         opening_hours: place.opening_hours,
+        wifi_download_mbps: place.wifi_download_mbps ?? null,
+        wifi_upload_mbps: place.wifi_upload_mbps ?? null,
+        wifi_suitability: place.wifi_suitability ?? null,
+        wifi_tested_at: place.wifi_tested_at ?? null,
         is_featured: Boolean(place.is_featured),
         is_verified: null,
         is_published: Boolean(place.is_active),
