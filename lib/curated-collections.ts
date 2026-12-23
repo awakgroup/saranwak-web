@@ -350,6 +350,255 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
             },
         ],
     },
+    {
+        slug: "ada-musholla",
+        title: "Rekomendasi Cafe yang Ada Musholla di Padang — Nyaman Ibadah & Nongkrong",
+        shortTitle: "Cafe Ada Musholla",
+        metaTitle: "Rekomendasi Cafe yang Ada Musholla di Padang",
+        metaDescription:
+            "Daftar coffee shop dan cafe di Padang yang menyediakan fasilitas musholla dan tempat wudhu layak agar kamu tetap nyaman sholat tanpa perlu buru-buru pindah tempat.",
+        emoji: "🕌",
+        badge: "Fasilitas Ibadah",
+        lead: "Pilihan coffee shop di Padang yang punya musholla atau ruang sholat memadai, jadi kamu bisa nugas dan nongkrong berjam-jam tanpa khawatir ketinggalan waktu sholat.",
+        editorialParagraphs: [
+            "Buat kamu yang sering kerja seharian di kafe atau nongkrong dari sore sampai malam di Padang, ketersediaan musholla di lokasi adalah nilai tambah yang krusial.",
+            "Saranwak merangkum kedai kopi di Padang yang menyediakan ruang sholat terpisah beserta tempat wudhu yang bersih, sehingga aktivitas kerja, diskusi, atau kumpul keluarga tetap tenang.",
+        ],
+        filterTags: ["musholla"],
+        tips: [
+            "Jika datang saat jam sholat Maghrib atau Isya di akhir pekan, siapkan perlengkapan sholat pribadi karena beberapa musholla kafe berukuran ringkas.",
+        ],
+        faqs: [
+            {
+                question: "Apakah semua cafe di Padang menyediakan musholla?",
+                answer:
+                    "Belum semua kedai kecil memiliki ruang sholat sendiri, tetapi sebagian besar coffee shop berukuran sedang hingga besar di Padang Barat, Padang Timur, dan Padang Utara sudah menyediakan musholla.",
+            },
+            {
+                question: "Apakah tempat wudhu di musholla kafe terpisah dari toilet?",
+                answer:
+                    "Sebagian tempat menyediakan keran wudhu terpisah di dekat musholla, sementara beberapa tempat lain menggabungkannya di area kamar mandi.",
+            },
+        ],
+    },
+    {
+        slug: "meeting",
+        title: "Rekomendasi Cafe untuk Meeting & Diskusi di Padang",
+        shortTitle: "Cafe Meeting",
+        metaTitle: "Rekomendasi Cafe untuk Meeting & Diskusi di Padang",
+        metaDescription:
+            "Pilihan coffee shop di Padang dengan meja luas, ruangan tenang, dan fasilitas pendukung untuk meeting tim, ketemu klien, atau diskusi komunitas.",
+        emoji: "🤝",
+        badge: "Meeting & Diskusi",
+        lead: "Kumpulan coffee shop di Padang dengan meja lega, pencahayaan rapi, dan area duduk yang pas buat ketemu klien atau rapat tim santai.",
+        editorialParagraphs: [
+            "Tidak semua pertemuan kerja butuh ruang rapat formal. Di Padang, banyak coffee shop menyediakan meja panjang komunal atau sudut indoor ber-AC yang cukup tenang untuk diskusi 3 sampai 8 orang.",
+            "Koleksi ini memprioritaskan kafe dengan tata letak kursi nyaman, ketersediaan stopkontak untuk presentasi laptop, serta akses parkir dan musholla yang memudahkan tamu.",
+        ],
+        filterTags: ["meeting"],
+        tips: [
+            "Pilih jam pagi hingga sore hari kerja (09.00–16.00) untuk suasana paling kondusif sebelum jam ramai nongkrong malam.",
+        ],
+        faqs: [
+            {
+                question: "Apakah perlu reservasi meja sebelum meeting di kafe Padang?",
+                answer:
+                    "Untuk rombongan di atas 5 orang atau kebutuhan meja panjang, sebaiknya hubungi Instagram atau kontak kafe terlebih dahulu sebelum datang.",
+            },
+        ],
+    },
+    {
+        slug: "24-jam",
+        title: "Rekomendasi Cafe 24 Jam & Buka Sampai Malam di Padang",
+        shortTitle: "Cafe 24 Jam",
+        metaTitle: "Cafe 24 Jam & Buka Sampai Malam di Padang",
+        metaDescription:
+            "Daftar coffee shop 24 jam dan kafe yang buka hingga dini hari di Padang untuk begadang nugas, kerja lembur, atau nongkrong larut malam.",
+        emoji: "🌙",
+        badge: "Buka 24 Jam & Larut",
+        lead: "Daftar coffee shop 24 jam dan kedai kopi yang tetap buka lewat tengah malam di Padang buat kamu yang produktif atau nongkrong hingga larut.",
+        editorialParagraphs: [
+            "Kebutuhan tempat ngopi yang tetap buka di atas jam 12 malam di Padang biasanya datang dari mahasiswa yang mengejar deadline, pekerja remote lintas zona waktu, hingga rombongan yang baru sempat berkumpul malam.",
+            "Di halaman ini terkumpul kedai kopi di Padang yang beroperasi 24 jam nonstop maupun buka hingga pukul 01.00–03.00 WIB.",
+        ],
+        filterTags: [],
+        customFilter: (place) => {
+            const hours = (place.opening_hours || "").toLowerCase();
+            return /24\s*jam|01[:.]|02[:.]|03[:.]|04[:.]/.test(hours);
+        },
+        tips: [
+            "Untuk sesi nugas dini hari di kafe 24 jam, bawa jaket karena suhu AC atau angin malam di Padang cukup terasa.",
+        ],
+        faqs: [
+            {
+                question: "Kafe mana saja di Padang yang buka 24 jam penuh?",
+                answer:
+                    "Beberapa cabang Kopi Kita di Padang beroperasi 24 jam nonstop, sementara spot lain seperti Canteen, Parewa Coffee, Menes, dan HQ buka hingga pukul 01.00–03.00 WIB.",
+            },
+        ],
+    },
+    {
+        slug: "photobox",
+        title: "Rekomendasi Cafe Ada Photobox di Padang — Ngopi Sekalian Foto",
+        shortTitle: "Cafe Photobox",
+        metaTitle: "Rekomendasi Cafe Ada Photobox di Padang",
+        metaDescription:
+            "Daftar coffee shop di Padang yang dilengkapi fasilitas photobox booth untuk mengabadikan momen bareng teman, pasangan, atau komunitas.",
+        emoji: "📸",
+        badge: "Photobox Booth",
+        lead: "Kumpulan coffee shop di Padang yang menyediakan photobox di dalam area kafe, praktis buat seru-seruan habis ngopi bareng teman atau pasangan.",
+        editorialParagraphs: [
+            "Ngopi sekarang tidak cuma soal minuman, tapi juga momen yang bisa dibawa pulang. Kehadiran photobox booth di dalam coffee shop jadi daya tarik tersendiri buat anak muda di Padang.",
+            "Kamu bisa langsung foto bareng teman atau pasangan tanpa perlu pindah lokasi ke mal terlebih dahulu.",
+        ],
+        filterTags: ["photobox"],
+        tips: [
+            "Siapkan pembayaran non-tunai (QRIS) karena sebagian besar mesin photobox di kafe memakai sistem tap atau scan QR.",
+        ],
+        faqs: [
+            {
+                question: "Apakah photobox di cafe Padang bisa langsung cetak foto?",
+                answer:
+                    "Umumnya mesin photobox di kafe menyediakan hasil cetak strip fisik sekaligus softcopy digital yang bisa diunduh lewat kode QR.",
+            },
+        ],
+    },
+    {
+        slug: "indoor-smoking",
+        title: "Rekomendasi Cafe Indoor Smoking & Area Merokok di Padang",
+        shortTitle: "Cafe Indoor Smoking",
+        metaTitle: "Cafe Indoor Smoking & Area Merokok di Padang",
+        metaDescription:
+            "Pilihan coffee shop di Padang yang menyediakan ruangan indoor smoking ber-AC maupun area merokok terpisah yang nyaman tanpa mengganggu area non-smoking.",
+        emoji: "💨",
+        badge: "Smoking Area",
+        lead: "Daftar coffee shop di Padang dengan fasilitas indoor smoking room atau area merokok terpisah yang tertata rapi.",
+        editorialParagraphs: [
+            "Banyak pengunjung di Padang mencari kafe yang memisahkan area merokok dan non-smoking dengan jelas—baik berupa ruangan indoor smoking ber-AC tersendiri maupun area semi-outdoor yang teduh.",
+            "Daftar ini membantu kamu menemukan kedai kopi yang menyediakan ruang merokok nyaman sambil tetap menjaga kenyamanan pengunjung lain.",
+        ],
+        filterTags: ["indoor-smoking", "smoking-area"],
+        tips: [
+            "Cek detail masing-masing tempat untuk membedakan antara ruangan indoor smoking ber-AC dan smoking area semi-outdoor.",
+        ],
+        faqs: [
+            {
+                question: "Apakah semua kafe dengan indoor smoking tetap punya area non-smoking?",
+                answer:
+                    "Ya, kafe yang memiliki ruangan indoor smoking memisahkan ruang tersebut dari area indoor bebas asap rokok.",
+            },
+        ],
+    },
+    {
+        slug: "live-musik",
+        title: "Rekomendasi Cafe Live Music di Padang — Nongkrong Malam Seru",
+        shortTitle: "Cafe Live Music",
+        metaTitle: "Rekomendasi Cafe Live Music di Padang",
+        metaDescription:
+            "Pilihan coffee shop dan tempat nongkrong dengan hiburan live music atau akustik di Padang untuk suasana malam yang lebih hidup.",
+        emoji: "🎸",
+        badge: "Live Music & Akustik",
+        lead: "Spot ngopi di Padang yang menghadirkan penampilan live music atau akustik untuk menemani nongkrong malam bareng teman.",
+        editorialParagraphs: [
+            "Kalau kamu mencari suasana malam akhir pekan yang lebih hidup di Padang, kafe dengan jadwal live music akustik selalu jadi pilihan aman untuk melepas penat.",
+            "Saranwak mengumpulkan tempat ngopi yang rutin atau berkala menggelar sesi musik langsung dengan area duduk yang lega untuk rombongan.",
+        ],
+        filterTags: ["live-musik"],
+        tips: [
+            "Jadwal live music biasanya berlangsung pada malam hari atau akhir pekan; cek Instagram masing-masing kafe sebelum berangkat.",
+        ],
+        faqs: [
+            {
+                question: "Kapan biasanya jadwal live music di cafe Padang dimulai?",
+                answer:
+                    "Penampilan akustik atau live music umumnya dimulai sekitar pukul 20.00 WIB terutama pada hari Jumat, Sabtu, dan Minggu.",
+            },
+        ],
+    },
+    {
+        slug: "padang-barat",
+        title: "Rekomendasi Coffee Shop di Padang Barat — Pusat Kota & Pondok",
+        shortTitle: "Area Padang Barat",
+        metaTitle: "Rekomendasi Coffee Shop di Padang Barat",
+        metaDescription:
+            "Daftar lengkap coffee shop dan cafe terbaik di kawasan Padang Barat, termasuk area Pondok, Purus, Olo, dan pusat Kota Padang.",
+        emoji: "📍",
+        badge: "Kec. Padang Barat",
+        lead: "Kumpulan coffee shop pilihan di kawasan Padang Barat — pusat keramaian Kota Padang yang punya paling banyak opsi dari tempat nugas tenang sampai kafe 24 jam.",
+        editorialParagraphs: [
+            "Padang Barat adalah episentrum skena kopi Kota Padang, mencakup koridor Pondok, Belakang Tangsi, Kampung Jao, Purus, hingga Jalan Ahmad Yani.",
+            "Karena pilihannya sangat beragam dalam jarak tempuh berdekatan, kamu bisa dengan mudah berpindah dari spot kerja pagi ke tempat nongkrong malam di area yang sama.",
+        ],
+        filterTags: [],
+        customFilter: (place) =>
+            (place.area || "").toLowerCase().includes("padang barat"),
+        tips: [
+            "Area Pondok dan Belakang Tangsi cukup padat saat malam minggu; pertimbangkan parkir di tepi jalan yang tidak menghalangi akses.",
+        ],
+        faqs: [
+            {
+                question: "Kenapa banyak coffee shop berkumpul di Padang Barat?",
+                answer:
+                    "Padang Barat berada di pusat kota dengan akses mudah dari kawasan perkantoran, pantai, dan pusat kuliner Pondok sehingga ramai dari pagi hingga dini hari.",
+            },
+        ],
+    },
+    {
+        slug: "padang-timur",
+        title: "Rekomendasi Coffee Shop di Padang Timur — Jati & Sawahan",
+        shortTitle: "Area Padang Timur",
+        metaTitle: "Rekomendasi Coffee Shop di Padang Timur",
+        metaDescription:
+            "Pilihan coffee shop dan tempat nongkrong nyaman di kawasan Padang Timur, sekitar Jati, Sawahan, dan Andalas.",
+        emoji: "📍",
+        badge: "Kec. Padang Timur",
+        lead: "Daftar coffee shop terkurasi di wilayah Padang Timur yang strategis dari arah Jati, Sawahan, dan akses kampus.",
+        editorialParagraphs: [
+            "Kawasan Padang Timur menawarkan banyak kedai kopi yang tenang untuk bekerja maupun berkumpul bersama teman tanpa harus masuk ke kemacetan pusat kota.",
+            "Mulai dari kafe bergaya rumahan yang teduh hingga kedai yang buka 24 jam di sekitar Jati tersedia di halaman ini.",
+        ],
+        filterTags: [],
+        customFilter: (place) =>
+            (place.area || "").toLowerCase().includes("padang timur"),
+        tips: [
+            "Banyak kafe di kawasan Jati dan Sawahan berada di jalan lingkungan yang relatif lebih tenang untuk kerja fokus.",
+        ],
+        faqs: [
+            {
+                question: "Apakah ada coffee shop untuk WFC di Padang Timur?",
+                answer:
+                    "Ada, beberapa spot di kawasan Jati dan Padang Timur menyediakan area indoor ber-AC, Wi-Fi, serta colokan yang memadai.",
+            },
+        ],
+    },
+    {
+        slug: "padang-utara",
+        title: "Rekomendasi Coffee Shop di Padang Utara — Ulak Karang & Khatib Sulaiman",
+        shortTitle: "Area Padang Utara",
+        metaTitle: "Rekomendasi Coffee Shop di Padang Utara",
+        metaDescription:
+            "Daftar coffee shop dan tempat nugas populer di Padang Utara sekitar Ulak Karang, Khatib Sulaiman, dan Lolong.",
+        emoji: "📍",
+        badge: "Kec. Padang Utara",
+        lead: "Pilihan coffee shop di Padang Utara sekitar koridor Khatib Sulaiman, Ulak Karang, dan Air Tawar yang dekat dengan area kampus dan perkantoran.",
+        editorialParagraphs: [
+            "Padang Utara menjadi salah satu titik favorit mahasiswa dan pekerja karena posisinya yang dekat dengan kampus UNP, perkantoran Khatib Sulaiman, serta akses menuju bypass.",
+            "Mayoritas kedai kopi di kawasan ini sudah terbiasa melayani pengunjung yang datang untuk nugas dengan laptop hingga malam hari.",
+        ],
+        filterTags: [],
+        customFilter: (place) =>
+            (place.area || "").toLowerCase().includes("padang utara"),
+        tips: [
+            "Koridor Khatib Sulaiman dan Ulak Karang mudah diakses dari arah utara maupun pusat kota dengan pilihan parkir yang umumnya lebih lega.",
+        ],
+        faqs: [
+            {
+                question: "Apakah coffee shop di Padang Utara cocok untuk mahasiswa nugas?",
+                answer:
+                    "Sangat cocok, karena banyak kedai di sekitar Ulak Karang dan Khatib Sulaiman buka dari pagi hingga dini hari dengan fasilitas Wi-Fi dan colokan.",
+            },
+        ],
+    },
 ];
 
 export function getCuratedCollection(slug: string): CuratedCollection | undefined {
@@ -475,6 +724,12 @@ export function getCollectionExploreHref(collection: CuratedCollection): string 
     params.set("category", "coffee-shop");
     if (collection.slug === "murah") {
         params.set("price", "under-20k");
+    } else if (collection.slug === "padang-barat") {
+        params.set("area", "Padang Barat");
+    } else if (collection.slug === "padang-timur") {
+        params.set("area", "Padang Timur");
+    } else if (collection.slug === "padang-utara") {
+        params.set("area", "Padang Utara");
     } else if (collection.filterTags.length > 0) {
         params.set("tags", collection.filterTags.join(","));
     }

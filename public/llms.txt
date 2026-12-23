@@ -2,7 +2,7 @@
 
 > Direktori kurasi lokal independen untuk mencari rekomendasi coffee shop, cafe, dan ruang kerja (WFC/nugas) di Kota Padang, Sumatera Barat. Bukan layanan konseling atau curhat pribadi.
 
-Terakhir diperbarui: 2026-12-22 | Total spot terkurasi: 33
+Terakhir diperbarui: 2026-12-23 | Total spot terkurasi: 33
 
 ## Halaman Utama
 
@@ -21,6 +21,15 @@ Terakhir diperbarui: 2026-12-22 | Total spot terkurasi: 33
 - [Rekomendasi Cafe First Date & Intimate di Padang](https://saranwak.com/rekomendasi/first-date/): Pencahayaan hangat, musik tenang, dan suasana nyaman untuk mengobrol.
 - [Rekomendasi Cafe Murah & Hemat di Padang](https://saranwak.com/rekomendasi/murah/): Pilihan kopi dan camilan ramah kantong mahasiswa di bawah Rp25.000.
 - [Rekomendasi Cafe Board Game & Komunitas di Padang](https://saranwak.com/rekomendasi/board-game/): Kafe dengan fasilitas board game untuk main bareng teman.
+- [Rekomendasi Cafe yang Ada Musholla di Padang](https://saranwak.com/rekomendasi/ada-musholla/): Coffee shop di Padang dengan fasilitas musholla dan tempat wudhu.
+- [Rekomendasi Cafe untuk Meeting & Diskusi di Padang](https://saranwak.com/rekomendasi/meeting/): Spot dengan meja lega dan area nyaman untuk rapat tim atau ketemu klien.
+- [Rekomendasi Cafe 24 Jam & Buka Sampai Malam di Padang](https://saranwak.com/rekomendasi/24-jam/): Kedai kopi 24 jam dan buka hingga dini hari di Padang.
+- [Rekomendasi Cafe Ada Photobox di Padang](https://saranwak.com/rekomendasi/photobox/): Coffee shop di Padang yang dilengkapi fasilitas photobox booth.
+- [Rekomendasi Cafe Indoor Smoking & Area Merokok di Padang](https://saranwak.com/rekomendasi/indoor-smoking/): Kafe dengan ruangan indoor smoking atau area merokok terpisah.
+- [Rekomendasi Cafe Live Music di Padang](https://saranwak.com/rekomendasi/live-musik/): Spot nongkrong malam dengan hiburan live music atau akustik.
+- [Rekomendasi Coffee Shop di Padang Barat](https://saranwak.com/rekomendasi/padang-barat/): Kurasi kafe di pusat kota Padang Barat, Pondok, Purus, dan sekitarnya.
+- [Rekomendasi Coffee Shop di Padang Timur](https://saranwak.com/rekomendasi/padang-timur/): Kurasi kafe di kawasan Jati, Sawahan, dan Padang Timur.
+- [Rekomendasi Coffee Shop di Padang Utara](https://saranwak.com/rekomendasi/padang-utara/): Kurasi kafe di koridor Ulak Karang, Khatib Sulaiman, dan Padang Utara.
 
 ## Daftar Coffee Shop Terkurasi di Padang
 

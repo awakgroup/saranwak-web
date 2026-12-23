@@ -37,6 +37,51 @@ const COLLECTIONS = [
         title: "Rekomendasi Cafe Board Game & Komunitas di Padang",
         summary: "Kafe dengan fasilitas board game untuk main bareng teman.",
     },
+    {
+        slug: "ada-musholla",
+        title: "Rekomendasi Cafe yang Ada Musholla di Padang",
+        summary: "Coffee shop di Padang dengan fasilitas musholla dan tempat wudhu.",
+    },
+    {
+        slug: "meeting",
+        title: "Rekomendasi Cafe untuk Meeting & Diskusi di Padang",
+        summary: "Spot dengan meja lega dan area nyaman untuk rapat tim atau ketemu klien.",
+    },
+    {
+        slug: "24-jam",
+        title: "Rekomendasi Cafe 24 Jam & Buka Sampai Malam di Padang",
+        summary: "Kedai kopi 24 jam dan buka hingga dini hari di Padang.",
+    },
+    {
+        slug: "photobox",
+        title: "Rekomendasi Cafe Ada Photobox di Padang",
+        summary: "Coffee shop di Padang yang dilengkapi fasilitas photobox booth.",
+    },
+    {
+        slug: "indoor-smoking",
+        title: "Rekomendasi Cafe Indoor Smoking & Area Merokok di Padang",
+        summary: "Kafe dengan ruangan indoor smoking atau area merokok terpisah.",
+    },
+    {
+        slug: "live-musik",
+        title: "Rekomendasi Cafe Live Music di Padang",
+        summary: "Spot nongkrong malam dengan hiburan live music atau akustik.",
+    },
+    {
+        slug: "padang-barat",
+        title: "Rekomendasi Coffee Shop di Padang Barat",
+        summary: "Kurasi kafe di pusat kota Padang Barat, Pondok, Purus, dan sekitarnya.",
+    },
+    {
+        slug: "padang-timur",
+        title: "Rekomendasi Coffee Shop di Padang Timur",
+        summary: "Kurasi kafe di kawasan Jati, Sawahan, dan Padang Timur.",
+    },
+    {
+        slug: "padang-utara",
+        title: "Rekomendasi Coffee Shop di Padang Utara",
+        summary: "Kurasi kafe di koridor Ulak Karang, Khatib Sulaiman, dan Padang Utara.",
+    },
 ];
 
 function extractTagNames(place) {

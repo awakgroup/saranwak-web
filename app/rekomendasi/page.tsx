@@ -131,8 +131,16 @@ const facilityFilters = [
         href: "/rekomendasi/nugas-wfc/",
     },
     {
-        label: "Indoor AC Dingin",
-        href: "/places/?category=coffee-shop&tags=ac",
+        label: "Ada Musholla",
+        href: "/rekomendasi/ada-musholla/",
+    },
+    {
+        label: "Buka 24 Jam",
+        href: "/rekomendasi/24-jam/",
+    },
+    {
+        label: "Meeting & Diskusi",
+        href: "/rekomendasi/meeting/",
     },
     {
         label: "Board Game",
@@ -140,11 +148,27 @@ const facilityFilters = [
     },
     {
         label: "Indoor Smoking",
-        href: "/places/?category=coffee-shop&tags=indoor-smoking",
+        href: "/rekomendasi/indoor-smoking/",
     },
     {
         label: "Photobox Booth",
-        href: "/places/?category=coffee-shop&tags=photobox",
+        href: "/rekomendasi/photobox/",
+    },
+    {
+        label: "Live Music",
+        href: "/rekomendasi/live-musik/",
+    },
+    {
+        label: "Padang Barat",
+        href: "/rekomendasi/padang-barat/",
+    },
+    {
+        label: "Padang Timur",
+        href: "/rekomendasi/padang-timur/",
+    },
+    {
+        label: "Padang Utara",
+        href: "/rekomendasi/padang-utara/",
     },
 ];
 
