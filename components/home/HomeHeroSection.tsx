@@ -200,13 +200,13 @@ export function HomeHeroSection() {
                         {/* Background Hero Image with Atmospheric Soft Overlay */}
                         <div className="pointer-events-none absolute inset-0">
                             <Image
-                                src="/api/media/places/tjuna-kopi/cover-opt.jpg"
-                                alt="Suasana kedai kopi pilihan di Kota Padang"
+                                src="/images/hero-padang.jpg"
+                                alt="Pantai Padang dan Monumen IORA di Kota Padang"
                                 fill
                                 priority
                                 fetchPriority="high"
                                 sizes="(max-width: 1280px) 100vw, 1280px"
-                                className="object-cover object-center brightness-[0.62] contrast-105"
+                                className="object-cover object-center brightness-[0.68] contrast-105"
                             />
                             {/* Gradients matching Stitch */}
                             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30" />
