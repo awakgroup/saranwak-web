@@ -464,7 +464,7 @@ export default async function AboutPage() {
                         {/* Large Focus Image Card */}
                         <div className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-6 shadow-md transition-all md:col-span-7 md:min-h-[460px] md:p-8">
                             <Image
-                                src="https://lh3.googleusercontent.com/d/107fx1KQ3EusFiJ7hPdDgmQX6R7crKlqr=w800-rw"
+                                src="/images/about-wfc.jpg"
                                 alt="WFC Kondusif & Stopkontak di Padang"
                                 fill
                                 loading="lazy"
