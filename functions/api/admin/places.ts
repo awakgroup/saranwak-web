@@ -402,8 +402,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         return json(
             {
                 success: false,
-                message:
-                    error instanceof Error ? error.message : "Gagal menambahkan tempat.",
+                message: "Gagal menambahkan tempat.",
             },
             500
         );
@@ -573,8 +572,7 @@ export const onRequestPatch: PagesFunction<Env> = async (context) => {
         return json(
             {
                 success: false,
-                message:
-                    error instanceof Error ? error.message : "Gagal memperbarui tempat.",
+                message: "Gagal memperbarui tempat.",
             },
             500
         );
@@ -637,8 +635,7 @@ export const onRequestDelete: PagesFunction<Env> = async (context) => {
         return json(
             {
                 success: false,
-                message:
-                    error instanceof Error ? error.message : "Gagal menghapus tempat.",
+                message: "Gagal menghapus tempat.",
             },
             500
         );
