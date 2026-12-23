@@ -29,6 +29,7 @@ import {
     User,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { CloudflareVisitorCard } from "@/components/admin/CloudflareVisitorCard";
 import {
     PlaceListPanel,
     type PlaceSortOption,
@@ -1048,6 +1049,7 @@ export default function AdminPage() {
                             {/* LIST VIEW: Mobile Card List (< xl) + Desktop Data Table (xl+) */}
                             {mobileSection === "list" ? (
                                 <div className="w-full min-w-0">
+                                    <CloudflareVisitorCard />
                                     <div className="xl:hidden">
                                         <PlaceListPanel
                                             places={places}
