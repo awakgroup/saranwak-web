@@ -492,7 +492,7 @@ export default async function AboutPage() {
                             {/* Top Card: Mushola & Fasilitas */}
                             <div className="group relative flex h-[220px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EBE5DC] bg-[#19120D] p-5 shadow-sm transition-all md:h-[222px] md:p-6">
                                 <Image
-                                    src="/api/media/places/mumu-kopi/cover-opt.webp"
+                                    src="/images/about-mushola.jpg"
                                     alt="Kenyamanan Beribadah & Mushola"
                                     fill
                                     loading="lazy"
