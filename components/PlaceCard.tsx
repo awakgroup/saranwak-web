@@ -82,6 +82,7 @@ export function PlaceCard({ place, position, userDistance }: PlaceCardProps) {
                 fill
                 loading={position !== undefined && position <= 2 ? "eager" : "lazy"}
                 decoding="async"
+                referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="pointer-events-none object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"

@@ -343,6 +343,7 @@ function HeroSection({
                     alt={place.name}
                     fill
                     priority
+                    referrerPolicy="no-referrer"
                     sizes="100vw"
                     className="object-cover opacity-35"
                 />

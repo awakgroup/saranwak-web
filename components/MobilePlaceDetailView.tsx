@@ -242,6 +242,7 @@ export function MobilePlaceDetailView({
                             alt={place.name}
                             fill
                             priority
+                            referrerPolicy="no-referrer"
                             sizes="100vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
@@ -516,6 +517,7 @@ export function MobilePlaceDetailView({
                                     fill
                                     loading="lazy"
                                     decoding="async"
+                                    referrerPolicy="no-referrer"
                                     fetchPriority="low"
                                     sizes="100vw"
                                     className="object-cover"
@@ -543,6 +545,7 @@ export function MobilePlaceDetailView({
                                     fill
                                     loading="lazy"
                                     decoding="async"
+                                    referrerPolicy="no-referrer"
                                     fetchPriority="low"
                                     sizes="50vw"
                                     className="object-cover"
@@ -693,6 +696,7 @@ export function MobilePlaceDetailView({
                                             fill
                                             loading="lazy"
                                             decoding="async"
+                                            referrerPolicy="no-referrer"
                                             sizes="160px"
                                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                                         />

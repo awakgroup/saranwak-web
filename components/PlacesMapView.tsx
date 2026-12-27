@@ -488,6 +488,7 @@ export function PlacesMapView({
                                             <img
                                                 src={imageUrl}
                                                 alt={place.name}
+                                                referrerPolicy="no-referrer"
                                                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                                 loading="lazy"
                                             />
@@ -653,6 +654,7 @@ export function PlacesMapView({
                                     <img
                                         src={getSafePlaceImageUrl(selectedPlace.image_url || selectedPlace.main_image_url, { width: 480 })}
                                         alt={selectedPlace.name}
+                                        referrerPolicy="no-referrer"
                                         className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                                         loading="lazy"
                                     />
@@ -743,6 +745,7 @@ export function PlacesMapView({
                                         src={imageUrl}
                                         alt={place.name}
                                         fill
+                                        referrerPolicy="no-referrer"
                                         sizes="340px"
                                         className="object-cover"
                                     />

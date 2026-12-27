@@ -357,6 +357,7 @@ export function RandomPlaceModal({
                                         src={getSafePlaceImageUrl(pickedPlace.image_url || pickedPlace.main_image_url, { width: 480 })}
                                         alt={pickedPlace.name}
                                         fill
+                                        referrerPolicy="no-referrer"
                                         sizes="(max-width: 640px) 100vw, 500px"
                                         className="h-full w-full object-cover"
                                     />

@@ -136,6 +136,7 @@ export function FeaturedPlacesSection({ places }: FeaturedPlacesSectionProps) {
                                 fill
                                 loading="lazy"
                                 decoding="async"
+                                referrerPolicy="no-referrer"
                                 onError={() =>
                                     setFailedIds((prev) => ({ ...prev, [place.id]: true }))
                                 }

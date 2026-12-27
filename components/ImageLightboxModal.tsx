@@ -158,6 +158,7 @@ export function ImageLightboxModal({
                         alt={currentPhoto.caption || `${placeName} - Foto ${currentIndex + 1}`}
                         fill
                         decoding="async"
+                        referrerPolicy="no-referrer"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
                         className="object-contain transition-transform duration-300"
                     />
@@ -215,6 +216,7 @@ export function ImageLightboxModal({
                                         fill
                                         loading="lazy"
                                         decoding="async"
+                                        referrerPolicy="no-referrer"
                                         sizes="56px"
                                         className="object-cover"
                                     />

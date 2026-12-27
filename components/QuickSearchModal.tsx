@@ -265,6 +265,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
                                                     src={safeImage}
                                                     alt={place.name}
                                                     fill
+                                                    referrerPolicy="no-referrer"
                                                     sizes="52px"
                                                     className="object-cover transition-transform group-hover:scale-105"
                                                 />
@@ -391,6 +392,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
                                                             src={getSafePlaceImageUrl(p.image_url, { width: 160 })}
                                                             alt={p.name}
                                                             fill
+                                                            referrerPolicy="no-referrer"
                                                             sizes="40px"
                                                             className="object-cover"
                                                         />

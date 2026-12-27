@@ -59,6 +59,7 @@ export function DesktopGallerySection({
                                     fill
                                     loading="lazy"
                                     decoding="async"
+                                    referrerPolicy="no-referrer"
                                     fetchPriority="low"
                                     sizes="(max-width: 640px) 100vw, 50vw"
                                     className="object-cover transition duration-500 group-hover:scale-105"
